@@ -1,0 +1,22 @@
+
+.mainLayout {
+  min-height: 100vh;
+}
+
+.layoutBody {
+  display: flex;
+  padding-top: 80px;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 60px);
+   
+  margin-left: 250px;
+  
+  padding: 24px;
+
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
