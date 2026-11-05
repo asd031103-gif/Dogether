@@ -1,0 +1,38 @@
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.modal {
+  width: 400px;
+  max-width: calc(100% - 32px);
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.closeButton {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.content {
+  margin-top: 20px;
+}
