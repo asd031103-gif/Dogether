@@ -1,0 +1,33 @@
+
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+
+  width: 250px;
+  height: calc(100vh - 60px);
+
+  box-sizing: border-box;
+  padding: 20px;
+
+  background-color: #def4ff;
+  color: white;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav a {
+  padding: 10px;
+  color: #303133;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav a:global(.active) {
+  background-color: #46536B;
+  color: white;
+}
