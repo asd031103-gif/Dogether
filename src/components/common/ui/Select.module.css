@@ -1,0 +1,13 @@
+
+.select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: white;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
