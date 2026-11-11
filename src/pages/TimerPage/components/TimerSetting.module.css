@@ -1,0 +1,12 @@
+
+.setting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.setting input {
+    width: 60px;
+    padding: 8px;
+}
