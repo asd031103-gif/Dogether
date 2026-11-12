@@ -1,10 +1,11 @@
- import styles from "./Header.module.css";
- 
- function Header() {
-   return (
+import styles from "./Header.module.css";
+
+function Header() {
+  return (
     <header className={styles.header}>
       <div className={styles.logo}>
-        <h1>DoGether</h1>
+        <span className={styles.logoMark} />
+        <h1>Dogether</h1>
       </div>
 
       <div className={styles.headerRight}>
@@ -13,6 +14,5 @@
     </header>
   );
 }
-
 
 export default Header;

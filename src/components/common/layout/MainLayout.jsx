@@ -13,7 +13,7 @@ function MainLayout() {
         <Sidebar />
 
         <main className={styles.mainContent}>
-           <Outlet />
+          <Outlet />
         </main>
       </div>
     </div>

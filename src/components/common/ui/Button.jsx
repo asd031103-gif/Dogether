@@ -1,16 +1,18 @@
-import styles from "./Button.module.css"
+import styles from "./Button.module.css";
 
 function Button({
   children,
   onClick,
+  variant = "primary",
   className = "",
   disabled = false,
   type = "button",
   ...props
 }) {
   return (
-    <button    type={type}
-      className={`${styles.button} ${className}`}
+    <button
+      type={type}
+      className={`${styles.button} ${styles[variant] ?? ""} ${className}`}
       onClick={onClick}
       disabled={disabled}
       {...props}
