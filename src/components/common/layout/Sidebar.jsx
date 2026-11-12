@@ -8,8 +8,7 @@ const navItems = [
   { label: "통계", to: "/statistics" },
   { label: "목표", to: "/goals" },
   { label: "소셜", to: "/socials" },
-  { label: "둘러보기", to: "/explore" },
-  { label: "프로필", to: "/profiles" }
+  { label: "둘러보기", to: "/explore" }
 ];
 
 const navClassName = ({ isActive }) =>
@@ -32,9 +31,11 @@ function Sidebar() {
       </nav>
 
       <div className={styles.bottomArea}>
-        <button className={styles.profileButton} type="button">
+        <nav>
+        <NavLink className={styles.profileButton} type="button" to="/profiles">
           유빈
-        </button>
+        </NavLink>
+        </nav>
       </div>
     </aside>
   );
