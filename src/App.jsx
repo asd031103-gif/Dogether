@@ -3,16 +3,27 @@ import { Routes, Route } from "react-router-dom";
 import MainLayout from "./components/common/layout/MainLayout";
 
 import TodoPage from "./pages/TodoPage/TodoPage";
+import CalendarPage from "./pages/CalendarPage/CalendarPage";
 import TimerPage from "./pages/TimerPage/TimerPage";
 import StatisticsPage from "./pages/StatisticsPage/StatisticsPage";
+import GoalPage from "./pages/GoalPage/GoalPage";
+import SocialPage from "./pages/SocialPage/SocialPage";
+import ExplorePage from "./pages/ExplorePage/ExplorePage";
+import ProfilePage from "./pages/ProfilePage/ProfilePage";
+
 
 function App() {
   return (
      <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<TodoPage />} />
+        <Route path="/calender" element={<CalendarPage />} />
         <Route path="/timer" element={<TimerPage />} />
         <Route path="/statistics" element={<StatisticsPage />} />
+        <Route path="/goals" element={<GoalPage />} />
+        <Route path="/socials" element={<SocialPage />} />
+        <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/profiles" element={<ProfilePage />} />
       </Route>
     </Routes>
   );

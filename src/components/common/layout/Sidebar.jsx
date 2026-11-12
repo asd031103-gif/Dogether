@@ -6,6 +6,10 @@ const navItems = [
   { label: "홈", to: "/", end: true },
   { label: "타이머", to: "/timer" },
   { label: "통계", to: "/statistics" },
+  { label: "목표", to: "/goals" },
+  { label: "소셜", to: "/socials" },
+  { label: "둘러보기", to: "/explore" },
+  { label: "프로필", to: "/profiles" }
 ];
 
 const navClassName = ({ isActive }) =>
