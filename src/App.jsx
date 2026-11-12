@@ -1,26 +1,32 @@
+import { Routes, Route } from "react-router-dom";
+
 import MainLayout from "./components/common/layout/MainLayout";
-import Button from "./components/common/ui/Button";
-import Select from "./components/common/ui/Select";
+
 import TodoPage from "./pages/TodoPage/TodoPage";
+import CalendarPage from "./pages/CalendarPage/CalendarPage";
 import TimerPage from "./pages/TimerPage/TimerPage";
 import StatisticsPage from "./pages/StatisticsPage/StatisticsPage";
+import GoalPage from "./pages/GoalPage/GoalPage";
+import SocialPage from "./pages/SocialPage/SocialPage";
+import ExplorePage from "./pages/ExplorePage/ExplorePage";
+import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
-export default function App() {
+
+function App() {
   return (
-    <MainLayout>
-      <Button onClick={() => alert("버튼 정상 작동")}>
-        테스트 버튼
-      </Button>
-
-      <Select defaultValue="todo" aria-label="테스트 선택">
-        <option value="todo">Todo</option>
-        <option value="timer">타이머</option>
-        <option value="statistics">통계</option>
-      </Select>
-
-      <TodoPage />
-      <TimerPage />
-      <StatisticsPage />
-    </MainLayout>
+     <Routes>
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<TodoPage />} />
+        <Route path="/calender" element={<CalendarPage />} />
+        <Route path="/timer" element={<TimerPage />} />
+        <Route path="/statistics" element={<StatisticsPage />} />
+        <Route path="/goals" element={<GoalPage />} />
+        <Route path="/socials" element={<SocialPage />} />
+        <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/profiles" element={<ProfilePage />} />
+      </Route>
+    </Routes>
   );
 }
+
+export default App;

@@ -1,0 +1,105 @@
+/* dialog 요소에 .dialog, 내부 영역에 아래 클래스를 연결합니다. */
+.dialog {
+  width: min(var(--modal-width), calc(100% - 2 * var(--spacing-md)));
+  max-height: calc(100dvh - 2 * var(--spacing-lg));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-modal);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+/* 포털을 사용하는 커스텀 모달용 배경과 패널 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-modal);
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: var(--color-overlay);
+}
+
+.panel,
+.modal {
+  width: min(var(--modal-width), 100%);
+  max-height: calc(100dvh - 2 * var(--spacing-lg));
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-modal);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title,
+.header h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.closeButton:disabled { opacity: 0.5; }
+
+.body,
+.content {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .header, .body, .content { padding: var(--spacing-md); }
+  .footer { padding: var(--spacing-md); }
+}

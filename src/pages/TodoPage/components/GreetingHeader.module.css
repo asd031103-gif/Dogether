@@ -1,0 +1,16 @@
+.greeting {
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+}
+
+.description {
+  margin-top: var(--spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
