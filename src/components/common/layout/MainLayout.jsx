@@ -1,19 +1,23 @@
-import styles from "./MainLayout.module.css";
+import { Outlet } from "react-router-dom";
+
 import Header from "./Header";
 import Sidebar from "./Sidebar";
+import styles from "./MainLayout.module.css";
 
-export default function MainLayout({ children }) {
+function MainLayout() {
   return (
-    <div className={styles.layout}>
+    <div className={styles.mainLayout}>
       <Header />
 
-      <div className={styles.body}>
+      <div className={styles.layoutBody}>
         <Sidebar />
 
-        <main className={styles.content}>
-          {children}
+        <main className={styles.mainContent}>
+          <Outlet />
         </main>
       </div>
     </div>
   );
 }
+
+export default MainLayout;

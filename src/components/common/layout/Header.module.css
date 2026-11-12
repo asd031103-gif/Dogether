@@ -1,6 +1,10 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: var(--header-height);
   padding: 0 var(--spacing-lg);
   background: var(--color-surface);
@@ -11,6 +15,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
+}
+
+.logo h1 {
+  margin: 0;
   color: var(--color-text);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
@@ -23,4 +31,10 @@
   height: 28px;
   border-radius: var(--radius-full);
   background: var(--gradient-progress);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
 }

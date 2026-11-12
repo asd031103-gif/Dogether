@@ -1,12 +1,18 @@
 import styles from "./Header.module.css";
 
-export default function Header() {
+function Header() {
   return (
     <header className={styles.header}>
-      <a className={styles.logo} href="#home">
+      <div className={styles.logo}>
         <span className={styles.logoMark} />
-        Dogether
-      </a>
+        <h1>Dogether</h1>
+      </div>
+
+      <div className={styles.headerRight}>
+        {/* 추후 상단 컴포넌트 추가 */}
+      </div>
     </header>
   );
 }
+
+export default Header;
