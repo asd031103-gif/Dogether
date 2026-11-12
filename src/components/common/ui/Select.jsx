@@ -1,3 +1,9 @@
-export default function Select({ children, ...props }) {
-  return <select {...props}>{children}</select>;
+import styles from "./Select.module.css";
+
+export default function Select({ children, className = "", ...props }) {
+  return (
+    <select className={`${styles.select} ${className}`} {...props}>
+      {children}
+    </select>
+  );
 }

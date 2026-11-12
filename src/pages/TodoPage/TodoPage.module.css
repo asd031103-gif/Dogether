@@ -1,0 +1,10 @@
+.page {
+  min-height: 100vh;
+  padding: var(--page-padding);
+  background: var(--color-background);
+}
+
+.content {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
