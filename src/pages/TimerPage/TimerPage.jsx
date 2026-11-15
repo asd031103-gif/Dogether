@@ -1,13 +1,21 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import TimerDisplay from "./components/TimerDisplay";
 import TimerSetting from "./components/TimerSetting";
 import TodoSelector from "./components/TodoSelector";
 import TimerControls from "./components/TimerControls";
 import TimerModeSelector from "./components/TimerModeSelector";
+import TimerRecordList from "./components/TimerRecordList";
+
 import styles from "./TimerPage.module.css"
 
+import Button from "../../components/common/ui/Button";
+
+import { saveTimerRecord, loadTimerRecords } from "../../utils/timerRecords";
+import useTimerRecording from "../../hooks/useTimerRecording";
+
 function TimerPage({ todos = [] }) {
+  //#region 타이머 관련 상태
   // 타이머 상태
   const [initialTime, setInitialTime] = useState(1500);
   const [remainingTime, setRemainingTime] = useState(1500); // 카운트다운 모드 남은 시간
@@ -20,11 +28,30 @@ function TimerPage({ todos = [] }) {
   // 시간 설정 입력값
   const [minutesInput, setMinutesInput] = useState(25);
   const [secondsInput, setSecondsInput] = useState(0);
-
+  //#endregion
+ 
+  //#region todo & 기록 관련 상태
   // 선택한 todo
   const [selectedTodoId, setSelectedTodoId] = useState(null);
 
-  // 타이머 시간 감소
+  // 저장된 기록 상태
+  const [{ records, loadError }] = useState(() => {
+    try {
+      return { records: loadTimerRecords(), loadError: false };
+    } catch {
+      return { records: [], loadError: true };
+    }
+  });
+  //#endregion
+
+  // 기록 측정 & 저장 커스텀 훅
+  const { startSegment, savePendingSegment, recordMessage } = useTimerRecording();
+
+  // 타이머 모드에 따른 시간 기록 방식
+  const measuredSeconds =
+    timerMode === "countdown" ? initialTime - remainingTime : elapsedTime;
+
+  // 타이머 시간 감소 (타이머 작동 중 일 시)
   useEffect(() => {
     if (!isRunning) return;
 
@@ -41,18 +68,18 @@ function TimerPage({ todos = [] }) {
     return () => clearInterval(interval);
   }, [isRunning, timerMode]);
 
-  // 타이머 종료 처리
+  // 타이머 종료 처리 (카운트다운 완료 시)
   useEffect(() => {
-    if (remainingTime === 0 && timerMode === "countdown") {
-      setIsRunning(false);
-    }
-  }, [remainingTime]);
+    if (!isRunning || timerMode !== "countdown" || remainingTime !== 0) return;
+
+    savePendingSegment(measuredSeconds);
+    setIsRunning(false);
+  }, [isRunning, timerMode, remainingTime, measuredSeconds, savePendingSegment]);
 
   // 타이머 시작
   const handleStart = () => {
-    if (timerMode === "countdown" && remainingTime <= 0) {
-      return;
-    }
+    if (timerMode === "countdown" && remainingTime <= 0) return;
+    if(!startSegment(selectedTodoId,measuredSeconds)) return; // 기록 측정 시작
 
     setIsRunning(true);
   };
@@ -60,15 +87,15 @@ function TimerPage({ todos = [] }) {
   // 타이머 일시정지
   const handlePause = () => {
     setIsRunning(false);
+    savePendingSegment(measuredSeconds); // 일시정시 시 기록 저장
   };
 
   // 타이머 초기화
   const handleReset = () => {
-    let reset = confirm("초기화 하시겠습니까?");
+     if (!confirm("측정 기록을 저장하고 타이머를 초기화하시겠습니까?")) return;
+  setIsRunning(false);
+  if (!savePendingSegment(measuredSeconds)) return; // 기록 저장
 
-    if (!reset) return;
-
-    setIsRunning(false);
     if (timerMode === "countdown") {
       setRemainingTime(initialTime);
     } else {
@@ -81,6 +108,8 @@ function TimerPage({ todos = [] }) {
     const time = minutes * 60 + seconds;
     if (!Number.isFinite(time)) return;
 
+    if (!savePendingSegment(measuredSeconds)) return; // 저장
+
     setMinutesInput(minutes);
     setSecondsInput(seconds);
     setInitialTime(time);
@@ -89,6 +118,8 @@ function TimerPage({ todos = [] }) {
 
   // 타이머 모드 선택
   const handleModeChange = (mode) => {
+    if (!savePendingSegment(measuredSeconds)) return; // 저장
+
     setIsRunning(false);
     setTimerMode(mode);
 
@@ -117,15 +148,17 @@ function TimerPage({ todos = [] }) {
 
   // todo 변경 시 핸들러
   const handleTodoChange = (todoId) => {
-    const todo = todos.find((item) => item.id === todoId);
-    if (todoId !== null && !todo) return;
+    const todo = todos.find((item) => item.id === todoId); // 선택된 todo 조회
+    if (todoId !== null && !todo) return;  // 없을 시 return
 
-    setSelectedTodoId(todoId);
-    setElapsedTime(0);
+    if (!savePendingSegment(measuredSeconds)) return; // 기록 저장
+
+    setSelectedTodoId(todoId); 
+    setElapsedTime(0); // 스톱워치 타이머 세팅
 
     if (todo) {
       const totalSeconds = todo.allocatedTimeSeconds;
-      setTimer(Math.floor(totalSeconds / 60), totalSeconds % 60);
+      setTimer(Math.floor(totalSeconds / 60), totalSeconds % 60); // 카운트다운 타이머 세팅
     } else {
       setRemainingTime(initialTime);
     }
@@ -174,7 +207,9 @@ function TimerPage({ todos = [] }) {
         onPause={handlePause}
         onReset={handleReset}
       />
-
+    
+      {recordMessage && <p role="alert">{recordMessage}</p>}
+      <TimerRecordList records={records} todos={todos} loadError={loadError} />
 
     </div>
   );
