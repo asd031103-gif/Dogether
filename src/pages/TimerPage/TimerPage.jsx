@@ -2,11 +2,12 @@
 import { useState, useEffect } from "react";
 import TimerDisplay from "./components/TimerDisplay";
 import TimerSetting from "./components/TimerSetting";
+import TodoSelector from "./components/TodoSelector";
 import TimerControls from "./components/TimerControls";
 import TimerModeSelector from "./components/TimerModeSelector";
 import styles from "./TimerPage.module.css"
 
-function TimerPage() {
+function TimerPage({ todos = [] }) {
   // 타이머 상태
   const [initialTime, setInitialTime] = useState(1500);
   const [remainingTime, setRemainingTime] = useState(1500); // 카운트다운 모드 남은 시간
@@ -19,6 +20,9 @@ function TimerPage() {
   // 시간 설정 입력값
   const [minutesInput, setMinutesInput] = useState(25);
   const [secondsInput, setSecondsInput] = useState(0);
+
+  // 선택한 todo
+  const [selectedTodoId, setSelectedTodoId] = useState(null);
 
   // 타이머 시간 감소
   useEffect(() => {
@@ -62,7 +66,7 @@ function TimerPage() {
   const handleReset = () => {
     let reset = confirm("초기화 하시겠습니까?");
 
-    if(!reset) return;
+    if (!reset) return;
 
     setIsRunning(false);
     if (timerMode === "countdown") {
@@ -75,6 +79,7 @@ function TimerPage() {
   // 타이머 시간 설정
   const setTimer = (minutes, seconds) => {
     const time = minutes * 60 + seconds;
+    if (!Number.isFinite(time)) return;
 
     setMinutesInput(minutes);
     setSecondsInput(seconds);
@@ -96,7 +101,7 @@ function TimerPage() {
   const handleMinutesChange = (e) => {
     const value = Number(e.target.value);
 
-    if (value < 0) return;
+    if (!Number.isInteger(value) || value < 0) return;
 
     setTimer(value, secondsInput);
   };
@@ -105,47 +110,70 @@ function TimerPage() {
   const handleSecondsChange = (e) => {
     const value = Number(e.target.value);
 
-    if (value < 0 || value > 59) return;
+    if (!Number.isInteger(value) || value < 0 || value > 59) return;
 
     setTimer(minutesInput, value);
   };
 
+  // todo 변경 시 핸들러
+  const handleTodoChange = (todoId) => {
+    const todo = todos.find((item) => item.id === todoId);
+    if (todoId !== null && !todo) return;
+
+    setSelectedTodoId(todoId);
+    setElapsedTime(0);
+
+    if (todo) {
+      const totalSeconds = todo.allocatedTimeSeconds;
+      setTimer(Math.floor(totalSeconds / 60), totalSeconds % 60);
+    } else {
+      setRemainingTime(initialTime);
+    }
+  };
+
   return (
     <div className={styles.timer}>
-     
+
       <TimerModeSelector
         mode={timerMode}
         onChange={handleModeChange}
         isRunning={isRunning}
       />
 
-       <TimerDisplay
-            time={
-                timerMode === "countdown"
-                    ? remainingTime
-                    : elapsedTime
-            }
-        />
+      <TimerDisplay
+        time={
+          timerMode === "countdown"
+            ? remainingTime
+            : elapsedTime
+        }
+      />
 
       {timerMode === "countdown" && (
-            <TimerSetting
-                minutes={minutesInput}
-                seconds={secondsInput}
-                onMinutesChange={handleMinutesChange}
-                onSecondsChange={handleSecondsChange}
-                disabled={isRunning}
-            />
-        )}
-
-        <TimerControls
-            isRunning={isRunning}
-            canStart={
-                timerMode === "stopwatch" || remainingTime > 0
-            }
-            onStart={handleStart}
-            onPause={handlePause}
-            onReset={handleReset}
+        <TimerSetting
+          minutes={minutesInput}
+          seconds={secondsInput}
+          onMinutesChange={handleMinutesChange}
+          onSecondsChange={handleSecondsChange}
+          disabled={isRunning}
         />
+      )}
+
+      <TodoSelector
+        todos={todos}
+        selectedTodoId={selectedTodoId}
+        onChange={handleTodoChange}
+        disabled={isRunning}
+      />
+
+      <TimerControls
+        isRunning={isRunning}
+        canStart={
+          timerMode === "stopwatch" || remainingTime > 0
+        }
+        onStart={handleStart}
+        onPause={handlePause}
+        onReset={handleReset}
+      />
 
 
     </div>
