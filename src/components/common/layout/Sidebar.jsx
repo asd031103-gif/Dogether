@@ -5,6 +5,7 @@ import styles from "./Sidebar.module.css";
 const navItems = [
   { label: "홈", to: "/", end: true },
   { label: "타이머", to: "/timer" },
+  { label: "캘린더", to: "/calender" },
   { label: "통계", to: "/statistics" },
   { label: "목표", to: "/goals" },
   { label: "소셜", to: "/socials" },
