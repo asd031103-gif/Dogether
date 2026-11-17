@@ -1,4 +1,5 @@
 import Select from "../../../components/common/ui/Select";
+import styles from "./TodoSelector.module.css";
 
 function TodoSelector({ todos, selectedTodoId, onChange, disabled }) {
     const options = [
@@ -11,9 +12,10 @@ function TodoSelector({ todos, selectedTodoId, onChange, disabled }) {
 
 
     return (
-        <label>
+        <label className={styles.selector}>
             할 일 {" "}
             <Select
+                className={styles.select}
                 options={options}
                 value={selectedTodoId === null ? "" : String(selectedTodoId)}
                 onChange={(value) => onChange(value === "" ? null : Number(value))}

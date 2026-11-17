@@ -1,0 +1,91 @@
+.panel {
+  width: min(100%, 640px);
+}
+
+.panel h2 {
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-lg);
+}
+
+.panel li,
+.recordItems li {
+  padding: var(--spacing-sm) 0;
+  overflow-wrap: anywhere;
+}
+
+.panel li + li,
+.recordItems li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.panel li:last-child,
+.recordItems li:last-child {
+  padding-bottom: 0;
+}
+
+.panel p,
+.details {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.panel p[role="alert"] {
+  color: var(--color-danger);
+}
+
+.recordRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.recordBody {
+  min-width: 0;
+}
+
+.deleteButton {
+  flex-shrink: 0;
+  min-height: var(--control-height-sm);
+  padding: 0 var(--spacing-xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-underline-offset: 3px;
+}
+
+.deleteButton:hover,
+.deleteButton:focus-visible {
+  color: var(--color-danger);
+  text-decoration: underline;
+}
+
+.recordHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.recordHeader h2 {
+  margin-bottom: 0;
+}
+
+.viewAllButton {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--spacing-xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  text-underline-offset: 3px;
+}
+
+.viewAllButton:hover,
+.viewAllButton:focus-visible { 
+  text-decoration: underline;
+}
