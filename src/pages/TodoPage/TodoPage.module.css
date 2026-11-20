@@ -8,11 +8,3 @@
   max-width: var(--content-max-width);
   margin: 0 auto;
 }
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-lg);
-}
