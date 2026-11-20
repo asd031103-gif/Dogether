@@ -9,6 +9,9 @@ export const initialCategories = [
   { id: 5, name: "기타" },
 ];
 
+// 중요도 값 → 화면에 보일 이름
+export const priorityLabels = { high: "높음", medium: "보통", low: "낮음" };
+
 const today = formatDate();
 
 // 처음 실행할 때 보여줄 예시 Todo (오늘 날짜로 생성)
