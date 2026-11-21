@@ -58,6 +58,7 @@ export const initialTodos = [
     completedAt: null,
     allocatedTimeSeconds: 0,
   },
+
 ];
 
 // 카테고리 id → 칩 색 이름 (TodoItem.module.css의 .study 등). 이름이 바뀌어도 id로 연결 (명세)
