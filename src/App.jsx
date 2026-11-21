@@ -11,7 +11,6 @@ import SocialPage from "./pages/SocialPage/SocialPage";
 import ExplorePage from "./pages/ExplorePage/ExplorePage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
-import {mockTodos} from "./data/timerTestData";
 
 function App() {
   return (
@@ -19,7 +18,7 @@ function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<TodoPage />} />
         <Route path="/calender" element={<CalendarPage />} />
-        <Route path="/timer" element={<TimerPage todos = {mockTodos} />} />
+        <Route path="/timer" element={<TimerPage />} />
         <Route path="/statistics" element={<StatisticsPage />} />
         <Route path="/goals" element={<GoalPage />} />
         <Route path="/socials" element={<SocialPage />} />
