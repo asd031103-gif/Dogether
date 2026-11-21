@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Modal from "../../../components/common/ui/Modal";
-import Button from "../../../components/common/ui/Button";
 import Select from "../../../components/common/ui/Select";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
 import { formatDate } from "../../../utils/date";
+import InfoIcon from "./InfoIcon";
 import styles from "./TodoFormModal.module.css";
 
 const priorityOptions = [
@@ -23,6 +23,7 @@ export default function TodoFormModal({ todo, onClose }) {
   const [dueDate, setDueDate] = useState(todo?.dueDate ?? formatDate());
   const [scheduledTime, setScheduledTime] = useState(todo?.scheduledTime ?? "");
   const [priority, setPriority] = useState(todo?.priority ?? "medium");
+  // 기본은 "선택 안 함"(null 저장, 명세). 화면에서는 null을 "기타"로 보여 준다
   const [categoryId, setCategoryId] = useState(
     todo?.categoryId ? String(todo.categoryId) : ""
   );
@@ -60,79 +61,90 @@ export default function TodoFormModal({ todo, onClose }) {
 
   return (
     <Modal isOpen onClose={onClose} title={isEdit ? "할 일 수정" : "할 일 추가"}>
+      {/* 상세 팝업과 같은 모양: 아이콘 + 고정 폭 라벨 + 입력칸 */}
       <form className={styles.form} onSubmit={handleSubmit}>
-        <label className={styles.field}>
-          <span className={styles.label}>제목</span>
-          <input
-            className={styles.input}
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            placeholder="할 일을 입력하세요"
-            required
-            autoFocus
-          />
-        </label>
-
-        <div className={styles.row}>
-          <label className={styles.field}>
-            <span className={styles.label}>날짜</span>
+        <div className={styles.fields}>
+          <label className={styles.row}>
+            <span className={styles.label}>
+              <InfoIcon name="title" className={styles.icon} />
+              제목
+            </span>
             <input
-              type="date"
               className={styles.input}
-              value={dueDate}
-              onChange={(event) => setDueDate(event.target.value)}
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="할 일을 입력하세요"
               required
+              autoFocus
             />
           </label>
 
-          <label className={styles.field}>
-            <span className={styles.label}>시간 (선택)</span>
-            <input
-              type="time"
-              className={styles.input}
-              value={scheduledTime}
-              onChange={(event) => setScheduledTime(event.target.value)}
+          <div className={styles.row}>
+            <span className={styles.label}>
+              <InfoIcon name="date" className={styles.icon} />
+              날짜
+            </span>
+            <div className={styles.pair}>
+              <input
+                type="date"
+                className={styles.input}
+                value={dueDate}
+                onChange={(event) => setDueDate(event.target.value)}
+                aria-label="날짜"
+                required
+              />
+              <input
+                type="time"
+                className={styles.input}
+                value={scheduledTime}
+                onChange={(event) => setScheduledTime(event.target.value)}
+                aria-label="시간 (선택)"
+              />
+            </div>
+          </div>
+
+          <label className={styles.row}>
+            <span className={styles.label}>
+              <InfoIcon name="priority" className={styles.icon} />
+              중요도
+            </span>
+            <Select options={priorityOptions} value={priority} onChange={setPriority} />
+          </label>
+
+          <label className={styles.row}>
+            <span className={styles.label}>
+              <InfoIcon name="category" className={styles.icon} />
+              카테고리
+            </span>
+            <Select options={categoryOptions} value={categoryId} onChange={setCategoryId} />
+          </label>
+
+          <label className={`${styles.row} ${styles.topAligned}`}>
+            <span className={styles.label}>
+              <InfoIcon name="memo" className={styles.icon} />
+              메모
+            </span>
+            <textarea
+              className={`${styles.input} ${styles.textarea}`}
+              rows={3}
+              value={memo}
+              onChange={(event) => setMemo(event.target.value)}
+              placeholder="메모 (선택)"
             />
           </label>
         </div>
-
-        <div className={styles.row}>
-          <label className={styles.field}>
-            <span className={styles.label}>중요도</span>
-            <Select
-              options={priorityOptions}
-              value={priority}
-              onChange={setPriority}
-            />
-          </label>
-
-          <label className={styles.field}>
-            <span className={styles.label}>카테고리</span>
-            <Select
-              options={categoryOptions}
-              value={categoryId}
-              onChange={setCategoryId}
-            />
-          </label>
-        </div>
-
-        <label className={styles.field}>
-          <span className={styles.label}>메모 (선택)</span>
-          <textarea
-            className={`${styles.input} ${styles.textarea}`}
-            rows={3}
-            value={memo}
-            onChange={(event) => setMemo(event.target.value)}
-          />
-        </label>
 
         <div className={styles.actions}>
-          <Button variant="secondary" onClick={onClose}>
+          <button type="button" className={`${styles.actionButton} ${styles.cancel}`} onClick={onClose}>
             취소
-          </Button>
-          <Button type="submit" disabled={!title.trim()}>
-            {isEdit ? "저장" : "추가하기"}
-          </Button>
+          </button>
+          <button
+            type="submit"
+            className={`${styles.actionButton} ${styles.submit}`}
+            disabled={!title.trim()}
+          >
+            {isEdit ? "저장하기" : "추가하기"}
+          </button>
         </div>
       </form>
     </Modal>

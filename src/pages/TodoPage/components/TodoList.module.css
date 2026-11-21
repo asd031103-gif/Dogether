@@ -1,5 +1,8 @@
+/* 카드 높이 고정, 할 일이 많으면 목록만 스크롤 */
 .section {
-  margin-top: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  height: var(--home-todo-card-height);
 }
 
 .header {
@@ -12,16 +15,31 @@
 
 .heading {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text);
+}
+
+.addLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.addIcon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  flex: 1;
+  min-height: 0;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--spacing-md) 0 0; /* 스크롤바가 중요도 뱃지에 붙지 않게 */
+  overflow-y: auto;
+  scrollbar-gutter: stable; /* 스크롤바 자리를 목록 오른쪽 바깥에 따로 둔다 */
   list-style: none;
 }
 

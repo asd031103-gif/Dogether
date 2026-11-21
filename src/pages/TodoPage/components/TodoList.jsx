@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "../../../components/common/ui/Button";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
+import cardStyles from "../../../components/common/ui/Card.module.css";
 import { formatDate } from "../../../utils/date";
 import TodoDetailModal from "./TodoDetailModal";
 import TodoFilter from "./TodoFilter";
@@ -11,8 +12,7 @@ import styles from "./TodoList.module.css";
 export default function TodoList() {
   const { todos, toggleTodo, deleteTodo } = useTodos();
   const categories = useCategories();
-  const [filter, setFilter] = useState("all");
-  const [isImportantOnly, setIsImportantOnly] = useState(false);
+  const [filter, setFilter] = useState("today"); // 카드 이름이 "오늘의 할 일"이라 처음엔 오늘 탭
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTodo, setEditingTodo] = useState(null); // null이면 추가, 할 일이 들어 있으면 수정
   const [detailTodoId, setDetailTodoId] = useState(null); // 상세 창에 보여줄 할 일의 id
@@ -21,16 +21,21 @@ export default function TodoList() {
   // id로 찾아야 수정한 뒤에도 최신 내용이 보인다
   const detailTodo = todos.find((todo) => todo.id === detailTodoId);
 
-  // 오늘 날짜(dueDate)의 할 일만
-  const todayTodos = todos.filter((todo) => todo.dueDate === today);
-
-  // 필터 조건에 맞는 것만 남긴다
-  const visibleTodos = todayTodos.filter((todo) => {
-    if (filter === "incomplete" && todo.isCompleted) return false;
-    if (filter === "completed" && !todo.isCompleted) return false;
-    if (isImportantOnly && todo.priority !== "high") return false; // 중요 = high
-    return true;
-  });
+  // 탭: 전체(모든 날짜) · 중요(높음) · 오늘(dueDate가 오늘) · 완료
+  const visibleTodos = todos
+    .filter((todo) => {
+      if (filter === "important") return todo.priority === "high"; // 중요 = high
+      if (filter === "today") return todo.dueDate === today;
+      if (filter === "completed") return todo.isCompleted;
+      return true; // all
+    })
+    // 완료한 것은 맨 아래로 → 그 안에서 날짜 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
+    .toSorted(
+      (a, b) =>
+        Number(a.isCompleted) - Number(b.isCompleted) ||
+        a.dueDate.localeCompare(b.dueDate) ||
+        (a.scheduledTime ?? "99:99").localeCompare(b.scheduledTime ?? "99:99"),
+    );
 
   function getCategoryName(categoryId) {
     return categories.find((category) => category.id === categoryId)?.name;
@@ -55,24 +60,28 @@ export default function TodoList() {
   }
 
   return (
-    <section className={styles.section}>
+    <section className={`${cardStyles.card} ${styles.section}`}>
       <div className={styles.header}>
         <h2 className={styles.heading}>오늘의 할 일</h2>
-        <Button onClick={openAddForm}>할 일 추가</Button>
+        {/* 공통 Button 모양은 그대로, 안쪽 내용(아이콘+글자) 배치만 홈에서 정한다 */}
+        <Button variant="text" onClick={openAddForm} aria-label="할 일 추가">
+          <span className={styles.addLabel}>
+            <svg className={styles.addIcon} viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            할 일 추가
+          </span>
+        </Button>
       </div>
 
       <TodoFilter
         filter={filter}
         onFilterChange={setFilter}
-        isImportantOnly={isImportantOnly}
-        onImportantOnlyChange={setIsImportantOnly}
       />
 
       {visibleTodos.length === 0 ? (
         <p className={styles.empty}>
-          {todayTodos.length === 0
-            ? "오늘 할 일이 없어요."
-            : "조건에 맞는 할 일이 없어요."}
+          {filter === "today" ? "오늘 할 일이 없어요." : "조건에 맞는 할 일이 없어요."}
         </p>
       ) : (
         <ul className={styles.list}>
@@ -80,6 +89,7 @@ export default function TodoList() {
             <TodoItem
               key={todo.id}
               todo={todo}
+              categoryName={getCategoryName(todo.categoryId)}
               onToggle={toggleTodo}
               onOpen={() => setDetailTodoId(todo.id)}
             />

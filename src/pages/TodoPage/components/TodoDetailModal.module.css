@@ -1,33 +1,126 @@
+/* 제목 아래 태그 줄 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.faded {
+  opacity: 0.5;
+}
+
+/* 정보 행: 아이콘 + 고정 폭 라벨(88px) + 값 → 값이 모두 같은 x에서 시작 */
 .info {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
-  margin: 0 0 var(--spacing-lg);
+  gap: var(--spacing-md);
+  margin: 0;
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .row {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--spacing-md);
+  grid-template-columns: calc(var(--spacing-2xl) * 2 + var(--spacing-sm)) 1fr;
+  align-items: center;
 }
 
 .row dt {
-  min-width: var(--spacing-2xl);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
 
 .row dd {
   margin: 0;
+  font-size: var(--font-size-day);
   color: var(--color-text);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+}
+
+/* 진행 상태: 막대 + 상태 글자 */
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.bar {
+  flex: 1;
+  height: var(--spacing-sm);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.statusText {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
 }
 
 .memo {
   white-space: pre-wrap; /* 메모의 줄바꿈을 그대로 보여준다 */
 }
 
+.noMemo {
+  color: var(--color-text-disabled);
+}
+
+/* 하단 버튼: 같은 너비 두 개 */
 .actions {
   display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-lg);
+}
+
+.actionButton {
+  flex: 1;
+  height: calc(var(--button-height) + var(--spacing-xs));
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: var(--font-size-day);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.edit {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.edit:hover {
+  background: var(--color-primary-light);
+}
+
+.delete {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.delete:hover {
+  background: var(--color-priority-high-bg);
 }
