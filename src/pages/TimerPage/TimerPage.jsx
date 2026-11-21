@@ -1,7 +1,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import TimerDisplay from "./components/TimerDisplay";
-import TimerSetting from "./components/TimerSetting";
 import TodoSelector from "./components/TodoSelector";
 import TimerControls from "./components/TimerControls";
 import TimerModeSelector from "./components/TimerModeSelector";
@@ -10,13 +9,14 @@ import TodoTimeSummary from "./components/TodoTimeSummary";
 
 import styles from "./TimerPage.module.css"
 
-import Button from "../../components/common/ui/Button";
-
-import { saveTimerRecord, loadTimerRecords, getTodoTimeUsage } from "../../utils/timerRecords";
+import { getTodoTimeUsage } from "../../utils/timerRecords";
 import useTimerRecording from "../../hooks/useTimerRecording";
+import { useTodos } from "../../contexts/todoContext";
 
-function TimerPage({ todos = [] }) {
+function TimerPage() {
 
+  const { todos } = useTodos();
+  
   //#region States
 
   //#region 타이머 관련 상태
@@ -29,9 +29,6 @@ function TimerPage({ todos = [] }) {
   // 타이머 모드 상태
   const [timerMode, setTimerMode] = useState("countdown");
 
-  // 시간 설정 입력값
-  const [minutesInput, setMinutesInput] = useState(25);
-  const [secondsInput, setSecondsInput] = useState(0);
   //#endregion
 
   // 선택한 todo
@@ -77,8 +74,6 @@ function TimerPage({ todos = [] }) {
 
   // todo 할당 시간 타이머 세팅
   const applyCountdownTime = (totalSeconds) => {
-    setMinutesInput(Math.floor(totalSeconds / 60));
-    setSecondsInput(totalSeconds % 60);
     setInitialTime(totalSeconds);
     setRemainingTime(totalSeconds);
   };
@@ -124,8 +119,6 @@ function TimerPage({ todos = [] }) {
 
     if (!savePendingSegment(measuredSeconds)) return; // 저장
 
-    setMinutesInput(minutes);
-    setSecondsInput(seconds);
     setInitialTime(time);
     setRemainingTime(time);
   };
@@ -155,7 +148,7 @@ function TimerPage({ todos = [] }) {
 
     if (!Number.isInteger(value) || value < 0) return;
 
-    setTimer(value, secondsInput);
+    setTimer(value, remainingTime % 60);
   };
 
   // 초 입력 변경
@@ -164,7 +157,7 @@ function TimerPage({ todos = [] }) {
 
     if (!Number.isInteger(value) || value < 0 || value > 59) return;
 
-    setTimer(minutesInput, value);
+    setTimer(Math.floor(remainingTime / 60), value);
   };
 
   // todo 변경 시 핸들러
@@ -187,31 +180,26 @@ function TimerPage({ todos = [] }) {
   };
   //#endregion
   
-  // todo 기록 요약용 객체 배열
-  const todoTimeSummaries = todos.map((todo) => ({
-    id: todo.id,
-    title: todo.title,
-    allocatedTimeSeconds: todo.allocatedTimeSeconds,
-    ...getTodoTimeUsage(todo, records),
-  }));
-
   return (
     <div className={styles.timer}>
 
-      <TimerModeSelector
-        mode={timerMode}
-        onChange={handleModeChange}
-        isRunning={isRunning}
-      />
-
       <TimerDisplay
+        isRunning={isRunning}
+        onMinutesChange={handleMinutesChange}
+        onSecondsChange={handleSecondsChange}
         totalTime={timerMode === "countdown" ? initialTime : null}
         time={
           timerMode === "countdown"
             ? remainingTime
             : elapsedTime
         }
-      />
+      >
+        <TimerModeSelector
+          mode={timerMode}
+          onChange={handleModeChange}
+          isRunning={isRunning}
+        />
+      </TimerDisplay>
 
       <TimerControls
         isRunning={isRunning}
@@ -223,16 +211,6 @@ function TimerPage({ todos = [] }) {
         onReset={handleReset}
       />
 
-      {timerMode === "countdown" && isRunning === false && (
-        <TimerSetting
-          minutes={minutesInput}
-          seconds={secondsInput}
-          onMinutesChange={handleMinutesChange}
-          onSecondsChange={handleSecondsChange}
-          disabled={isRunning}
-        />
-      )}
-
       <TodoSelector
         todos={todos}
         selectedTodoId={selectedTodoId}
@@ -242,13 +220,15 @@ function TimerPage({ todos = [] }) {
 
       {recordMessage && <p role="alert">{recordMessage}</p>}
 
-      <TodoTimeSummary items={todoTimeSummaries} loadError={loadError} />
+      <div className={styles.recordPanels}>
+      <TodoTimeSummary />
       <TimerRecordList
         records={records}
         todos={todos}
         loadError={loadError}
         onDelete={(recordId) => { if (window.confirm("이 측정 기록을 삭제할까요?"))removeRecord(recordId); }}
         recordMessage={recordMessage} />
+      </div>
 
     </div>
   );

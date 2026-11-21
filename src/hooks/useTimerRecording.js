@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { saveTimerRecord, loadTimerRecords } from "../utils/timerRecords";
+import { saveTimerRecord, loadTimerRecords, deleteTimerRecord } from "../utils/timerRecords";
 
 export default function useTimerRecording() {
   const segment = useRef(null);

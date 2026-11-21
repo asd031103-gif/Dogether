@@ -66,7 +66,7 @@ function TimerRecordList({ records, todos, loadError, onDelete, recordMessage })
                     <p>아직 저장된 기록이 없습니다.</p>
                 )}
                 {hasRecords && (
-                    <RecordItems records={records.slice(0, 10)} todos={todos} onDelete={onDelete} />
+                    <RecordItems records={records.slice(0, 6)} todos={todos} onDelete={onDelete} />
                 )}
             </section>
 

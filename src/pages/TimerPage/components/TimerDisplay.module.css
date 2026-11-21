@@ -44,6 +44,14 @@
   overflow-wrap: anywhere;
 }
 
+.modeSelector {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
 .time {
   color: #12264d;
   font-size: clamp(32px, 9vw, 48px);
@@ -55,4 +63,39 @@
   color: #536b94;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
+}
+
+.timeInputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.timeInput {
+  width: 2.4ch;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed #a8bee4;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.timeInput::-webkit-inner-spin-button,
+.timeInput::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.timeInput:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

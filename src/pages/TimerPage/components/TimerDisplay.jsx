@@ -13,7 +13,14 @@ function formatTime(time) {
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-function TimerDisplay({ time, totalTime = null }) {
+function TimerDisplay({
+    time,
+    totalTime = null,
+    isRunning = false,
+    onMinutesChange,
+    onSecondsChange,
+    children,
+}) {
     const gradientId = useId();
     const isStopwatch = totalTime === null;
     const ratio = isStopwatch
@@ -52,8 +59,36 @@ function TimerDisplay({ time, totalTime = null }) {
                     </>
                 )}
             </svg>
+            <div className={styles.modeSelector}>{children}</div>
             <div className={styles.readout}>
-                <span className={styles.time}>{formatTime(time)}</span>
+                {!isStopwatch && !isRunning ? (
+                    <div className={`${styles.time} ${styles.timeInputs}`}>
+                        <input
+                            className={styles.timeInput}
+                            aria-label="카운트다운 분"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={String(Math.floor(time / 60)).padStart(2, "0")}
+                            onChange={onMinutesChange}
+                            onFocus={(event) => event.target.select()}
+                        />
+                        <span aria-hidden="true">:</span>
+                        <input
+                            className={styles.timeInput}
+                            aria-label="카운트다운 초"
+                            type="number"
+                            min="0"
+                            max="59"
+                            step="1"
+                            value={String(time % 60).padStart(2, "0")}
+                            onChange={onSecondsChange}
+                            onFocus={(event) => event.target.select()}
+                        />
+                    </div>
+                ) : (
+                    <span className={styles.time}>{formatTime(time)}</span>
+                )}
                 {!isStopwatch && (
                     <span className={styles.total}>/ {formatTime(totalTime)}</span>
                 )}
