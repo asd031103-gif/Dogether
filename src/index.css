@@ -91,6 +91,21 @@
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
   --gradient-progress: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 
+  /* Home (TodoPage) — 홈 디자인 시안 값 */
+  --gradient-streak: linear-gradient(90deg, #d2e2fd, #c4f0e9);
+  --font-size-display: 48px;
+  --color-participant-other: #94a3b8;
+  --home-todo-card-height: 490px;
+  --color-priority-high: #b91c1c;
+  --color-priority-high-bg: #fee2e2;
+  --color-priority-medium: #c2410c;
+  --color-priority-medium-bg: #ffedd5;
+  --color-priority-low: #15803d;
+  --color-priority-low-bg: #dcfce7;
+  --badge-height: 24px;
+  --badge-padding-x: 10px;
+  --font-size-day: 15px;
+
   /* Transition */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;

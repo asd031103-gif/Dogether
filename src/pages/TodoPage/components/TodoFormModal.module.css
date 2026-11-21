@@ -1,28 +1,55 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-md);
-}
-
-.field {
+/* 입력 줄 묶음: 줄 사이 16px, 아래에 버튼과 나누는 구분선 */
+.fields {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  min-width: 0;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 상세 팝업과 같은 줄: 아이콘+라벨(88px 고정) + 입력칸 */
+.row {
+  display: grid;
+  grid-template-columns: calc(var(--spacing-2xl) * 2 + var(--spacing-sm)) minmax(0, 1fr);
+  align-items: center;
+}
+
+.topAligned {
+  align-items: start;
+}
+
+.topAligned .label {
+  padding-top: var(--spacing-sm);
 }
 
 .label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
 
+.icon {
+  flex-shrink: 0;
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+}
+
+/* 날짜 + 시간 나란히 */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--spacing-sm);
+}
+
 .input {
+  min-width: 0;
   min-height: var(--input-height);
   padding: 0 var(--spacing-md);
   border: 1px solid var(--color-border);
@@ -43,18 +70,60 @@
   resize: vertical;
 }
 
+/* 하단 버튼: 같은 너비 두 개 (상세 팝업과 같은 크기) */
 .actions {
   display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-lg);
 }
 
-/* 좁은 화면에서는 한 줄에 하나씩 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
+.actionButton {
+  flex: 1;
+  height: calc(var(--button-height) + var(--spacing-xs));
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-day);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
 
+.actionButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 
-/* 좁은 화면에서는 한 줄에 하나씩 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
+.cancel {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.cancel:hover {
+  background: var(--color-surface-hover);
+}
+
+.submit {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.submit:disabled {
+  border-color: var(--color-disabled-background);
+  background: var(--color-disabled-background);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 좁은 화면: 라벨을 입력칸 위로 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
 @media (max-width: 480px) {
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xs);
   }
 }

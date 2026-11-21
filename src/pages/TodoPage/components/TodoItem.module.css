@@ -2,27 +2,80 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  min-height: calc(var(--control-height-lg) + var(--spacing-md)); /* 64px */
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.checkbox {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  accent-color: var(--color-primary);
+.item:last-child {
+  border-bottom: none;
+}
+
+/* 체크 터치 영역 44px */
+.checkArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(var(--button-height) + var(--spacing-xs));
+  height: calc(var(--button-height) + var(--spacing-xs));
   cursor: pointer;
 }
 
-.titleButton {
+/* 브라우저 기본 네모 대신 동그라미 (D3) */
+.checkbox {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  margin: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.checkbox:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.checkbox:checked::after {
+  content: "✓";
+  color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 제목 + 바로 뒤 카테고리 칩. 제목이 길면 말줄임 */
+.titleArea {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.titleButton {
+  min-width: 0;
+  overflow: hidden;
   padding: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   border: none;
   background: none;
   text-align: left;
   font: inherit;
   font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text);
   cursor: pointer;
 }
@@ -42,18 +95,86 @@
   text-decoration: line-through;
 }
 
-.time {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-}
-
+/* 칩·뱃지 공통 모양 */
+.category,
 .priority {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
 }
 
-.high { color: var(--color-danger); }
-.medium { color: var(--color-primary); }
-.low { color: var(--color-text-secondary); }
+.category {
+  font-weight: var(--font-weight-medium);
+}
+
+/* 카테고리 색: 팀 카테고리 토큰 */
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+
+.completed .category {
+  opacity: 0.5;
+}
+
+/* 날짜·시간: 달력 아이콘 + "2026.09.25 (금) 16:00" */
+.dateTime {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.calendarIcon {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}
+
+/* 중요도 뱃지: 높음 빨강·보통 주황·낮음 초록 */
+.priority {
+  font-weight: var(--font-weight-semibold);
+}
+
+.high { background: var(--color-priority-high-bg); color: var(--color-priority-high); }
+.medium { background: var(--color-priority-medium-bg); color: var(--color-priority-medium); }
+.low { background: var(--color-priority-low-bg); color: var(--color-priority-low); }
+
+/* 더보기 버튼 44px 터치 영역 */
+.moreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(var(--button-height) + var(--spacing-xs));
+  height: calc(var(--button-height) + var(--spacing-xs));
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.moreButton:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.moreButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.kebabIcon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
