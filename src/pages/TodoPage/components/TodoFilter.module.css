@@ -2,22 +2,32 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-xs);
   margin-bottom: var(--spacing-md);
 }
 
-.importantOnly {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  margin-left: var(--spacing-sm);
-  font-size: var(--font-size-sm);
+.tab {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
   color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
   cursor: pointer;
 }
 
-.importantOnly input {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  accent-color: var(--color-primary);
+.tab:hover {
+  color: var(--color-primary);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
 }

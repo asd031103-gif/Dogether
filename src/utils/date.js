@@ -14,3 +14,33 @@ export function formatDateTime(date = new Date()) {
   const seconds = String(date.getSeconds()).padStart(2, "0");
   return `${formatDate(date)}T${hours}:${minutes}:${seconds}`;
 }
+
+
+// "2026-11-23"까지 오늘부터 며칠 남았나 (지났으면 음수)
+export function getRemainingDays(endDate) {
+  const end = new Date(`${endDate}T00:00:00`);
+  const today = new Date(`${formatDate()}T00:00:00`);
+  return Math.round((end - today) / (1000 * 60 * 60 * 24));
+}
+
+// 기준 날짜가 들어 있는 주의 월~일 7일 ["2026-11-16", ..., "2026-11-22"]
+export function getWeekDates(base = new Date()) {
+  const monday = new Date(base);
+  const dayIndex = (base.getDay() + 6) % 7; // getDay()는 일=0이라서 월=0 ~ 일=6으로 바꾼다
+  monday.setDate(base.getDate() - dayIndex);
+
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(monday);
+    day.setDate(monday.getDate() + i);
+    return formatDate(day);
+  });
+}
+
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+// "2026-11-21" → "2026.11.21 (토)"
+export function formatDateWithWeekday(date) {
+  const [year, month, day] = date.split("-");
+  const weekday = WEEKDAYS[new Date(`${date}T00:00:00`).getDay()];
+  return `${year}.${month}.${day} (${weekday})`;
+}
