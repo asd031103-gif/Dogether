@@ -1,10 +1,12 @@
+import logo from "../../../assets/logo.png";
 import styles from "./Header.module.css";
 
 function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.logo}>
-        <span className={styles.logoMark} />
+        {/* 옆에 "Dogether" 글자가 있어서 그림은 읽지 않게 alt를 비운다 */}
+        <img src={logo} alt="" className={styles.logoMark} />
         <h1>Dogether</h1>
       </div>
 

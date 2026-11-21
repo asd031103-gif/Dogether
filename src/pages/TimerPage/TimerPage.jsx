@@ -9,20 +9,34 @@ import TodoTimeSummary from "./components/TodoTimeSummary";
 
 import styles from "./TimerPage.module.css"
 
-import {getTodoTimeUsage} from "../../utils/timerRecords";
+import { useLocation } from "react-router-dom";
+import {getTodoTimeUsage, loadTimerRecords} from "../../utils/timerRecords";
 import useTimerRecording from "../../hooks/useTimerRecording";
 import {useTodos} from "../../contexts/todoContext";
+
+// [유빈 추가 2026-11-21, 창호님 동의] 홈 할 일 ▶로 들어오면 그 할 일의 남은 예상 시간으로 시작 (없으면 기본 25분)
+function getStartSeconds(todo) {
+  if (!todo) return 1500;
+  try {
+    return getTodoTimeUsage(todo, loadTimerRecords()).remainingSeconds || 1500;
+  } catch {
+    return 1500;
+  }
+}
 
 function TimerPage() {
 
   const { todos } = useTodos();
+  const location = useLocation();
+  // 홈 ▶ 버튼이 넘긴 할 일 (처음 열 때 한 번만 읽는다)
+  const [startTodo] = useState(() => todos.find((todo) => todo.id === location.state?.todoId));
   
   //#region States
 
   //#region 타이머 관련 상태
   // 타이머 상태
-  const [initialTime, setInitialTime] = useState(1500);
-  const [remainingTime, setRemainingTime] = useState(1500); // 카운트다운 모드 남은 시간
+  const [initialTime, setInitialTime] = useState(() => getStartSeconds(startTodo));
+  const [remainingTime, setRemainingTime] = useState(() => getStartSeconds(startTodo)); // 카운트다운 모드 남은 시간
   const [elapsedTime, setElapsedTime] = useState(0); // 스톱워치 모드 경과 시간
   const [isRunning, setIsRunning] = useState(false);
 
@@ -32,7 +46,7 @@ function TimerPage() {
   //#endregion
 
   // 선택한 todo
-  const [selectedTodoId, setSelectedTodoId] = useState(null);
+  const [selectedTodoId, setSelectedTodoId] = useState(startTodo?.id ?? null);
 
   // 기록 측정 & 저장 커스텀 훅
   const { records, loadError, startSegment, savePendingSegment, removeRecord, recordMessage } = useTimerRecording();

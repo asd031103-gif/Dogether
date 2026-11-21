@@ -10,7 +10,7 @@ import TogetherGoalCard from "./components/TogetherGoalCard";
 
 const DAY_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
 
-// 오늘(오늘 아직 안 했으면 어제)부터 거꾸로 하루씩, 실천한 날이 몇 일 이어지나
+// 오늘(오늘 기록이 없으면 어제)부터 거꾸로 하루씩, 접속한 날이 몇 일 이어지나
 function countStreak(practicedDates) {
   const day = new Date();
   if (!practicedDates.has(formatDate(day))) day.setDate(day.getDate() - 1);
@@ -25,15 +25,11 @@ function countStreak(practicedDates) {
 
 function TodoPage() {
   const displayName = "유빈";
-  const { todos } = useTodos();
+  const { visitDates } = useTodos();
   const today = formatDate();
 
-  // shortcut: 창호님 practiceSummary 전이라 "할 일을 하나라도 완료한 날"을 실천일로 계산, 받으면 교체
-  const practicedDates = new Set(
-    todos
-      .filter((todo) => todo.isCompleted && todo.completedAt)
-      .map((todo) => todo.completedAt.slice(0, 10)),
-  );
+  // 실천일 = 접속한 날 (팀 합의 2026-11-21). 이름은 명세 practiceSummary.practicedDates를 따른다
+  const practicedDates = new Set(visitDates);
 
   const weekDays = getWeekDates().map((date, i) => ({
     dayName: DAY_NAMES[i],

@@ -1,0 +1,47 @@
+/* [추가된 버튼 디자인 · 2026-11-21] 세그먼트: 이어 붙은 버튼 묶음에서 하나만 고른다
+   (예: 홈 기간 오늘·이번 주·이번 달, 할 일 폼 중요도 높음·보통·낮음)
+   segmented: 바깥 회색 틀(칸은 같은 너비로 나뉨) / segment: 칸 버튼 / active: 선택된 칸(흰 바탕 + 파란 글자) */
+.segmented {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-md);
+  background: var(--color-section-bg);
+  border: 1px solid var(--color-border);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-height: calc(var(--button-height) - var(--spacing-sm)); /* 바깥 틀 포함 버튼 높이와 맞춤 */
+  padding: 0 var(--spacing-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.segment:hover {
+  color: var(--color-primary);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-card);
+}
