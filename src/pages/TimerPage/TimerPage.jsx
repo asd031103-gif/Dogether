@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect} from "react";
 import TimerDisplay from "./components/TimerDisplay";
 import TimerSetting from "./components/TimerSetting";
 import TodoSelector from "./components/TodoSelector";
@@ -10,12 +10,13 @@ import TodoTimeSummary from "./components/TodoTimeSummary";
 
 import styles from "./TimerPage.module.css"
 
-import Button from "../../components/common/ui/Button";
-
-import { saveTimerRecord, loadTimerRecords, getTodoTimeUsage } from "../../utils/timerRecords";
+import {getTodoTimeUsage} from "../../utils/timerRecords";
 import useTimerRecording from "../../hooks/useTimerRecording";
+import {useTodos} from "../../contexts/todoContext";
 
-function TimerPage({ todos = [] }) {
+function TimerPage() {
+  
+  const { todos } = useTodos();
 
   //#region States
 

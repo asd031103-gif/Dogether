@@ -1,0 +1,30 @@
+.page {
+  display: grid;
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 1040px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--spacing-lg);
+}
+
+.page h1 {
+  font-size: var(--font-size-xl);
+}
+
+.range {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-md);
+  }
+}
