@@ -9,7 +9,7 @@ const GoalCard = ({ goal, progress, onDelete, onEdit }) => {
 
       <div>
         <p>
-          진행도: {progress.currentAmount} / {progress.targetAmount}
+          진행도: {Number(progress.currentAmount.toFixed(2))} / {progress.targetAmount}
           {goal.unit} ({progress.progressRate.toFixed(1)}%)
         </p>
         <progress value={progress.progressRate} max="100" />

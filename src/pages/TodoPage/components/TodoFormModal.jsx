@@ -2,6 +2,7 @@ import { useState } from "react";
 import Modal from "../../../components/common/ui/Modal";
 import Select from "../../../components/common/ui/Select";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
+import { useGoals } from "../../../contexts/goalContext";
 import { formatDate } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import styles from "./TodoFormModal.module.css";
@@ -13,10 +14,13 @@ const priorityOptions = [
 ];
 
 // todo를 받으면 "수정", 안 받으면 "추가"
-// shortcut: 목표 연결(goalId) 선택은 태규님 목표 데이터 연동 때 추가 (6단계)
 export default function TodoFormModal({ todo, onClose }) {
   const { addTodo, updateTodo } = useTodos();
   const categories = useCategories();
+  const { myGoals } = useGoals();
+  const [goalId, setGoalId] = useState(String(todo?.goalId ?? ""));
+  const [goalAmount, setGoalAmount] = useState(todo?.goalAmount ?? 1);
+  const selectedGoal = myGoals.find((goal) => String(goal.id) === goalId);
   const isEdit = Boolean(todo);
 
   const [title, setTitle] = useState(todo?.title ?? "");
@@ -43,6 +47,8 @@ export default function TodoFormModal({ todo, onClose }) {
 
     const todoInput = {
       title: title.trim(),
+      goalId: selectedGoal?.id ?? null,
+      goalAmount: selectedGoal?.type === "quantity" ? Number(goalAmount) : undefined,
       dueDate,
       priority,
       categoryId: categoryId ? Number(categoryId) : null,
@@ -118,6 +124,21 @@ export default function TodoFormModal({ todo, onClose }) {
             </span>
             <Select options={categoryOptions} value={categoryId} onChange={setCategoryId} />
           </label>
+
+          <label className={styles.row}>
+            <span className={styles.label}>연결 목표</span>
+            <select className={styles.input} value={selectedGoal ? goalId : ""} onChange={(event) => setGoalId(event.target.value)}>
+              <option value="">선택 안 함</option>
+              {myGoals.map((goal) => <option key={goal.id} value={goal.id}>{goal.title}</option>)}
+            </select>
+          </label>
+          {selectedGoal?.type === "quantity" && (
+            <label className={styles.row}>
+              <span className={styles.label}>기여량 ({selectedGoal.unit})</span>
+              <input className={styles.input} type="number" min="0.01" step="any" required
+                value={goalAmount} onChange={(event) => setGoalAmount(event.target.value)} />
+            </label>
+          )}
 
           <label className={`${styles.row} ${styles.topAligned}`}>
             <span className={styles.label}>

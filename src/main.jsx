@@ -6,11 +6,14 @@ import { BrowserRouter } from "react-router-dom";
 import './index.css'
 import App from './App.jsx'
 import TodoProvider from './contexts/TodoProvider.jsx'
+import GoalProvider from './contexts/GoalProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <TodoProvider>
-      <App />
+      <GoalProvider>
+        <App />
+      </GoalProvider>
     </TodoProvider>
   </BrowserRouter>
 )

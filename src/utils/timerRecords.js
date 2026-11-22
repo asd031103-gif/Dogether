@@ -1,4 +1,37 @@
 const STORAGE_KEY = "dogether-timer-records";
+const RECORDS_CHANGED = "dogether-timer-records-changed";
+let lastRaw;
+let lastSnapshot = [];
+
+export function getTimerRecordSnapshot() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw !== lastRaw) {
+    lastRaw = raw;
+    try {
+      lastSnapshot = loadTimerRecords();
+    } catch {
+      lastSnapshot = [];
+    }
+  }
+  return lastSnapshot;
+}
+
+export function subscribeToTimerRecords(listener) {
+  function onStorage(event) {
+    if (event.key === STORAGE_KEY || event.key === null) listener();
+  }
+  window.addEventListener(RECORDS_CHANGED, listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(RECORDS_CHANGED, listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function persistTimerRecords(records) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  window.dispatchEvent(new Event(RECORDS_CHANGED));
+}
 
 // 시간 기록 불러오기 
 export function loadTimerRecords() {
@@ -28,7 +61,7 @@ export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds })
   };
   const newRecordsList = [timeRecord, ...records];
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(newRecordsList));
+  persistTimerRecords(newRecordsList);
   return newRecordsList;
 }
 
@@ -38,7 +71,7 @@ export function deleteTimerRecord(recordId) {
     (record) => record.id !== recordId
   );
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextRecords));
+  persistTimerRecords(nextRecords);
   return nextRecords;
 }
 

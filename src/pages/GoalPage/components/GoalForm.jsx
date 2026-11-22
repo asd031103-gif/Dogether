@@ -47,6 +47,7 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
     onSubmit({
       ...formData,
       targetAmount: Number(formData.targetAmount),
+      unit: formData.type === "time" ? "시간" : formData.unit.trim(),
     });
   };
 
@@ -107,7 +108,8 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
         <input
           id="goal-unit"
           name="unit"
-          value={formData.unit}
+          value={formData.type === "time" ? "시간" : formData.unit}
+          readOnly={formData.type === "time"}
           onChange={handleChange}
           placeholder="권, 시간 등"
           required
