@@ -35,7 +35,7 @@ function TimerPage() {
   const [selectedTodoId, setSelectedTodoId] = useState(null);
 
   // 기록 측정 & 저장 커스텀 훅
-  const { records, loadError, startSegment, savePendingSegment, removeRecord, recordMessage } = useTimerRecording();
+  const { records, loadError, startSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage } = useTimerRecording();
 
   //#endregion
 
@@ -44,6 +44,10 @@ function TimerPage() {
 
   // 선택된 todo 객체
   const selectedTodo = todos.find((todo) => todo.id === selectedTodoId);
+  const pendingSeconds = getPendingSeconds(measuredSeconds);
+  const todoTimeRemaining = selectedTodo
+    ? getTodoTimeUsage(selectedTodo, records).remainingSeconds
+    : null;
 
   //#region 타이머 작동 관련 (타이머 작동 & 종료)
   // 타이머 시간 감소 (타이머 작동 중 일 시)
@@ -70,6 +74,22 @@ function TimerPage() {
     savePendingSegment(measuredSeconds);
     setIsRunning(false);
   }, [isRunning, timerMode, remainingTime, measuredSeconds, savePendingSegment]);
+
+  // 저장된 시간과 현재 측정 구간을 합산해 두 모드의 할당 시간 도달을 확인한다.
+  useEffect(() => {
+    if (
+      !isRunning ||
+      !selectedTodo ||
+      selectedTodo.isCompleted ||
+      !Number.isFinite(selectedTodo.allocatedTimeSeconds) ||
+      selectedTodo.allocatedTimeSeconds <= 0 ||
+      pendingSeconds <= 0 ||
+      pendingSeconds < todoTimeRemaining
+    ) return;
+
+    setIsRunning(false);
+    savePendingSegment(measuredSeconds);
+  }, [isRunning, selectedTodo, pendingSeconds, todoTimeRemaining, measuredSeconds, savePendingSegment]);
   //#endregion
 
   // todo 할당 시간 타이머 세팅
