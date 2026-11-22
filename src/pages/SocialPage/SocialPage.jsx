@@ -2,6 +2,7 @@
 import { mockUsers } from "../../data/socialMockData";
 import { useSocial } from "../../contexts/socialContext";
 import TogetherGroups from "./components/TogetherGroups";
+import SocialNotifications from "./components/SocialNotifications";
 
 import ProfileCard from "./components/ProfileCard";
 import FriendList from "./components/FriendList";
@@ -128,6 +129,7 @@ const SocialPage = () => {
         onRemove={handleRemoveFriend}
       />
 
+      <SocialNotifications />
       <TogetherGroups />
 
       <h2>사용자 검색</h2>
