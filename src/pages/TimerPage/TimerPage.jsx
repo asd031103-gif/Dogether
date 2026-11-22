@@ -9,13 +9,15 @@ import TodoTimeSummary from "./components/TodoTimeSummary";
 
 import styles from "./TimerPage.module.css"
 
-import {getTodoTimeUsage} from "../../utils/timerRecords";
+import { getTodoTimeUsage, getUserTimerRecords } from "../../utils/timerRecords";
+import { useSocial } from "../../contexts/socialContext";
 import useTimerRecording from "../../hooks/useTimerRecording";
 import {useTodos} from "../../contexts/todoContext";
 
 function TimerPage() {
 
   const { todos } = useTodos();
+  const { currentUserId } = useSocial();
   
   //#region States
 
@@ -35,7 +37,7 @@ function TimerPage() {
   const [selectedTodoId, setSelectedTodoId] = useState(null);
 
   // 기록 측정 & 저장 커스텀 훅
-  const { records, loadError, startSegment, savePendingSegment, removeRecord, recordMessage } = useTimerRecording();
+  const { records, loadError, startSegment, savePendingSegment, removeRecord, recordMessage } = useTimerRecording(currentUserId);
 
   //#endregion
 
@@ -223,7 +225,7 @@ function TimerPage() {
       <div className={styles.recordPanels}>
       <TodoTimeSummary />
       <TimerRecordList
-        records={records}
+        records={getUserTimerRecords(records, currentUserId)}
         todos={todos}
         loadError={loadError}
         onDelete={(recordId) => { if (window.confirm("이 측정 기록을 삭제할까요?"))removeRecord(recordId); }}

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { saveTimerRecord, loadTimerRecords, deleteTimerRecord } from "../utils/timerRecords";
 
-export default function useTimerRecording() {
+export default function useTimerRecording(userId) {
   const segment = useRef(null);
   const [recordMessage, setRecordMessage] = useState("");
 
@@ -22,6 +22,7 @@ export default function useTimerRecording() {
     // 저장에 실패해 재시도하더라도 처음 정지한 시각과 측정값을 사용합니다.
     current.record ??= {
       todoId: current.todoId,
+      userId,
       startedAt: current.startedAt,
       endedAt: new Date().toISOString(),
       durationSeconds: measuredSeconds - current.startSeconds,
@@ -44,7 +45,7 @@ export default function useTimerRecording() {
       setRecordMessage("기록을 저장하지 못했습니다. 다시 시도해 주세요.");
       return null;
     }
-  }, [records]);
+  }, [records, userId]);
 
   // 기록 측정 시작 
   const startSegment = (todoId, measuredSeconds) => {

@@ -44,6 +44,11 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
       return;
     }
 
+    if (formData.type === "quantity" && !formData.unit.trim()) {
+      alert("수량 단위를 입력해주세요.");
+      return;
+    }
+
     onSubmit({
       ...formData,
       targetAmount: Number(formData.targetAmount),
@@ -160,6 +165,7 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
         <select
           id="goal-visibility"
           name="visibility"
+          disabled={initialData?.togetherGroupId != null}
           value={formData.visibility}
           onChange={handleChange}
         >
@@ -168,6 +174,8 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
           <option value="public">전체 공개</option>
         </select>
       </div>
+
+      {initialData?.togetherGroupId != null && <p>같이하기 참여자에게 진행률이 표시됩니다.</p>}
 
       <button type="submit">{initialData ? "수정 완료" : "목표 추가"}</button>
     </form>

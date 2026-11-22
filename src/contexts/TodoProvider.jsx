@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { TodoContext } from "./todoContext";
+import { useSocial } from "./socialContext";
 import { initialTodos } from "../data/todoData";
 import { formatDateTime } from "../utils/date";
 
@@ -25,6 +26,7 @@ function loadNextId(todos) {
 }
 
 export default function TodoProvider({ children }) {
+  const { currentUserId } = useSocial();
   const [todos, setTodos] = useState(loadTodos);
   const [nextId, setNextId] = useState(() => loadNextId(todos));
 
@@ -38,8 +40,7 @@ export default function TodoProvider({ children }) {
     if (!todoInput.title?.trim()) return; // 제목 없으면 추가하지 않음
 
     const newTodo = {
-      // shortcut: userId 1 고정, 태규님 useCurrentUser() 나오면 교체
-      userId: 1,
+      userId: currentUserId,
       priority: "medium",
       categoryId: null,
       goalId: null,
@@ -82,7 +83,13 @@ export default function TodoProvider({ children }) {
 
   return (
     <TodoContext.Provider
-      value={{ todos, addTodo, updateTodo, deleteTodo, toggleTodo }}
+      value={{
+        todos: todos.filter((todo) =>
+          todo.userId === currentUserId || (currentUserId === 101 && todo.userId === 1)
+        ),
+        allTodos: todos,
+        addTodo, updateTodo, deleteTodo, toggleTodo,
+      }}
     >
       {children}
     </TodoContext.Provider>

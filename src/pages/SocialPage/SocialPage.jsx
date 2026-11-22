@@ -1,40 +1,13 @@
 
-import { useEffect, useState } from "react";
-
-import { mockUsers, mockFriendships } from "../../data/socialMockData";
+import { mockUsers } from "../../data/socialMockData";
+import { useSocial } from "../../contexts/socialContext";
+import TogetherGroups from "./components/TogetherGroups";
 
 import ProfileCard from "./components/ProfileCard";
 import FriendList from "./components/FriendList";
 
 const SocialPage = () => {
-  const [currentUserId, setCurrentUserId] = useState(101);
-
-  // 저장된 친구 관계 데이터 불러오기
-  const [friendships, setFriendships] = useState(() => {
-    const saved = localStorage.getItem("dogether-friendships");
-
-    if (saved !== null) {
-      try {
-        const parsed = JSON.parse(saved);
-
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      } catch (error) {
-        console.error("친구 관계 불러오기 실패:", error);
-      }
-    }
-
-    return mockFriendships;
-  });
-
-  // 친구 관계 데이터 변경 시 저장
-  useEffect(() => {
-    localStorage.setItem(
-      "dogether-friendships",
-      JSON.stringify(friendships)
-    );
-  }, [friendships]);
+  const { currentUserId, setCurrentUserId, friendships, setFriendships } = useSocial();
 
   const currentUser = mockUsers.find(
     (user) => user.id === currentUserId
@@ -154,6 +127,8 @@ const SocialPage = () => {
         currentUserId={currentUser.id}
         onRemove={handleRemoveFriend}
       />
+
+      <TogetherGroups />
 
       <h2>사용자 검색</h2>
 

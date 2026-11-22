@@ -47,7 +47,7 @@ export function loadTimerRecords() {
 }
 
 // 새로운 시간 기록 추가 및 저장 하기 return 기록 배열
-export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds }) {
+export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds, userId }) {
 
   const records = loadTimerRecords();
   const lastId = records.reduce((maxId, record) => Math.max(maxId, record.id), 0);
@@ -55,6 +55,7 @@ export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds })
   const timeRecord = {
     id: lastId + 1,
     todoId,
+    userId,
     startedAt,
     endedAt,
     durationSeconds,
@@ -73,6 +74,11 @@ export function deleteTimerRecord(recordId) {
 
   persistTimerRecords(nextRecords);
   return nextRecords;
+}
+
+export function getUserTimerRecords(records, userId) {
+  // 사용자 구분을 도입하기 전의 기록은 기존 테스트 사용자 A 소유다.
+  return records.filter((record) => (record.userId ?? 101) === userId);
 }
 
 // todo 누적 기록 계산 및 남은 시간 계산 return {누적 시간, 남은 시간}
