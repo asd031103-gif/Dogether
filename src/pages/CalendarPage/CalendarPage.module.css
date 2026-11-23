@@ -1,0 +1,23 @@
+/* 페이지 전체: 회색 바탕 + 여백 */
+.page {
+  min-height: 100%;
+  padding: var(--page-padding);
+  background: var(--color-background);
+}
+
+/* 왼쪽 2 : 오른쪽 1로 칸 나누기 */
+.columns {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+/* 화면 폭 1100px 이하: 1칸으로 (위아래로 쌓기) */
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
