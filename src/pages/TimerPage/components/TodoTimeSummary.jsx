@@ -7,8 +7,8 @@ function TodoTimeSummary() {
 
   return (
     <>
-        {/* 타이머 화면 안이라 ▶(타이머로 이동) 버튼은 숨김 — 유빈 추가 */}
-        <TodoList className={styles.panel} showTimerButton={false} />
+        {/* onTimerClick을 안 넘겨서 ▶는 숨김. 타이머 화면용 동작이 필요하면 onTimerClick={(todo) => ...} 추가 — 유빈 */}
+        <TodoList className={styles.panel} />
     </>
   );
 }

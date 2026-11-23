@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import Button from "../../../components/common/ui/Button";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
 import cardStyles from "../../../components/common/ui/Card.module.css";
@@ -17,10 +16,10 @@ import TodoFormModal from "./TodoFormModal";
 import TodoItem from "./TodoItem";
 import styles from "./TodoList.module.css";
 
-// showTimerButton: 타이머 화면 안에서 쓸 때는 false (이미 타이머라 ▶가 필요 없음)
-export default function TodoList({ showTimerButton = true }) {
+// onTimerClick(todo): ▶를 눌렀을 때 할 일 (쓰는 페이지마다 다르게 넘긴다)
+// 안 넘기면 ▶를 그리지 않는다
+export default function TodoList({ onTimerClick }) {
   const { todos, toggleTodo, deleteTodo } = useTodos();
-  const navigate = useNavigate();
   const categories = useCategories();
   // 기간: today | week (처음엔 오늘). 한 달처럼 긴 범위는 캘린더 담당이라 홈에는 두지 않는다
   const [period, setPeriod] = useState("today");
@@ -88,8 +87,8 @@ export default function TodoList({ showTimerButton = true }) {
         categoryName={getCategoryName(todo.categoryId)}
         onToggle={toggleTodo}
         onOpen={() => setDetailTodoId(todo.id)}
-        // 타이머 화면이 이 할 일을 골라 둔 채로 열리게 id를 같이 넘긴다
-        onStartTimer={showTimerButton ? () => navigate("/timer", { state: { todoId: todo.id } }) : undefined}
+        // ▶ 동작은 부모 페이지가 정한다. 누른 할 일을 그대로 넘겨 준다
+        onStartTimer={onTimerClick ? () => onTimerClick(todo) : undefined}
       />
     );
   }

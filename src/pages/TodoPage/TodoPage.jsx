@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useTodos } from "../../contexts/todoContext";
 import { formatDate, getWeekDates } from "../../utils/date";
 import styles from "./TodoPage.module.css";
@@ -26,6 +27,7 @@ function countStreak(practicedDates) {
 function TodoPage() {
   const displayName = "유빈";
   const { visitDates } = useTodos();
+  const navigate = useNavigate();
   const today = formatDate();
 
   // 실천일 = 접속한 날 (팀 합의 2026-11-21). 이름은 명세 practiceSummary.practicedDates를 따른다
@@ -56,7 +58,8 @@ function TodoPage() {
               <TodayTodoSummaryCard />
               <WeeklyGoalCard />
             </div>
-            <TodoList />
+            {/* 홈의 ▶: 타이머 화면이 이 할 일을 골라 둔 채로 열리게 id를 같이 넘긴다 */}
+            <TodoList onTimerClick={(todo) => navigate("/timer", { state: { todoId: todo.id } })} />
           </div>
 
           <aside className={styles.sideColumn}>
