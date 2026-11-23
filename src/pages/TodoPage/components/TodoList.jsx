@@ -46,8 +46,12 @@ export default function TodoList({ onTimerClick }) {
     completed: periodTodos.filter((todo) => todo.isCompleted).length,
   };
 
-  // 묶을 날짜 = 마감일, 마감이 기간 뒤면 기간 마지막 날 (기간 할 일은 한 번만 보이게)
-  const groupDateOf = (todo) => (todo.dueDate > end ? end : todo.dueDate);
+  // 묶을 날짜: 하루짜리 = 마감일, 기간 할 일 = 시작일 (기간 앞에서 시작했으면 기간 첫날)
+  // → 기간 할 일은 시작하는 날 줄에 한 번만 보인다 (D15)
+  const groupDateOf = (todo) => {
+    if (!todo.startDate) return todo.dueDate;
+    return todo.startDate < start ? start : todo.startDate;
+  };
 
   // 2) 상태 탭 → 3) 날짜 → 미완료 먼저 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
   const visibleTodos = periodTodos
