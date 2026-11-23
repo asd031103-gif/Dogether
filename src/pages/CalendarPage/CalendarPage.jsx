@@ -4,6 +4,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
 import CalendarHeader from "./components/CalendarHeader";
+import CategoryLegend from "./components/CategoryLegend";
 import styles from "./CalendarPage.module.css";
 
 export default function CalendarPage() {
@@ -35,6 +36,7 @@ export default function CalendarPage() {
             datesSet={(info) => setTitle(info.view.title)} // 달이 바뀔 때마다 제목 갱신
             dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
           />
+          <CategoryLegend />
         </section>
         <aside className={cardStyles.card}>날짜 패널 자리</aside>
       </div>
