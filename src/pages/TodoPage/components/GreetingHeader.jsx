@@ -4,7 +4,7 @@ export default function GreetingHeader({ displayName }) {
   return (
     <section className={styles.greeting}>
       <h1 className={styles.title}>
-        좋은 하루예요, {displayName}님
+        오늘도 함께해요, {displayName}님
       </h1>
 
       <p className={styles.description}>할 일을, 함께.</p>

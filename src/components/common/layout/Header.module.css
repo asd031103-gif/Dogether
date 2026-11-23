@@ -29,8 +29,7 @@
   flex-shrink: 0;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-full);
-  background: var(--gradient-progress);
+  object-fit: contain;
 }
 
 .headerRight {

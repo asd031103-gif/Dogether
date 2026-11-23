@@ -18,13 +18,18 @@
   color: var(--color-text-secondary);
 }
 
+/* D-day: 눈에 덜 띄게 연한 회색. 모양은 다른 뱃지(중요도·카테고리)와 같은 24px 알약 */
 .dday {
-  padding: var(--spacing-xs) var(--spacing-sm);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
   border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-surface);
+  background: var(--color-border);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 .goalTitle {

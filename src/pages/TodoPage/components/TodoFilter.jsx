@@ -1,28 +1,65 @@
+import chipStyles from "../../../components/common/ui/Chip.module.css";
+import tabStyles from "../../../components/common/ui/Tabs.module.css";
 import styles from "./TodoFilter.module.css";
 
-const filterOptions = [
+const statusOptions = [
   { value: "all", label: "전체" },
-  { value: "important", label: "중요" },
-  { value: "today", label: "오늘" },
+  { value: "incomplete", label: "미완료" },
   { value: "completed", label: "완료" },
 ];
 
-// 선택된 탭만 연한 파란 배경, 나머지는 글자만 (디자인 수정 D5)
-// 공통 Button 모양을 페이지 CSS로 바꾸면 안 돼서(협업 규칙) 홈 전용 탭 버튼으로 만든다
-export default function TodoFilter({ filter, onFilterChange }) {
+// 중요만 별: 꺼지면 빈 별, 켜지면 채운 별 (글자색을 따라감)
+function StarIcon({ filled }) {
+  return (
+    <svg className={styles.starIcon} viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M8 1.75l1.9 3.85 4.25.62-3.08 3 .73 4.23L8 11.45l-3.8 2 .73-4.23-3.08-3 4.25-.62z"
+        fill={filled ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// 상태 탭 = 공통 밑줄 탭(Tabs.module.css, 추가된 버튼 디자인), 중요만 = 공통 알약 버튼(Chip.module.css, 원래 모양)
+export default function TodoFilter({
+  status,
+  onStatusChange,
+  counts,
+  isImportantOnly,
+  onImportantOnlyChange,
+}) {
   return (
     <div className={styles.filter}>
-      {filterOptions.map((option) => (
+      {/* 상태 밑줄 탭(개수 포함) + 오른쪽 "중요만" 칩 */}
+      <div className={tabStyles.tabs}>
+        <div className={styles.statusTabs}>
+          {statusOptions.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              className={`${tabStyles.tab} ${status === option.value ? tabStyles.active : ""}`}
+              aria-pressed={status === option.value}
+              onClick={() => onStatusChange(option.value)}
+            >
+              {option.label}
+              <span className={tabStyles.count}>{counts[option.value]}</span>
+            </button>
+          ))}
+        </div>
+
         <button
-          key={option.value}
           type="button"
-          className={`${styles.tab} ${filter === option.value ? styles.active : ""}`}
-          aria-pressed={filter === option.value}
-          onClick={() => onFilterChange(option.value)}
+          className={`${chipStyles.chip} ${styles.chipPlace} ${isImportantOnly ? chipStyles.active : ""}`}
+          aria-pressed={isImportantOnly}
+          onClick={() => onImportantOnlyChange(!isImportantOnly)}
         >
-          {option.label}
+          <StarIcon filled={isImportantOnly} />
+          중요만
         </button>
-      ))}
+      </div>
     </div>
   );
 }

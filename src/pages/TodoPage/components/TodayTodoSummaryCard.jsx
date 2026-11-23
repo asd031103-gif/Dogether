@@ -1,5 +1,5 @@
 import { useTodos } from "../../../contexts/todoContext";
-import { formatDate } from "../../../utils/date";
+import { formatDate, isTodoInRange } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TodayTodoSummaryCard.module.css";
 
@@ -8,7 +8,7 @@ export default function TodayTodoSummaryCard() {
   const { todos } = useTodos();
   const today = formatDate();
 
-  const todayTodos = todos.filter((todo) => todo.dueDate === today);
+  const todayTodos = todos.filter((todo) => isTodoInRange(todo, today, today)); // 기간 할 일은 기간 동안 매일 셈
   const doneCount = todayTodos.filter((todo) => todo.isCompleted).length;
   const totalCount = todayTodos.length;
   const percent = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
