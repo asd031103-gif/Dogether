@@ -1,0 +1,31 @@
+/* 알약 버튼 (원래 홈 할 일 탭 버튼 모양, D5)
+   글자만 있다가 선택하면 연한 파란 배경 + 파란 글자. 필터·토글 버튼에 쓴다 (예: 홈 "☆ 중요만")
+   chip: 버튼 / active: 선택·켜짐 */
+.chip {
+  display: inline-flex; /* 아이콘을 넣어도 글자와 가운데 한 줄 */
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--color-primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
