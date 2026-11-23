@@ -23,15 +23,14 @@ export function getRemainingDays(endDate) {
   return Math.round((end - today) / (1000 * 60 * 60 * 24));
 }
 
-// 기준 날짜가 들어 있는 주의 월~일 7일 ["2026-11-16", ..., "2026-11-22"]
+// 기준 날짜가 들어 있는 주의 일~토 7일 ["2026-11-22", ..., "2026-11-28"] (홈 주간 띠·이번 주 탭)
 export function getWeekDates(base = new Date()) {
-  const monday = new Date(base);
-  const dayIndex = (base.getDay() + 6) % 7; // getDay()는 일=0이라서 월=0 ~ 일=6으로 바꾼다
-  monday.setDate(base.getDate() - dayIndex);
+  const sunday = new Date(base);
+  sunday.setDate(base.getDate() - base.getDay()); // getDay()는 일=0 ~ 토=6 → 그만큼 빼면 그 주 일요일
 
   return Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(monday);
-    day.setDate(monday.getDate() + i);
+    const day = new Date(sunday);
+    day.setDate(sunday.getDate() + i);
     return formatDate(day);
   });
 }
@@ -59,7 +58,7 @@ export function isTodoInRange(todo, start, end) {
 }
 
 // 기간의 첫날·마지막 날 { start: "2026-11-16", end: "2026-11-22" }
-// period: "today" | "week"(월~일) | "month"
+// period: "today" | "week"(일~토) | "month"
 export function getPeriodRange(period, base = new Date()) {
   if (period === "week") {
     const week = getWeekDates(base);

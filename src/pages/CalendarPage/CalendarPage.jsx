@@ -29,7 +29,7 @@ export default function CalendarPage() {
             plugins={[dayGridPlugin]}
             initialView="dayGridMonth"
             locale={koLocale}
-            firstDay={1}
+            firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
             height="auto"
             fixedWeekCount={false}
             headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
