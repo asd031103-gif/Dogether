@@ -11,7 +11,9 @@ function StatisticsSetting({
     onChangeDate,
     onChangeStatisticsType, }) {
     return (
-        <div className={styles.settings}>
+
+             <div className={styles.settings}>
+            
             <DateSetting
                 period={period}
                 selectedDate={selectedDate}
@@ -24,6 +26,8 @@ function StatisticsSetting({
                 onChange={onChangeStatisticsType}
             />
         </div>
+   
+
     )
 }
 
