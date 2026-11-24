@@ -66,3 +66,20 @@
   color: var(--color-surface);
   font-weight: var(--font-weight-bold);
 }
+/* 일정 칩: 카테고리 연한 바탕 + 진한 글자 (범례·홈 칩과 같은 토큰) */
+.chip {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 var(--spacing-xs);
+  font-size: var(--font-size-xs);
+}
+
+.chip :global(.fc-event-main) {
+  color: inherit; /* FullCalendar 기본 흰 글자 대신 아래 카테고리 글자색 */
+}
+
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }

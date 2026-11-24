@@ -5,9 +5,45 @@ import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
 import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
+import EventProvider from "./contexts/EventProvider";
+import { useEvents } from "./contexts/eventContext";
+import { formatDate } from "../../utils/date";
+import { categoryStyleKeys } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
 
+// 우리 일정 → FullCalendar가 읽는 모양
+function toCalendarEvent(event) {
+  const colorKey = categoryStyleKeys[event.categoryId] ?? "etc"; // 없으면 "기타" 색
+
+  let end = event.endAt;
+  if (event.isAllDay) {
+    // FullCalendar의 종일 end는 "그날은 안 칠함"이라, 마지막 날 다음 날을 넘긴다
+    const next = new Date(event.endAt);
+    next.setDate(next.getDate() + 1);
+    end = formatDate(next);
+  }
+
+  return {
+    id: String(event.id),
+    title: event.title,
+    start: event.isAllDay ? event.startAt.slice(0, 10) : event.startAt,
+    end,
+    allDay: event.isAllDay,
+    classNames: [styles.chip, styles[colorKey]],
+  };
+}
+
+// 일정 저장소로 감싸기. 안쪽(CalendarView)에서 useEvents()로 일정을 꺼낼 수 있게 한다
 export default function CalendarPage() {
+  return (
+    <EventProvider>
+      <CalendarView />
+    </EventProvider>
+  );
+}
+
+function CalendarView() {
+  const { events } = useEvents(); // 저장소에서 일정 목록 꺼내기
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
 
@@ -35,6 +71,9 @@ export default function CalendarPage() {
             headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
             datesSet={(info) => setTitle(info.view.title)} // 달이 바뀔 때마다 제목 갱신
             dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
+            events={events.map(toCalendarEvent)}
+            eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
+            eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
           />
           <CategoryLegend />
         </section>
