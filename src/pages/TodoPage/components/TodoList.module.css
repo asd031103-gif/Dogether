@@ -87,3 +87,15 @@
 .empty {
   color: var(--color-text-secondary);
 }
+
+/* 목록 아래 "다음 주 이후 할 일 N개 →" (D16): 위에 얇은 선 + 파란 링크 */
+.laterLink {
+  display: block;
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}

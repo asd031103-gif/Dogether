@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom"; // 홈 다른 카드들과 같은 방식
 import Button from "../../../components/common/ui/Button";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
 import cardStyles from "../../../components/common/ui/Card.module.css";
@@ -48,6 +49,13 @@ export default function TodoList({ onTimerClick }) {
 
   // 묶을 날짜: 하루짜리 = 마감일, 기간 할 일 = 시작일 (기간 앞에서 시작했으면 기간 첫날)
   // → 기간 할 일은 시작하는 날 줄에 한 번만 보인다 (D15)
+  // 다음 주 이후에 시작하는 미완료 할 일 수 (D16). 오늘 탭이어도 "이번 주" 기준으로 센다
+  // (안 하면 다음 주 이후 날짜로 추가한 할 일이 사라진 것처럼 보인다)
+  const weekEnd = getPeriodRange("week").end; // "2026-11-28"
+  const laterCount = todos.filter(
+    (todo) => !todo.isCompleted && (todo.startDate ?? todo.dueDate) > weekEnd,
+  ).length;
+
   const groupDateOf = (todo) => {
     if (!todo.startDate) return todo.dueDate;
     return todo.startDate < start ? start : todo.startDate;
@@ -180,6 +188,12 @@ export default function TodoList({ onTimerClick }) {
             </section>
           ))}
         </div>
+      )}
+
+      {laterCount > 0 && (
+        <Link className={styles.laterLink} to="/calendar">
+          다음 주 이후 할 일 {laterCount}개 · 캘린더에서 보기 →
+        </Link>
       )}
 
       {detailTodo && (
