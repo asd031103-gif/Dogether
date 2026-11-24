@@ -213,3 +213,12 @@
   width: var(--font-size-sm);
   height: var(--font-size-sm);
 }
+
+/* ▶를 안 넘긴 곳(캘린더 패널 등): 빈 ▶ 열을 빼서 제목 자리를 넓힌다 */
+.noTimer {
+  grid-template-columns:
+    calc(var(--button-height) + var(--spacing-xs))
+    minmax(0, 1fr)
+    auto
+    var(--priority-column-width);
+}

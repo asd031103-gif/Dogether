@@ -10,7 +10,7 @@ const viewTabs = [
 ];
 
 // 화살표 아이콘 (‹ ›). direction이 "prev"면 왼쪽, "next"면 오른쪽
-function ChevronIcon({ direction }) {
+export function ChevronIcon({ direction }) {
   return (
     <svg className={styles.icon} viewBox="0 0 20 20" aria-hidden="true">
       <path

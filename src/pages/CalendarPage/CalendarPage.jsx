@@ -7,11 +7,12 @@ import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
 import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
+import DatePanel from "./components/DatePanel";
 import EventFormModal from "./components/EventFormModal";
 import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
 import { useTodos } from "../../contexts/todoContext";
-import { formatDate, nextDay } from "../../utils/date";
+import { addDays, formatDate, nextDay } from "../../utils/date";
 import { categoryStyleKeys } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
 
@@ -65,12 +66,26 @@ function CalendarView() {
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
   const [currentView, setCurrentView] = useState("month"); // 일·주·월 보기, 기본은 월 (명세)
+  const [selectedDate, setSelectedDate] = useState(formatDate()); // 패널에 보일 날짜, 처음엔 오늘 (명세)
 
   // 일정 폼 (노션 명세 calendarUiState 이름 그대로)
   const [isEventFormOpen, setIsEventFormOpen] = useState(false);
   const [selectedEventId, setSelectedEventId] = useState(null); // null이면 추가 모드
   const [formDate, setFormDate] = useState(formatDate()); // 추가할 때 처음 채울 날짜
   const selectedEvent = events.find((event) => event.id === selectedEventId);
+
+  // 패널 ‹ ›: 선택 날짜를 하루 옮기고, 달력도 그 날짜로 따라가게 (11/30 → 12/1이면 12월로)
+  function moveSelectedDate(days) {
+    const date = addDays(selectedDate, days);
+    setSelectedDate(date);
+    api().gotoDate(date);
+  }
+
+  // 일정 수정 창 열기 (달력 칩·패널 일정 줄이 같이 쓴다)
+  function openEditForm(eventId) {
+    setSelectedEventId(eventId);
+    setIsEventFormOpen(true);
+  }
 
   // 일정 추가 창 열기 (날짜 칸 클릭·[+ 일정 추가] 버튼이 같이 쓴다)
   function openAddForm(dateText) {
@@ -112,7 +127,7 @@ function CalendarView() {
             onToday={() => api().today()} // 오늘이 있는 기간으로
             // [+ 일정 추가] (노션 명세 AddEventButton, 위치는 다른 캘린더 앱처럼 머리 오른쪽)
             // shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로
-            onAdd={() => openAddForm(formatDate())}
+            onAdd={() => openAddForm(selectedDate)} // 선택한 날짜로
           />
           {/* 일·주는 24시간이라 높이를 고정하고 안에서 스크롤 (구글·애플 캘린더처럼), 월은 내용 높이 */}
           <div className={isMonth ? undefined : styles.timeGrid}>
@@ -156,9 +171,13 @@ function CalendarView() {
                   {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
                 </span>
               )}
-              // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
-              // 시간 칸을 누르면 dateStr에 시각까지 와서("2026-11-25T10:00:00+09:00") 날짜 10글자만
-              dateClick={(info) => openAddForm(info.dateStr.slice(0, 10))}
+              // 칸 클릭 = 그날 선택 (추가는 머리·패널 버튼). 시간 칸은 dateStr에 시각까지 와서 날짜 10글자만
+              dateClick={(info) => setSelectedDate(info.dateStr.slice(0, 10))}
+              // "+N 개" = 그날 선택. 아무것도 돌려주지 않으면 FullCalendar 기본 팝업이 안 뜬다
+              moreLinkClick={(info) => {
+                setSelectedDate(formatDate(info.date));
+              }}
+              dayCellClassNames={(arg) => (formatDate(arg.date) === selectedDate ? styles.selectedDay : "")}
               eventClick={(info) => {
                 const { kind, todoId } = info.event.extendedProps;
                 if (kind === "todo") {
@@ -166,14 +185,19 @@ function CalendarView() {
                   if (info.jsEvent.target.closest("[data-todo-check]")) toggleTodo(todoId);
                   return; // shortcut: 할 일 제목 클릭(상세 창)은 PR ③ 3덩어리에서
                 }
-                setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
-                setIsEventFormOpen(true);
+                openEditForm(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
               }}
             />
           </div>
           <CategoryLegend />
         </section>
-        <aside className={cardStyles.card}>날짜 패널 자리</aside>
+        <DatePanel
+          date={selectedDate}
+          onPrev={() => moveSelectedDate(-1)}
+          onNext={() => moveSelectedDate(1)}
+          onOpenEvent={openEditForm}
+          onAddEvent={() => openAddForm(selectedDate)}
+        />
       </div>
 
       {isEventFormOpen && (

@@ -40,7 +40,7 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
   const categoryKey = categoryStyleKeys[todo.categoryId] ?? "etc";
 
   return (
-    <li className={`${styles.item} ${todo.isCompleted ? styles.completed : ""}`}>
+    <li className={`${styles.item} ${todo.isCompleted ? styles.completed : ""} ${onStartTimer ? "" : styles.noTimer}`}>
       <label className={styles.checkArea}>
         <input
           type="checkbox"
