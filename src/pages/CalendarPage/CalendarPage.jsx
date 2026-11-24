@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
+import interactionPlugin from "@fullcalendar/interaction"; // 날짜·칩 클릭용
 import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
 import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
+import EventFormModal from "./components/EventFormModal";
 import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
 import { formatDate } from "../../utils/date";
@@ -47,6 +49,12 @@ function CalendarView() {
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
 
+  // 일정 폼 (노션 명세 calendarUiState 이름 그대로)
+  const [isEventFormOpen, setIsEventFormOpen] = useState(false);
+  const [selectedEventId, setSelectedEventId] = useState(null); // null이면 추가 모드
+  const [formDate, setFormDate] = useState(formatDate()); // 추가할 때 처음 채울 날짜
+  const selectedEvent = events.find((event) => event.id === selectedEventId);
+
   // 손잡이로 FullCalendar 조종 도구(api)를 꺼낸다
   const api = () => calendarRef.current.getApi();
 
@@ -62,7 +70,7 @@ function CalendarView() {
           />
           <FullCalendar
             ref={calendarRef} // 손잡이 연결
-            plugins={[dayGridPlugin]}
+            plugins={[dayGridPlugin, interactionPlugin]}
             initialView="dayGridMonth"
             locale={koLocale}
             firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
@@ -74,11 +82,29 @@ function CalendarView() {
             events={events.map(toCalendarEvent)}
             eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
             eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
+            // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
+            dateClick={(info) => {
+              setSelectedEventId(null); // 추가 모드
+              setFormDate(info.dateStr); // 누른 날짜 "2026-11-26"
+              setIsEventFormOpen(true);
+            }}
+            eventClick={(info) => {
+              setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
+              setIsEventFormOpen(true);
+            }}
           />
           <CategoryLegend />
         </section>
         <aside className={cardStyles.card}>날짜 패널 자리</aside>
       </div>
+
+      {isEventFormOpen && (
+        <EventFormModal
+          event={selectedEvent}
+          date={formDate}
+          onClose={() => setIsEventFormOpen(false)}
+        />
+      )}
     </div>
   );
 }
