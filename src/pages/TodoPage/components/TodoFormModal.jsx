@@ -305,7 +305,7 @@ export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
             className={`${styles.actionButton} ${styles.submit}`}
             disabled={!title.trim()}
           >
-            {isEdit ? "저장하기" : "추가하기"}
+            {isEdit ? "저장" : "추가"}
           </button>
         </div>
       </form>

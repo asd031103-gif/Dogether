@@ -27,10 +27,10 @@ export default function TodoDetailModal({
 
   return (
     <Modal isOpen onClose={onClose} title={todo.title}>
-      {/* 제목 아래 태그 줄: 높음일 때만 "중요" (카테고리는 아래 정보 줄에서만) */}
+      {/* 제목 아래 태그 줄: 높음일 때만 "높음" (할 일 줄·필터 "높음만"과 같은 말, D20) */}
       {todo.priority === "high" && (
         <div className={styles.tags}>
-          <span className={`${itemStyles.priority} ${itemStyles.high} ${fadedClass}`}>중요</span>
+          <span className={`${itemStyles.priority} ${itemStyles.high} ${fadedClass}`}>높음</span>
         </div>
       )}
 
@@ -72,11 +72,12 @@ export default function TodoDetailModal({
       </dl>
 
       <div className={styles.actions}>
-        <button type="button" className={`${styles.actionButton} ${styles.edit}`} onClick={onEdit}>
-          수정하기
-        </button>
+        {/* [삭제][수정] — 일정 창 [삭제][저장]과 같은 자리·색 (파란 버튼은 항상 오른쪽, D17) */}
         <button type="button" className={`${styles.actionButton} ${styles.delete}`} onClick={onDelete}>
-          삭제하기
+          삭제
+        </button>
+        <button type="button" className={`${styles.actionButton} ${styles.edit}`} onClick={onEdit}>
+          수정
         </button>
       </div>
     </Modal>
