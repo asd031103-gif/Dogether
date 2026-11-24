@@ -28,7 +28,7 @@ export default function useTimerRecording() {
     current.record ??= {
       todoId: current.todoId,
       startedAt: current.startedAt,
-      endedAt: new Date().toISOString(),
+      endedAt: current.endedAt ?? new Date().toISOString(),
       durationSeconds: measuredSeconds - current.startSeconds,
     };
 
@@ -75,14 +75,26 @@ export default function useTimerRecording() {
 
   // 기록 측정 시작 
   const startSegment = (todoId, measuredSeconds) => {
+    const current = segment.current;
+    if (current && current.todoId === todoId && !current.record) {
+      current.endedAt = null;
+      return true;
+    }
     if (!savePendingSegment(measuredSeconds)) return false;
 
     segment.current = {
       todoId,
       startedAt: new Date().toISOString(),
       startSeconds: measuredSeconds,
+      endedAt: null,
     };
     return true;
+  };
+
+  const pauseSegment = () => {
+    if (segment.current && !segment.current.record) {
+      segment.current.endedAt = new Date().toISOString();
+    }
   };
 
   // 기록 제거
@@ -96,5 +108,5 @@ export default function useTimerRecording() {
   }
 };
 
-  return { records, loadError, startSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage };
+  return { records, loadError, startSegment, pauseSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage };
 }

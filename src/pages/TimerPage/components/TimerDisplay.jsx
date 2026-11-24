@@ -29,6 +29,10 @@ function TimerDisplay({
     const progress = Math.min(Math.max(ratio, 0), 1);
     const angle = progress * 2 * Math.PI;
 
+    const minutesText = String(Math.floor(time / 60) % 1000).padStart(2, "0");
+    const secondsText = String(time % 60).padStart(2, "0");
+    const isLongTime = minutesText.length >= 4;
+
     return (
         <div className={styles.clock}>
             {/*아래 타이머 디스플레이 화면은 AI를 활용하여 제작하였음 */}
@@ -60,17 +64,22 @@ function TimerDisplay({
                     </>
                 )}
             </svg>
-            <div className={styles.modeSelector}>{children}</div>
+            <div className={styles.running}>{children}</div>
             <div className={styles.readout}>
                 {!isStopwatch && !isRunning ? (
-                    <div className={`${styles.time} ${styles.timeInputs}`}>
+                    <div
+                        className={`${styles.time} ${styles.timeInputs} ${isLongTime ? styles.longTime : ""
+                            }`}
+                    >
                         <input
                             className={styles.timeInput}
+                            style={{ width: `${minutesText.length + 0.4}ch` }}
                             aria-label="카운트다운 분"
                             type="number"
                             min="0"
+                            max="9999"
                             step="1"
-                            value={String(Math.floor(time / 60)).padStart(2, "0")}
+                            value={minutesText}
                             onChange={onMinutesChange}
                             onFocus={(event) => event.target.select()}
                         />
@@ -82,7 +91,7 @@ function TimerDisplay({
                             min="0"
                             max="59"
                             step="1"
-                            value={String(time % 60).padStart(2, "0")}
+                            value={secondsText}
                             onChange={onSecondsChange}
                             onFocus={(event) => event.target.select()}
                         />

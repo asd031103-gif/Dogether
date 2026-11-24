@@ -3,7 +3,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 256px);
+  width: min(100%, 300px);
   aspect-ratio: 1;
 }
 
@@ -44,7 +44,7 @@
   overflow-wrap: anywhere;
 }
 
-.modeSelector {
+.running {
   position: absolute;
   top: 21%;
   left: 50%;
@@ -98,4 +98,12 @@
   border-radius: var(--radius-sm);
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.timeInput {
+  flex-shrink: 0;
+}
+
+.longTime {
+  font-size: clamp(24px, 7vw, 36px);
 }

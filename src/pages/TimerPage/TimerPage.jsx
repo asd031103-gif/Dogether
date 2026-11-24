@@ -1,18 +1,17 @@
 
-import { useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import TimerDisplay from "./components/TimerDisplay";
-import TodoSelector from "./components/TodoSelector";
 import TimerControls from "./components/TimerControls";
 import TimerModeSelector from "./components/TimerModeSelector";
-import TimerRecordList from "./components/TimerRecordList";
-import TodoTimeSummary from "./components/TodoTimeSummary";
+import TimerActivityPanel from "./components/TimerActivityPanel";
 
 import styles from "./TimerPage.module.css"
+import cardStyles from "../../components/common/ui/Card.module.css";
 
 import { useLocation } from "react-router-dom";
-import {getTodoTimeUsage, loadTimerRecords} from "../../utils/timerRecords";
+import { getTodoTimeUsage, loadTimerRecords } from "../../utils/timerRecords";
 import useTimerRecording from "../../hooks/useTimerRecording";
-import {useTodos} from "../../contexts/todoContext";
+import { useTodos } from "../../contexts/todoContext";
 
 // [유빈 추가 2026-11-21, 창호님 동의] 홈 할 일 ▶로 들어오면 그 할 일의 남은 예상 시간으로 시작 (없으면 기본 25분)
 function getStartSeconds(todo) {
@@ -28,9 +27,8 @@ function TimerPage() {
 
   const { todos } = useTodos();
   const location = useLocation();
-  // 홈 ▶ 버튼이 넘긴 할 일 (처음 열 때 한 번만 읽는다)
   const [startTodo] = useState(() => todos.find((todo) => todo.id === location.state?.todoId));
-  
+
   //#region States
 
   //#region 타이머 관련 상태
@@ -49,7 +47,7 @@ function TimerPage() {
   const [selectedTodoId, setSelectedTodoId] = useState(startTodo?.id ?? null);
 
   // 기록 측정 & 저장 커스텀 훅
-  const { records, loadError, startSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage } = useTimerRecording();
+  const { records, loadError, startSegment, pauseSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage } = useTimerRecording();
 
   //#endregion
 
@@ -124,14 +122,12 @@ function TimerPage() {
   // 타이머 일시정지
   const handlePause = () => {
     setIsRunning(false);
-    savePendingSegment(measuredSeconds); // 일시정시 시 기록 저장
+    pauseSegment();
   };
 
-  // 타이머 초기화
-  const handleReset = () => {
-    if (!confirm("측정 기록을 저장하고 타이머를 초기화하시겠습니까?")) return;
+  // 타이머 종료
+  const handleFinish = () => {
     setIsRunning(false);
-
     const savedRecords = savePendingSegment(measuredSeconds);
     if (savedRecords === null) return;
 
@@ -159,7 +155,6 @@ function TimerPage() {
 
   // 타이머 모드 선택
   const handleModeChange = (mode) => {
-
 
     setIsRunning(false);
     setTimerMode(mode);
@@ -213,10 +208,15 @@ function TimerPage() {
     applyCountdownTime(nextTime);
   };
   //#endregion
-  
+
   return (
     <div className={styles.timer}>
-
+      <section className={`${cardStyles.card} ${styles.timerCard}`} aria-label="타이머">
+      <TimerModeSelector
+        mode={timerMode}
+        onChange={handleModeChange}
+        isRunning={isRunning}
+      />
       <TimerDisplay
         isRunning={isRunning}
         onMinutesChange={handleMinutesChange}
@@ -228,13 +228,13 @@ function TimerPage() {
             : elapsedTime
         }
       >
-        <TimerModeSelector
-          mode={timerMode}
-          onChange={handleModeChange}
-          isRunning={isRunning}
-        />
+        {isRunning && (
+          <span className={styles.runningIndicator} role="status">
+            진행 중
+          </span>
+        )}
       </TimerDisplay>
-
+      <br></br>
       <TimerControls
         isRunning={isRunning}
         canStart={
@@ -242,28 +242,28 @@ function TimerPage() {
         }
         onStart={handleStart}
         onPause={handlePause}
-        onReset={handleReset}
+        onFinish={handleFinish}
+        canFinish={pendingSeconds > 0}
       />
+      </section>
 
-      <TodoSelector
-        todos={todos}
-        selectedTodoId={selectedTodoId}
-        onChange={handleTodoChange}
-        disabled={isRunning}
-      />
-
-      {recordMessage && <p role="alert">{recordMessage}</p>}
-
-      <div className={styles.recordPanels}>
-      <TodoTimeSummary />
-      <TimerRecordList
+      <TimerActivityPanel
         records={records}
         todos={todos}
         loadError={loadError}
-        onDelete={(recordId) => { if (window.confirm("이 측정 기록을 삭제할까요?"))removeRecord(recordId); }}
-        recordMessage={recordMessage} />
-      </div>
+        recordMessage={recordMessage}
+        onTimerCallback={(todo) => {
+          if (isRunning) return;
+          handleTodoChange(todo.id);
+        }}
+        onDeleteRecord={(recordId) => {
+          if (window.confirm("이 측정 기록을 삭제할까요?")) {
+            removeRecord(recordId);
+          }
+        }}
+      />
 
+      {recordMessage && <p className={styles.recordError} role="alert">{recordMessage}</p>}
     </div>
   );
 }
