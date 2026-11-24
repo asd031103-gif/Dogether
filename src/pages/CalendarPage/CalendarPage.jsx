@@ -156,7 +156,10 @@ function CalendarView() {
             onViewChange={handleViewChange}
             onPrev={() => api().prev()} // 이전 달·주·하루로 (보기에 따라)
             onNext={() => api().next()} // 다음 달·주·하루로
-            onToday={() => api().today()} // 오늘이 있는 기간으로
+            onToday={() => {
+              api().today(); // 오늘이 있는 기간으로
+              setSelectedDate(formatDate()); // 우측 패널도 오늘로 (명세 TodayButton)
+            }}
             // [+ 일정 추가] (노션 명세 AddEventButton, 위치는 다른 캘린더 앱처럼 머리 오른쪽)
             // shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로
             onAdd={() => setAddKind("event")} // 일정 탭부터, 날짜는 선택한 날
