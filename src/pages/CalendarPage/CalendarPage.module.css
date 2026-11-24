@@ -83,3 +83,25 @@
 .reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+
+/* 칩 안: [제목 … ] [14:00] — 칸이 좁으면 제목만 말줄임, 시각은 항상 보이게 */
+.chipText {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.chipTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: var(--font-weight-medium);
+}
+
+.chipTime {
+  flex-shrink: 0;
+  font-weight: var(--font-weight-regular); /* 제목(medium)보다 가늘게 */
+}

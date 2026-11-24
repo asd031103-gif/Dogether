@@ -31,8 +31,8 @@ export default function EventProvider({ children }) {
       return [
         ...prev,
         {
-          // shortcut: ownerId 1 고정, 태규님 useCurrentUser() 나오면 교체
-          ownerId: 1,
+          // shortcut: userId 1 고정 (Q1 확정: ownerId 아님), 태규님 useCurrentUser() 나오면 교체
+          userId: 1,
           isAllDay: false,
           categoryId: null,
           ...eventInput,

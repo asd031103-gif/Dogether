@@ -3,7 +3,15 @@ import Modal from "../../../components/common/ui/Modal";
 import Select from "../../../components/common/ui/Select";
 import { useCategories } from "../../../contexts/todoContext";
 import { useEvents } from "../contexts/eventContext";
+import { formatDate } from "../../../utils/date";
 import styles from "./EventFormModal.module.css";
+
+// "2026-11-28" → "2026-11-29"
+function nextDay(dateText) {
+  const date = new Date(`${dateText}T00:00:00`); // 로컬 자정
+  date.setDate(date.getDate() + 1);
+  return formatDate(date);
+}
 
 // event를 받으면 "수정", 안 받으면 date 날짜에 "추가"
 export default function EventFormModal({ event, date, onClose }) {
@@ -11,18 +19,20 @@ export default function EventFormModal({ event, date, onClose }) {
   const categories = useCategories();
   const isEdit = Boolean(event);
 
+  // 1차는 하루짜리 일정만 (명세): 날짜 1칸 + 시작·종료 시각
   // "2026-11-25T14:00:00"을 날짜 "2026-11-25"와 시각 "14:00"으로 나눠서 입력칸에 넣는다
   const [title, setTitle] = useState(event?.title ?? "");
   const [isAllDay, setIsAllDay] = useState(event?.isAllDay ?? false);
-  const [startDate, setStartDate] = useState(event?.startAt.slice(0, 10) ?? date);
-  const [startTime, setStartTime] = useState(event?.startAt.slice(11, 16) ?? "09:00");
-  const [endDate, setEndDate] = useState(event?.endAt.slice(0, 10) ?? date);
-  const [endTime, setEndTime] = useState(event?.endAt.slice(11, 16) ?? "10:00");
+  const [eventDate, setEventDate] = useState(event?.startAt.slice(0, 10) ?? date);
+  // 종일 일정을 열었을 때는 시각이 00:00이라, 종일을 끌 때를 위해 기본 시각을 채워 둔다
+  const isTimed = event && !event.isAllDay;
+  const [startTime, setStartTime] = useState(isTimed ? event.startAt.slice(11, 16) : "09:00");
+  const [endTime, setEndTime] = useState(isTimed ? event.endAt.slice(11, 16) : "10:00");
   const [categoryId, setCategoryId] = useState(event?.categoryId ? String(event.categoryId) : "");
 
-  // 입력칸 → 저장할 일시. 종일이면 하루 전체
-  const startAt = `${startDate}T${isAllDay ? "00:00" : startTime}:00`;
-  const endAt = `${endDate}T${isAllDay ? "23:59" : endTime}:00`;
+  // 입력칸 → 저장할 일시. 종일 = 그날 00:00 ~ 다음 날 00:00 (끝은 포함 안 함, 명세 제안)
+  const startAt = `${eventDate}T${isAllDay ? "00:00" : startTime}:00`;
+  const endAt = isAllDay ? `${nextDay(eventDate)}T00:00:00` : `${eventDate}T${endTime}:00`;
   // 같은 형식의 글자는 사전 순서가 곧 시간 순서라서 바로 비교할 수 있다
   const isTimeValid = startAt < endAt;
 
@@ -71,6 +81,18 @@ export default function EventFormModal({ event, date, onClose }) {
           </label>
 
           <label className={styles.row}>
+            <span className={styles.label}>날짜</span>
+            <input
+              type="date"
+              className={styles.input}
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              aria-label="날짜"
+              required
+            />
+          </label>
+
+          <label className={styles.row}>
             <span />
             <span className={styles.check}>
               <input type="checkbox" checked={isAllDay} onChange={(e) => setIsAllDay(e.target.checked)} />
@@ -78,18 +100,11 @@ export default function EventFormModal({ event, date, onClose }) {
             </span>
           </label>
 
-          <div className={styles.row}>
-            <span className={styles.label}>시작</span>
-            <div className={styles.dateTime}>
-              <input
-                type="date"
-                className={styles.input}
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                aria-label="시작 날짜"
-                required
-              />
-              {!isAllDay && (
+          {/* 종일이 아니면 같은 날 안에서 시작 ~ 종료 시각 */}
+          {!isAllDay && (
+            <div className={styles.row}>
+              <span className={styles.label}>시간</span>
+              <div className={styles.dateTime}>
                 <input
                   type="time"
                   className={styles.input}
@@ -98,22 +113,7 @@ export default function EventFormModal({ event, date, onClose }) {
                   aria-label="시작 시각"
                   required
                 />
-              )}
-            </div>
-          </div>
-
-          <div className={styles.row}>
-            <span className={styles.label}>종료</span>
-            <div className={styles.dateTime}>
-              <input
-                type="date"
-                className={styles.input}
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-                aria-label="종료 날짜"
-                required
-              />
-              {!isAllDay && (
+                <span className={styles.tilde} aria-hidden="true">~</span>
                 <input
                   type="time"
                   className={styles.input}
@@ -122,13 +122,13 @@ export default function EventFormModal({ event, date, onClose }) {
                   aria-label="종료 시각"
                   required
                 />
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
           {!isTimeValid && (
             <p className={styles.error} role="alert">
-              종료는 시작보다 늦어야 해요.
+              종료 시각은 시작 시각보다 늦어야 해요.
             </p>
           )}
 

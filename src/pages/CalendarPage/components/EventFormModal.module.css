@@ -134,3 +134,9 @@
     gap: var(--spacing-xs);
   }
 }
+
+/* [시작] ~ [종료] 사이 물결 */
+.tilde {
+  align-self: center;
+  color: var(--color-text-secondary);
+}

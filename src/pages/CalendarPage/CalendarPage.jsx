@@ -17,19 +17,12 @@ import styles from "./CalendarPage.module.css";
 function toCalendarEvent(event) {
   const colorKey = categoryStyleKeys[event.categoryId] ?? "etc"; // 없으면 "기타" 색
 
-  let end = event.endAt;
-  if (event.isAllDay) {
-    // FullCalendar의 종일 end는 "그날은 안 칠함"이라, 마지막 날 다음 날을 넘긴다
-    const next = new Date(event.endAt);
-    next.setDate(next.getDate() + 1);
-    end = formatDate(next);
-  }
-
+  // 종일은 "그날 00:00 ~ 다음 날 00:00"으로 저장해서 FullCalendar 방식과 같다 → 그대로 넘긴다
   return {
     id: String(event.id),
     title: event.title,
-    start: event.isAllDay ? event.startAt.slice(0, 10) : event.startAt,
-    end,
+    start: event.startAt,
+    end: event.endAt,
     allDay: event.isAllDay,
     classNames: [styles.chip, styles[colorKey]],
   };
@@ -82,6 +75,13 @@ function CalendarView() {
             events={events.map(toCalendarEvent)}
             eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
             eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
+            // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
+            eventContent={(arg) => (
+              <span className={styles.chipText}>
+                <span className={styles.chipTitle}>{arg.event.title}</span>
+                {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
+              </span>
+            )}
             // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
             dateClick={(info) => {
               setSelectedEventId(null); // 추가 모드
