@@ -6,6 +6,8 @@ const ICON_PATHS = {
   category: "M2 2.5h5.5l6.5 6.5-5 5-6.5-6.5V2.5zM5 5.5h.01",
   status: "M2 8.5l3.5 3.5L14 4",
   memo: "M3 2h10v12H3zM5.5 5.5h5M5.5 8h5M5.5 10.5h3",
+  clock: "M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM8 4.5V8l2.5 1.5",
+  timer: "M8 14.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM8 6v3l2 1.2M6.5 1.5h3",
 };
 
 export default function InfoIcon({ name, className }) {

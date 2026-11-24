@@ -1,0 +1,49 @@
+/* [추가된 버튼 디자인 · 2026-11-21] 밑줄 탭 (예: 홈 할 일 카드의 전체 · 미완료 · 완료)
+   원래 알약 버튼 모양(Chip.module.css)을 바꿔서 새로 추가한 탭 모양이다.
+   tabs: 탭 줄 + 아래 회색 선 / tab: 탭 버튼 / active: 선택된 탭(파란 글자 + 파란 밑줄) / count: 탭 옆 개수 */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) 0;
+  margin-bottom: -1px; /* 파란 밑줄이 회색 선 위에 겹치게 */
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-primary);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.count {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.active .count {
+  color: var(--color-primary);
+}

@@ -9,6 +9,9 @@ CSS 담당: 유빈 / 컴포넌트 담당: 창호
 | Button.module.css | 기본 `button` + `primary`, `secondary`, `text` 중 하나 |
 | Select.module.css | 기본 `select` |
 | Card.module.css | 카드 컨테이너 `card` |
+| Chip.module.css | 알약 버튼 `chip` (+ 선택 `active`) — 원래 홈 탭 버튼 모양, 필터·토글용 |
+| Segmented.module.css | **(추가된 버튼 디자인, 2026-11-21)** 세그먼트 틀 `segmented` + 칸 `segment` (+ 선택 `active`) — 2~4개 중 하나 고르기 |
+| Tabs.module.css | **(추가된 버튼 디자인, 2026-11-21)** 밑줄 탭 줄 `tabs` + 버튼 `tab` (+ 선택 `active`), 탭 옆 개수 `count` |
 | Modal.module.css | 네이티브 dialog는 `dialog`, 커스텀 모달은 배경 `overlay` + 내부 `panel` |
 
 모달 내부 클래스: `header`, `title`, `closeButton`, `body`, `description`, `footer`.

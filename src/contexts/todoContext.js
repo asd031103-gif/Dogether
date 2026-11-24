@@ -1,5 +1,4 @@
 import { createContext, useContext } from "react";
-import { initialCategories } from "../data/todoData";
 
 export const TodoContext = createContext(null);
 
@@ -12,7 +11,8 @@ export function useTodos() {
   return context;
 }
 
-// 카테고리는 고정 목록이라 읽기 전용으로 바로 돌려준다.
+// 카테고리 목록(기본 + 사용자가 추가한 것). 돌려주는 모양은 예전과 같은 배열이라 다른 기능 코드는 그대로 쓴다.
+// 추가는 useTodos()의 addCategory(name)로 한다.
 export function useCategories() {
-  return initialCategories;
+  return useTodos().categories;
 }

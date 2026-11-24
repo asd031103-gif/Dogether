@@ -20,6 +20,17 @@
   color: var(--color-text);
 }
 
+/* 기간 세그먼트 위치만 (모양은 공통 Segmented.module.css) */
+.periodTabs {
+  margin-bottom: var(--spacing-sm);
+}
+
+.subheading {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
 .addLabel {
   display: inline-flex;
   align-items: center;
@@ -43,7 +54,36 @@
   list-style: none;
 }
 
-.empty {
+/* 날짜 묶음: "11월 16일 (월)" 머리글 + 그날 할 일 */
+.group + .group {
+  margin-top: var(--spacing-sm);
+}
+
+/* 날짜 머리글: 연한 회색 바 */
+.groupHeading {
+  margin: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-left: var(--section-accent-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-section-bg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
 }
 
+/* 오늘 머리글: 왼쪽 파란 막대 + 연한 파랑 */
+.groupToday {
+  border-left-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.groupList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  color: var(--color-text-secondary);
+}
