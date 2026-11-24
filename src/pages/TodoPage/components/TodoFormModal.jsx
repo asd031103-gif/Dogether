@@ -19,16 +19,17 @@ const priorityOptions = [
 
 // todo를 받으면 "수정", 안 받으면 "추가"
 // shortcut: 목표 연결(goalId) 선택은 태규님 목표 데이터 연동 때 추가 (6단계)
-export default function TodoFormModal({ todo, onClose }) {
+// date: 추가할 때 처음 채울 날짜 (캘린더 패널 = 선택한 날). 안 넘기면 오늘 (홈)
+export default function TodoFormModal({ todo, onClose, date }) {
   const { addTodo, updateTodo, addCategory } = useTodos();
   const categories = useCategories();
   const isEdit = Boolean(todo);
 
   const [title, setTitle] = useState(todo?.title ?? "");
   // 하루짜리: dueDate만. 기간: startDate(시작일) ~ dueDate(마감일). 시작일은 오늘이 아니어도 된다
-  const [dueDate, setDueDate] = useState(todo?.dueDate ?? formatDate());
+  const [dueDate, setDueDate] = useState(todo?.dueDate ?? date ?? formatDate());
   const [isRange, setIsRange] = useState(Boolean(todo?.startDate));
-  const [startDate, setStartDate] = useState(todo?.startDate ?? todo?.dueDate ?? formatDate());
+  const [startDate, setStartDate] = useState(todo?.startDate ?? todo?.dueDate ?? date ?? formatDate());
   const [scheduledTime, setScheduledTime] = useState(todo?.scheduledTime ?? "");
   // 예상 시간 = allocatedTimeSeconds (타이머 ▶가 이 시간으로 시작). 입력은 시·분, 비우면 0
   const allocatedMinutes = Math.round((todo?.allocatedTimeSeconds ?? 0) / 60);

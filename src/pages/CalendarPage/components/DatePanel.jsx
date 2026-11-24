@@ -9,7 +9,8 @@ import styles from "./DatePanel.module.css";
 
 // 오른쪽 패널: 선택한 날짜의 일정·할 일 (명세: 우측 패널)
 // date: "2026-11-25" / onPrev·onNext: 하루 이동 / onOpenEvent(id): 일정 수정 창 / onAddEvent: 일정 추가 창
-export default function DatePanel({ date, onPrev, onNext, onOpenEvent, onAddEvent }) {
+// onOpenTodo(id): 할 일 상세 창 / onAddTodo: 할 일 추가 창
+export default function DatePanel({ date, onPrev, onNext, onOpenEvent, onAddEvent, onOpenTodo, onAddTodo }) {
   const { events } = useEvents();
   const { todos, toggleTodo } = useTodos(); // 홈과 같은 저장소 → 체크하면 홈·달력 칸에도 반영
   const categories = useCategories();
@@ -73,7 +74,12 @@ export default function DatePanel({ date, onPrev, onNext, onOpenEvent, onAddEven
       </section>
 
       <section className={styles.section}>
-        <h3 className={styles.heading}>{prefix}할 일</h3>
+        <div className={styles.sectionHeader}>
+          <h3 className={styles.heading}>{prefix}할 일</h3>
+          <Button variant="text" onClick={onAddTodo}>
+            + 할 일 추가
+          </Button>
+        </div>
         {dayTodos.length === 0 ? (
           <p className={styles.empty}>할 일이 없어요.</p>
         ) : (
@@ -84,7 +90,7 @@ export default function DatePanel({ date, onPrev, onNext, onOpenEvent, onAddEven
                 todo={todo}
                 categoryName={getCategoryName(todo.categoryId)}
                 onToggle={toggleTodo}
-                // shortcut: 제목 클릭(상세 창)은 PR ③ 3덩어리에서
+                onOpen={() => onOpenTodo(todo.id)} // 제목 클릭 → 홈과 같은 상세 창
               />
             ))}
           </ul>

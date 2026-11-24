@@ -9,9 +9,11 @@ import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
 import DatePanel from "./components/DatePanel";
 import EventFormModal from "./components/EventFormModal";
+import TodoDetailModal from "../TodoPage/components/TodoDetailModal"; // 홈과 같은 할 일 창
+import TodoFormModal from "../TodoPage/components/TodoFormModal";
 import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
-import { useTodos } from "../../contexts/todoContext";
+import { useCategories, useTodos } from "../../contexts/todoContext";
 import { addDays, formatDate, nextDay } from "../../utils/date";
 import { getCategoryStyleKey } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
@@ -62,11 +64,18 @@ export default function CalendarPage() {
 
 function CalendarView() {
   const { events } = useEvents(); // 저장소에서 일정 목록 꺼내기
-  const { todos, toggleTodo } = useTodos(); // 홈과 같은 할 일 저장소 (체크하면 홈에도 바로 반영)
+  const { todos, toggleTodo, deleteTodo } = useTodos(); // 홈과 같은 할 일 저장소 (체크하면 홈에도 바로 반영)
+  const categories = useCategories();
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
   const [currentView, setCurrentView] = useState("month"); // 일·주·월 보기, 기본은 월 (명세)
   const [selectedDate, setSelectedDate] = useState(formatDate()); // 패널에 보일 날짜, 처음엔 오늘 (명세)
+
+  // 할 일 창 (홈 TodoList와 같은 이름·같은 흐름: 상세 → 수정·삭제, 추가)
+  const [detailTodoId, setDetailTodoId] = useState(null); // 상세 창에 보일 할 일 id
+  const [isTodoFormOpen, setIsTodoFormOpen] = useState(false);
+  const [editingTodo, setEditingTodo] = useState(null); // null이면 추가, 할 일이 들어 있으면 수정
+  const detailTodo = todos.find((todo) => todo.id === detailTodoId); // id로 찾아야 수정 뒤에도 최신
 
   // 일정 폼 (노션 명세 calendarUiState 이름 그대로)
   const [isEventFormOpen, setIsEventFormOpen] = useState(false);
@@ -85,6 +94,23 @@ function CalendarView() {
   function openEditForm(eventId) {
     setSelectedEventId(eventId);
     setIsEventFormOpen(true);
+  }
+
+  function openTodoEdit(todo) {
+    setDetailTodoId(null); // 상세 창을 닫고
+    setEditingTodo(todo); // 이 할 일로
+    setIsTodoFormOpen(true); // 수정 창을 연다
+  }
+
+  function openTodoAdd() {
+    setEditingTodo(null); // 추가 모드 (날짜는 아래에서 selectedDate로)
+    setIsTodoFormOpen(true);
+  }
+
+  function handleTodoDelete(todo) {
+    if (!window.confirm(`"${todo.title}"을(를) 삭제할까요?`)) return; // 되돌릴 수 없으니 확인
+    deleteTodo(todo.id);
+    setDetailTodoId(null);
   }
 
   // 일정 추가 창 열기 (날짜 칸 클릭·[+ 일정 추가] 버튼이 같이 쓴다)
@@ -183,7 +209,8 @@ function CalendarView() {
                 if (kind === "todo") {
                   // FullCalendar가 칩 클릭을 먼저 받아서, ○ 안을 눌렀는지 여기서 본다
                   if (info.jsEvent.target.closest("[data-todo-check]")) toggleTodo(todoId);
-                  return; // shortcut: 할 일 제목 클릭(상세 창)은 PR ③ 3덩어리에서
+                  else setDetailTodoId(todoId); // ○ 밖(제목)을 누르면 상세 창
+                  return;
                 }
                 openEditForm(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
               }}
@@ -197,6 +224,8 @@ function CalendarView() {
           onNext={() => moveSelectedDate(1)}
           onOpenEvent={openEditForm}
           onAddEvent={() => openAddForm(selectedDate)}
+          onOpenTodo={setDetailTodoId}
+          onAddTodo={openTodoAdd}
         />
       </div>
 
@@ -206,6 +235,21 @@ function CalendarView() {
           date={formDate}
           onClose={() => setIsEventFormOpen(false)}
         />
+      )}
+
+      {detailTodo && (
+        <TodoDetailModal
+          todo={detailTodo}
+          categoryName={categories.find((category) => category.id === detailTodo.categoryId)?.name}
+          onClose={() => setDetailTodoId(null)}
+          onEdit={() => openTodoEdit(detailTodo)}
+          onDelete={() => handleTodoDelete(detailTodo)}
+        />
+      )}
+
+      {/* 열 때마다 새로 그려서 입력칸이 깨끗하게 시작된다. 추가면 날짜 = 선택한 날 */}
+      {isTodoFormOpen && (
+        <TodoFormModal todo={editingTodo} date={selectedDate} onClose={() => setIsTodoFormOpen(false)} />
       )}
     </div>
   );
