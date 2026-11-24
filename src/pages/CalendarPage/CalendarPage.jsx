@@ -205,9 +205,11 @@ function CalendarView() {
               )}
               // 칸 클릭 = 그날 선택 (추가는 머리·패널 버튼). 시간 칸은 dateStr에 시각까지 와서 날짜 10글자만
               dateClick={(info) => setSelectedDate(info.dateStr.slice(0, 10))}
-              // "+N 개" = 그날 선택. 아무것도 돌려주지 않으면 FullCalendar 기본 팝업이 안 뜬다
+              // "+N 개" = 그날 선택 (전체 목록은 오른쪽 패널에). 아무것도 안 돌려주면 FullCalendar가 기본 팝업을 띄워서,
+              // 글자가 아닌 값(true)을 돌려준다 → 팝업도 보기 이동도 안 함 (FullCalendar 코드에서 확인)
               moreLinkClick={(info) => {
                 setSelectedDate(formatDate(info.date));
+                return true;
               }}
               dayCellClassNames={(arg) => (formatDate(arg.date) === selectedDate ? styles.selectedDay : "")}
               eventClick={(info) => {
