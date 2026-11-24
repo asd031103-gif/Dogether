@@ -9,7 +9,7 @@ import WeeklyGoalCard from "./components/WeeklyGoalCard";
 import TodoList from "./components/TodoList";
 import TogetherGoalCard from "./components/TogetherGoalCard";
 
-const DAY_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
+const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"]; // getWeekDates 순서(일요일 시작)와 같게
 
 // 오늘(오늘 기록이 없으면 어제)부터 거꾸로 하루씩, 접속한 날이 몇 일 이어지나
 function countStreak(practicedDates) {

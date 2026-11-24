@@ -1,0 +1,68 @@
+/* 페이지 전체: 회색 바탕 + 여백 */
+.page {
+  min-height: 100%;
+  padding: var(--page-padding);
+  background: var(--color-background);
+}
+
+/* 왼쪽 2 : 오른쪽 1로 칸 나누기 */
+.columns {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+/* 화면 폭 1100px 이하: 1칸으로 (위아래로 쌓기) */
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FullCalendar 색을 디자인 토큰으로 (라이브러리 CSS 변수) */
+.calendar :global(.fc) {
+  --fc-border-color: var(--color-border);
+  --fc-today-bg-color: transparent; /* 오늘은 배경 대신 숫자 동그라미로 */
+  font-size: var(--font-size-sm);
+}
+
+/* 요일 머리글: 회색 */
+.calendar :global(.fc-col-header-cell-cushion) {
+  padding: var(--spacing-sm) 0;
+  color: var(--color-text-secondary);
+}
+
+/* 날짜 숫자: 동그라미 모양 자리 */
+.calendar :global(.fc-daygrid-day-number) {
+  margin: var(--spacing-xs);
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+}
+
+/* 주말(토·일): 빨간 글자 — 요일 머리글과 날짜 숫자 둘 다 */
+.calendar :global(.fc-day-sat .fc-col-header-cell-cushion),
+.calendar :global(.fc-day-sun .fc-col-header-cell-cushion),
+.calendar :global(.fc-day-sat .fc-daygrid-day-number),
+.calendar :global(.fc-day-sun .fc-daygrid-day-number) {
+  color: var(--color-danger);
+}
+
+/* 다른 달 날짜: 연하게 (주말보다 아래에 둬서 주말이어도 연하게) */
+.calendar :global(.fc-day-other .fc-daygrid-day-number) {
+  color: var(--color-text-disabled);
+}
+
+/* 오늘: 파란 동그라미 */
+.calendar :global(.fc-day-today .fc-daygrid-day-number) {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: var(--font-weight-bold);
+}
