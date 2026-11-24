@@ -1,4 +1,34 @@
 .controls {
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  width: min(100%, 440px);
 }
+
+.controls .mainButton,
+.controls .finishButton,
+.controls .resetButton {
+  min-height: 44px;
+  padding-inline: var(--spacing-sm);
+  border-radius: var(--radius-full);
+}
+
+.controls .finishButton {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.controls .mainButton {
+  background: linear-gradient(135deg, #2465ff, #3679ff);
+  box-shadow: 0 4px 12px rgb(36 101 255 / 20%);
+}
+
+.controls .mainButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.controls .mainButton:active:not(:disabled) {
+  background: var(--color-primary-active);
+}
+

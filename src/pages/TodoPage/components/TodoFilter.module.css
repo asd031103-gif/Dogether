@@ -1,0 +1,20 @@
+.filter {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 탭 버튼들 (공통 tabs 줄 안에서 왼쪽) */
+.statusTabs {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+/* 중요만 칩 위치만 (모양은 공통 Chip.module.css): 탭 줄 오른쪽 끝 */
+.chipPlace {
+  margin-left: auto;
+}
+
+.starIcon {
+  flex-shrink: 0;
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}

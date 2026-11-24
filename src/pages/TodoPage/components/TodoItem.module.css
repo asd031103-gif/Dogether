@@ -1,0 +1,215 @@
+/* 할 일 줄 = 격자 1줄, 열 위치 고정
+   [체크 44] [제목 + 카테고리 칩 ······] [시간] [중요도 36] [▶ 44]
+   중요도·▶ 열은 고정 폭이라 완료해서 비어도 다른 줄의 시간 열과 세로로 맞는다 */
+.item {
+  display: grid;
+  grid-template-columns:
+    calc(var(--button-height) + var(--spacing-xs))
+    minmax(0, 1fr)
+    auto
+    var(--priority-column-width)
+    calc(var(--button-height) + var(--spacing-xs));
+  align-items: center;
+  column-gap: var(--spacing-sm);
+  min-height: calc(var(--button-height) + var(--spacing-xs));
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkArea { grid-column: 1; }
+.main { grid-column: 2; }
+.time { grid-column: 3; justify-self: end; }
+.priority { grid-column: 4; }
+.timerButton { grid-column: 5; }
+
+.item:last-child {
+  border-bottom: none;
+}
+
+/* 체크: 보이는 원 20px, 누르는 영역은 투명한 44px 칸 */
+.checkArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--button-height) + var(--spacing-xs));
+  height: calc(var(--button-height) + var(--spacing-xs));
+  cursor: pointer;
+}
+
+/* 브라우저 기본 네모 대신 동그라미 (D3), 중요도와 무관하게 모두 같은 연회색 테두리 */
+.checkbox {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: var(--icon-size-check);
+  height: var(--icon-size-check);
+  margin: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.checkbox:hover {
+  border-color: var(--color-primary);
+}
+
+.checkbox:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.checkbox:checked::after {
+  content: "✓";
+  color: var(--color-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 왼쪽: 제목 + 칩. 제목이 길면 제목만 … 으로 줄고 칩은 그대로 */
+.main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.titleButton {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.titleButton:hover {
+  color: var(--color-primary);
+}
+
+.titleButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* 카테고리 알약 칩 (상세 팝업 칩과 같은 24px 모양) */
+.category {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* 칩 색: 팀 카테고리 토큰 */
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+
+/* 시간: 시계 아이콘 + "10:00 · 1시간 30분" */
+.time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clockIcon {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}
+
+/* 중요도: 뱃지 대신 고정 폭 글자, 색 + 굵기로 3단계 (색만으로 구분하지 않게 굵기·글자 함께) */
+.priority {
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.high { color: var(--color-priority-high); font-weight: var(--font-weight-bold); }
+.medium { color: var(--color-priority-medium); font-weight: var(--font-weight-medium); }
+.low { color: var(--color-priority-low); font-weight: var(--font-weight-regular); }
+
+/* 완료한 줄: 회색 제목 + 취소선, 칩도 회색으로 톤 다운 */
+.completed .titleButton {
+  color: var(--color-text-disabled);
+  text-decoration: line-through;
+}
+
+.completed .category {
+  background: var(--color-section-bg);
+  color: var(--color-text-disabled);
+}
+
+.completed .time {
+  color: var(--color-text-disabled);
+}
+
+/* 타이머 ▶ 버튼: 누르는 영역 44px, 보이는 건 작은 회색 동그라미 (평소엔 조용하게) */
+.timerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--button-height) + var(--spacing-xs));
+  height: calc(var(--button-height) + var(--spacing-xs));
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.playCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing-xl) - var(--spacing-xs)); /* 28px */
+  height: calc(var(--spacing-xl) - var(--spacing-xs));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.timerButton:hover .playCircle,
+.timerButton:focus-visible .playCircle {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.timerButton:focus-visible {
+  outline: none; /* 대신 동그라미에 표시 */
+}
+
+.timerButton:focus-visible .playCircle {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.playIcon {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}

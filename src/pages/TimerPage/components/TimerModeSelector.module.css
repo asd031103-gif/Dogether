@@ -1,19 +1,39 @@
-
-.selector {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
+.toggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eef2f7;
 }
 
-.selector button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
-    background-color: #e2e8f0;
-    cursor: pointer;
+.option {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.selector button.active {
-    background-color: #46536B;
-    color: white;
+.option:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.option.active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 1px 3px rgb(20 30 48 / 8%);
+}
+
+.option:disabled {
+  opacity: 0.5;
 }
