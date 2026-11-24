@@ -4,6 +4,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction"; // 날짜·칩 클릭용
 import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
+import Button from "../../components/common/ui/Button"; // 공통 버튼
 import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
 import EventFormModal from "./components/EventFormModal";
@@ -48,6 +49,13 @@ function CalendarView() {
   const [formDate, setFormDate] = useState(formatDate()); // 추가할 때 처음 채울 날짜
   const selectedEvent = events.find((event) => event.id === selectedEventId);
 
+  // 일정 추가 창 열기 (날짜 칸 클릭·[+ 일정 추가] 버튼이 같이 쓴다)
+  function openAddForm(dateText) {
+    setSelectedEventId(null); // 추가 모드
+    setFormDate(dateText); // 창에 처음 채울 날짜 "2026-11-26"
+    setIsEventFormOpen(true);
+  }
+
   // 손잡이로 FullCalendar 조종 도구(api)를 꺼낸다
   const api = () => calendarRef.current.getApi();
 
@@ -83,17 +91,20 @@ function CalendarView() {
               </span>
             )}
             // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
-            dateClick={(info) => {
-              setSelectedEventId(null); // 추가 모드
-              setFormDate(info.dateStr); // 누른 날짜 "2026-11-26"
-              setIsEventFormOpen(true);
-            }}
+            dateClick={(info) => openAddForm(info.dateStr)}
             eventClick={(info) => {
               setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
               setIsEventFormOpen(true);
             }}
           />
-          <CategoryLegend />
+          {/* 달력 아래: [범례 ......] [+ 일정 추가] (노션 명세 AddEventButton) */}
+          <div className={styles.footer}>
+            <CategoryLegend />
+            {/* shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로 */}
+            <Button variant="secondary" onClick={() => openAddForm(formatDate())}>
+              + 일정 추가
+            </Button>
+          </div>
         </section>
         <aside className={cardStyles.card}>날짜 패널 자리</aside>
       </div>

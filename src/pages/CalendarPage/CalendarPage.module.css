@@ -47,12 +47,15 @@
   color: var(--color-text);
 }
 
-/* 주말(토·일): 빨간 글자 — 요일 머리글과 날짜 숫자 둘 다 */
+/* 주말: 토요일 파랑 · 일요일 빨강 (한국 달력 관습) — 요일 머리글과 날짜 숫자 둘 다 */
 .calendar :global(.fc-day-sat .fc-col-header-cell-cushion),
+.calendar :global(.fc-day-sat .fc-daygrid-day-number) {
+  color: var(--color-saturday);
+}
+
 .calendar :global(.fc-day-sun .fc-col-header-cell-cushion),
-.calendar :global(.fc-day-sat .fc-daygrid-day-number),
 .calendar :global(.fc-day-sun .fc-daygrid-day-number) {
-  color: var(--color-danger);
+  color: var(--color-sunday);
 }
 
 /* 다른 달 날짜: 연하게 (주말보다 아래에 둬서 주말이어도 연하게) */
@@ -104,4 +107,14 @@
 .chipTime {
   flex-shrink: 0;
   font-weight: var(--font-weight-regular); /* 제목(medium)보다 가늘게 */
+}
+
+/* 달력 아래: [범례 ......] [+ 일정 추가] */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap; /* 좁으면 버튼이 다음 줄로 */
 }

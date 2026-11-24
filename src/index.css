@@ -30,6 +30,10 @@
   --color-danger: #ef4444;
   --color-success: #22a873;
 
+  /* 요일 글자색 (한국 달력 관습: 토 파랑 · 일 빨강). 작은 글자 대비 4.5:1 이상 */
+  --color-saturday: #2563eb; /* 흰 배경 대비 약 5.2:1 */
+  --color-sunday: #dc2626; /* 약 4.8:1 (--color-danger #ef4444는 3.8:1이라 날짜 숫자엔 부족) */
+
   /* Category */
   --color-category-study: #2563eb;
   --color-category-study-bg: #eaf1ff;
