@@ -50,6 +50,10 @@
   --color-category-etc: #f58a22;
   --color-category-etc-bg: #fff0e2;
 
+  /* 사용자가 추가한 카테고리: 회색 (기본 5개 색과 겹치지 않게) */
+  --color-category-custom: var(--color-text-secondary);
+  --color-category-custom-bg: var(--color-disabled-background);
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;

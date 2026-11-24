@@ -71,3 +71,9 @@ export const categoryStyleKeys = {
   4: "project",
   5: "etc",
 };
+
+// 카테고리 id → 색 이름. 카테고리 없음(null) = "기타" 색, 사용자가 추가한 카테고리 = 회색 "custom"
+export function getCategoryStyleKey(categoryId) {
+  if (categoryId == null) return "etc";
+  return categoryStyleKeys[categoryId] ?? "custom";
+}

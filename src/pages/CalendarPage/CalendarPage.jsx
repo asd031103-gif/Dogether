@@ -13,7 +13,7 @@ import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
 import { useTodos } from "../../contexts/todoContext";
 import { addDays, formatDate, nextDay } from "../../utils/date";
-import { categoryStyleKeys } from "../../data/todoData";
+import { getCategoryStyleKey } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
 
 // 우리 보기 이름(노션 명세 currentView) → FullCalendar 보기 이름
@@ -21,7 +21,7 @@ const viewNames = { day: "timeGridDay", week: "timeGridWeek", month: "dayGridMon
 
 // 우리 일정 → FullCalendar가 읽는 모양
 function toCalendarEvent(event) {
-  const colorKey = categoryStyleKeys[event.categoryId] ?? "etc"; // 없으면 "기타" 색
+  const colorKey = getCategoryStyleKey(event.categoryId); // 없으면 "기타" 색, 사용자 추가는 회색
 
   // 종일은 "그날 00:00 ~ 다음 날 00:00"으로 저장해서 FullCalendar 방식과 같다 → 그대로 넘긴다
   return {
@@ -37,7 +37,7 @@ function toCalendarEvent(event) {
 
 // 우리 할 일 → FullCalendar 칩 (구글 캘린더처럼 칸에 ○ 할 일도 보여 준다, D19)
 function toCalendarTodo(todo) {
-  const colorKey = categoryStyleKeys[todo.categoryId] ?? "etc";
+  const colorKey = getCategoryStyleKey(todo.categoryId);
   const isTimed = Boolean(todo.scheduledTime) && !todo.startDate; // 하루짜리 + 시작 시각 있음 → 일·주에선 그 시각 칸에
 
   return {

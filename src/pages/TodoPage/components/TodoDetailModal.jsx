@@ -1,5 +1,5 @@
 import Modal from "../../../components/common/ui/Modal";
-import { priorityLabels, categoryStyleKeys } from "../../../data/todoData";
+import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
 import { formatDateWithWeekday, formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import itemStyles from "./TodoItem.module.css";
@@ -19,7 +19,7 @@ export default function TodoDetailModal({
 
   const categoryChip = (
     <span
-      className={`${itemStyles.category} ${itemStyles[categoryStyleKeys[todo.categoryId] ?? "etc"]} ${fadedClass}`}
+      className={`${itemStyles.category} ${itemStyles[getCategoryStyleKey(todo.categoryId)]} ${fadedClass}`}
     >
       {shownCategory}
     </span>

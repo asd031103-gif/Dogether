@@ -140,6 +140,7 @@
 .reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading); }
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom); } /* 사용자가 추가한 카테고리 */
 
 /* 칩 안: [제목 … ] [14:00] — 칸이 좁으면 제목만 말줄임, 시각은 항상 보이게 */
 .chipText {

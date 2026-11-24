@@ -130,3 +130,4 @@
 .reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); }

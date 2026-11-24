@@ -1,6 +1,6 @@
 import Button from "../../../components/common/ui/Button"; // 팀 공통 버튼
 import { useCategories, useTodos } from "../../../contexts/todoContext";
-import { categoryStyleKeys } from "../../../data/todoData";
+import { getCategoryStyleKey } from "../../../data/todoData";
 import { formatDate, formatMonthDay, isTodoInRange } from "../../../utils/date";
 import TodoItem from "../../TodoPage/components/TodoItem"; // 홈과 같은 할 일 줄
 import { useEvents } from "../contexts/eventContext";
@@ -59,7 +59,7 @@ export default function DatePanel({ date, onPrev, onNext, onOpenEvent, onAddEven
                 {/* 줄 전체가 버튼: 누르면 일정 수정 창. [제목] [카테고리 알약] ··· [시각] — 할 일 줄과 같은 순서 */}
                 <button type="button" className={styles.eventRow} onClick={() => onOpenEvent(event.id)}>
                   <span className={styles.eventTitle}>{event.title}</span>
-                  <span className={`${styles.category} ${styles[categoryStyleKeys[event.categoryId] ?? "etc"]}`}>
+                  <span className={`${styles.category} ${styles[getCategoryStyleKey(event.categoryId)]}`}>
                     {getCategoryName(event.categoryId) ?? "기타"}
                   </span>
                   <span className={styles.eventTime}>
