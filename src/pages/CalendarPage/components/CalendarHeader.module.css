@@ -1,35 +1,66 @@
-/* 왼쪽 묶음 ↔ 오른쪽 [오늘] 양 끝으로 */
+/* 왼쪽 [‹ 2026년 11월 › 오늘] ↔ 오른쪽 [+ 일정 추가] 양 끝으로 */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap; /* 좁으면 일정 추가가 다음 줄로 */
   margin-bottom: var(--spacing-md);
 }
 
 .left {
   display: flex;
   align-items: center;
+  gap: var(--spacing-md); /* ‹ 제목 › 묶음과 [오늘] 사이 */
+}
+
+.nav {
+  display: flex;
+  align-items: center;
   gap: var(--spacing-xs);
 }
 
 .title {
-  margin: 0 var(--spacing-sm) 0 0;
+  margin: 0;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
 }
 
-/* ‹ › 동그란 화살표 버튼 */
+/* ‹ › 테두리 없는 아이콘 버튼, 마우스 올리면 연한 배경 */
 .arrow {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  border: none;
   border-radius: var(--radius-full);
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-lg);
   cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .arrow:hover {
-  background: var(--color-surface-hover);
+  background: var(--color-section-bg);
+  color: var(--color-primary);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 아이콘 크기 (‹ › · 더하기, 홈 할 일 추가와 같은 18px) */
+.icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* [+ 일정 추가] 안쪽: 아이콘 + 글자 */
+.addLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }

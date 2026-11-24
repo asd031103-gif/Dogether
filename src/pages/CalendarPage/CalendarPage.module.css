@@ -109,12 +109,3 @@
   font-weight: var(--font-weight-regular); /* 제목(medium)보다 가늘게 */
 }
 
-/* 달력 아래: [범례 ......] [+ 일정 추가] */
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-md);
-  flex-wrap: wrap; /* 좁으면 버튼이 다음 줄로 */
-}

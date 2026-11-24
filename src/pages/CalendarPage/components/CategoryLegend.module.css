@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm) var(--spacing-md);
-  margin: 0; /* 위 여백은 CalendarPage의 footer가 준다 (버튼과 세로 가운데 맞춤) */
+  margin: var(--spacing-md) 0 0;
   padding: 0;
   list-style: none; /* ul 기본 점(•) 없애기 */
   color: var(--color-text-secondary);

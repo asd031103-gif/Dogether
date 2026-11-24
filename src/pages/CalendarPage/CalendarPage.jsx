@@ -4,7 +4,6 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction"; // 날짜·칩 클릭용
 import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
-import Button from "../../components/common/ui/Button"; // 공통 버튼
 import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
 import EventFormModal from "./components/EventFormModal";
@@ -68,6 +67,9 @@ function CalendarView() {
             onPrev={() => api().prev()} // 이전 달로
             onNext={() => api().next()} // 다음 달로
             onToday={() => api().today()} // 오늘이 있는 달로
+            // [+ 일정 추가] (노션 명세 AddEventButton, 위치는 다른 캘린더 앱처럼 머리 오른쪽)
+            // shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로
+            onAdd={() => openAddForm(formatDate())}
           />
           <FullCalendar
             ref={calendarRef} // 손잡이 연결
@@ -97,14 +99,7 @@ function CalendarView() {
               setIsEventFormOpen(true);
             }}
           />
-          {/* 달력 아래: [범례 ......] [+ 일정 추가] (노션 명세 AddEventButton) */}
-          <div className={styles.footer}>
-            <CategoryLegend />
-            {/* shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로 */}
-            <Button variant="secondary" onClick={() => openAddForm(formatDate())}>
-              + 일정 추가
-            </Button>
-          </div>
+          <CategoryLegend />
         </section>
         <aside className={cardStyles.card}>날짜 패널 자리</aside>
       </div>
