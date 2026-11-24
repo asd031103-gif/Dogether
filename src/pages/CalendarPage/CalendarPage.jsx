@@ -9,6 +9,7 @@ import CalendarHeader from "./components/CalendarHeader";
 import CategoryLegend from "./components/CategoryLegend";
 import DatePanel from "./components/DatePanel";
 import EventFormModal from "./components/EventFormModal";
+import AddKindTabs from "./components/AddKindTabs";
 import TodoDetailModal from "../TodoPage/components/TodoDetailModal"; // 홈과 같은 할 일 창
 import TodoFormModal from "../TodoPage/components/TodoFormModal";
 import EventProvider from "./contexts/EventProvider";
@@ -76,6 +77,11 @@ function CalendarView() {
   const [isTodoFormOpen, setIsTodoFormOpen] = useState(false);
   const [editingTodo, setEditingTodo] = useState(null); // null이면 추가, 할 일이 들어 있으면 수정
   const detailTodo = todos.find((todo) => todo.id === detailTodoId); // id로 찾아야 수정 뒤에도 최신
+
+  // 머리 ⊕ 추가로 연 창: "event" | "todo" | null(안 열림). 탭을 누르면 이 값만 바뀌어 창이 바뀐다
+  // shortcut: 탭을 바꾸면 창을 새로 그려서 쓰던 제목이 안 넘어간다, 이어 주려면 제목 상태를 여기로 올리기
+  const [addKind, setAddKind] = useState(null);
+  const kindTabs = <AddKindTabs value={addKind} onChange={setAddKind} />;
 
   // 일정 폼 (노션 명세 calendarUiState 이름 그대로)
   const [isEventFormOpen, setIsEventFormOpen] = useState(false);
@@ -153,7 +159,7 @@ function CalendarView() {
             onToday={() => api().today()} // 오늘이 있는 기간으로
             // [+ 일정 추가] (노션 명세 AddEventButton, 위치는 다른 캘린더 앱처럼 머리 오른쪽)
             // shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로
-            onAdd={() => openAddForm(selectedDate)} // 선택한 날짜로
+            onAdd={() => setAddKind("event")} // 일정 탭부터, 날짜는 선택한 날
           />
           {/* 일·주는 24시간이라 높이를 고정하고 안에서 스크롤 (구글·애플 캘린더처럼), 월은 내용 높이 */}
           <div className={isMonth ? undefined : styles.timeGrid}>
@@ -235,6 +241,14 @@ function CalendarView() {
           date={formDate}
           onClose={() => setIsEventFormOpen(false)}
         />
+      )}
+
+      {/* 머리 ⊕ 추가: 탭으로 일정 ↔ 할 일 창 바꾸기 (패널 + 버튼은 탭 없이 바로) */}
+      {addKind === "event" && (
+        <EventFormModal date={selectedDate} kindTabs={kindTabs} onClose={() => setAddKind(null)} />
+      )}
+      {addKind === "todo" && (
+        <TodoFormModal date={selectedDate} kindTabs={kindTabs} onClose={() => setAddKind(null)} />
       )}
 
       {detailTodo && (

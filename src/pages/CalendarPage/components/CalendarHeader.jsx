@@ -26,7 +26,7 @@ export function ChevronIcon({ direction }) {
 }
 
 // 달력 위 머리 (네이버·삼성 캘린더 배치):
-// [‹] 2026년 11월 [›] [오늘] ········ [일 | 주 | 월] [+ 일정 추가]
+// [‹] 2026년 11월 [›] [오늘] ········ [일 | 주 | 월] [+ 추가] (일정·할 일 둘 다 — 창에서 고른다)
 // 무엇을 할지는 부모(CalendarPage)가 함수로 넘겨준다
 export default function CalendarHeader({ title, currentView, onViewChange, onPrev, onNext, onToday, onAdd }) {
   const unit = viewTabs.find((tab) => tab.value === currentView)?.unit ?? "한 달";
@@ -66,12 +66,12 @@ export default function CalendarHeader({ title, currentView, onViewChange, onPre
         </div>
 
         {/* 홈 "할 일 추가"와 같은 모양: 공통 Button text + 더하기 아이콘 */}
-        <Button variant="text" onClick={onAdd} aria-label="일정 추가">
+        <Button variant="text" onClick={onAdd} aria-label="일정·할 일 추가">
           <span className={styles.addLabel}>
             <svg className={styles.icon} viewBox="0 0 20 20" aria-hidden="true">
               <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            일정 추가
+            추가
           </span>
         </Button>
       </div>
