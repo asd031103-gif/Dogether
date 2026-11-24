@@ -3,11 +3,11 @@ import Modal from "../../../components/common/ui/Modal";
 import TodoList from "../../TodoPage/components/TodoList";
 import styles from "./TodoTimeSummary.module.css";
 
-function TodoTimeSummary() {
+function TodoTimeSummary({onTimerCallback}) {
 
   return (
     <>
-        <TodoList className={styles.panel}/>
+        <TodoList onTimerClick={onTimerCallback} />
     </>
   );
 }

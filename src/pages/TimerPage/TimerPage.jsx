@@ -103,9 +103,7 @@ function TimerPage() {
 
     if (timerMode === "countdown") {
       applyCountdownTime(
-        selectedTodo
-          ? getTodoTimeUsage(selectedTodo, savedRecords).remainingSeconds
-          : initialTime
+        initialTime
       );
     } else {
       setElapsedTime(0);
@@ -221,7 +219,10 @@ function TimerPage() {
       {recordMessage && <p role="alert">{recordMessage}</p>}
 
       <div className={styles.recordPanels}>
-      <TodoTimeSummary />
+      <TodoTimeSummary onTimerCallback={(todo)=>{
+        if(isRunning) return;
+        handleTodoChange(todo.id);
+      }} />
       <TimerRecordList
         records={records}
         todos={todos}
