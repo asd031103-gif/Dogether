@@ -10,7 +10,8 @@ import CategoryLegend from "./components/CategoryLegend";
 import EventFormModal from "./components/EventFormModal";
 import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
-import { formatDate } from "../../utils/date";
+import { useTodos } from "../../contexts/todoContext";
+import { formatDate, nextDay } from "../../utils/date";
 import { categoryStyleKeys } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
 
@@ -29,6 +30,23 @@ function toCalendarEvent(event) {
     end: event.endAt,
     allDay: event.isAllDay,
     classNames: [styles.chip, styles[colorKey]],
+    extendedProps: { kind: "event" },
+  };
+}
+
+// 우리 할 일 → FullCalendar 칩 (구글 캘린더처럼 칸에 ○ 할 일도 보여 준다, D19)
+function toCalendarTodo(todo) {
+  const colorKey = categoryStyleKeys[todo.categoryId] ?? "etc";
+  const isTimed = Boolean(todo.scheduledTime) && !todo.startDate; // 하루짜리 + 시작 시각 있음 → 일·주에선 그 시각 칸에
+
+  return {
+    id: `todo-${todo.id}`, // 일정 id(1, 2, 3)와 안 겹치게
+    title: todo.title,
+    start: isTimed ? `${todo.dueDate}T${todo.scheduledTime}:00` : (todo.startDate ?? todo.dueDate), // 기간 할 일은 시작일부터
+    end: isTimed ? undefined : nextDay(todo.dueDate), // 종일은 마감 다음 날 0시까지 (FullCalendar 방식)
+    allDay: !isTimed,
+    classNames: [styles.chip, styles[colorKey], styles.todoChip, todo.isCompleted ? styles.done : ""],
+    extendedProps: { kind: "todo", todoId: todo.id, isCompleted: todo.isCompleted },
   };
 }
 
@@ -43,6 +61,7 @@ export default function CalendarPage() {
 
 function CalendarView() {
   const { events } = useEvents(); // 저장소에서 일정 목록 꺼내기
+  const { todos, toggleTodo } = useTodos(); // 홈과 같은 할 일 저장소 (체크하면 홈에도 바로 반영)
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
   const [currentView, setCurrentView] = useState("month"); // 일·주·월 보기, 기본은 월 (명세)
@@ -114,12 +133,25 @@ function CalendarView() {
               slotLabelFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "09:00"
               scrollTime="08:00:00" // 열면 8시가 맨 위 (새벽은 위로 스크롤)
               nowIndicator // 지금 시각 빨간 선
-              events={events.map(toCalendarEvent)}
+              events={[...events.map(toCalendarEvent), ...todos.map(toCalendarTodo)]} // 일정 + 할 일
+              eventOrder="kind,isCompleted,start,title" // 칸 안 순서: 일정 → 미완료 할 일 → 완료 할 일
+              dayMaxEvents={3} // 월 칸에 3줄까지, 넘치면 "+2개"
               eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
               eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
               // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
               eventContent={(arg) => (
                 <span className={styles.chipText}>
+                  {/* 할 일이면 앞에 ○ (누르면 완료 — 아래 eventClick에서 처리) */}
+                  {arg.event.extendedProps.kind === "todo" && (
+                    <button
+                      type="button"
+                      className={styles.todoCheck}
+                      data-todo-check
+                      aria-label={`${arg.event.title} ${arg.event.extendedProps.isCompleted ? "완료 취소" : "완료"}`}
+                    >
+                      {arg.event.extendedProps.isCompleted && "✓"}
+                    </button>
+                  )}
                   <span className={styles.chipTitle}>{arg.event.title}</span>
                   {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
                 </span>
@@ -128,6 +160,12 @@ function CalendarView() {
               // 시간 칸을 누르면 dateStr에 시각까지 와서("2026-11-25T10:00:00+09:00") 날짜 10글자만
               dateClick={(info) => openAddForm(info.dateStr.slice(0, 10))}
               eventClick={(info) => {
+                const { kind, todoId } = info.event.extendedProps;
+                if (kind === "todo") {
+                  // FullCalendar가 칩 클릭을 먼저 받아서, ○ 안을 눌렀는지 여기서 본다
+                  if (info.jsEvent.target.closest("[data-todo-check]")) toggleTodo(todoId);
+                  return; // shortcut: 할 일 제목 클릭(상세 창)은 PR ③ 3덩어리에서
+                }
                 setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
                 setIsEventFormOpen(true);
               }}

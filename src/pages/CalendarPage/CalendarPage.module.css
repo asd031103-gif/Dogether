@@ -135,11 +135,11 @@
   color: inherit; /* FullCalendar 기본 흰 글자 대신 아래 카테고리 글자색 */
 }
 
-.study { background: var(--color-category-study-bg); color: var(--color-category-study); }
-.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
-.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
-.project { background: var(--color-category-project-bg); color: var(--color-category-project); }
-.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc); }
 
 /* 칩 안: [제목 … ] [14:00] — 칸이 좁으면 제목만 말줄임, 시각은 항상 보이게 */
 .chipText {
@@ -189,4 +189,63 @@
 
 .calendar :global(.fc-timegrid-event) .chipTitle {
   flex: none;
+}
+
+/* 할 일 칩: 흰 바탕 + 카테고리 색 테두리, 진한 제목 (일정 = 채운 칩, 할 일 = 테두리 칩으로 구분)
+   카테고리 색 클래스보다 아래에 둬서 바탕·글자색을 덮는다 */
+.todoChip {
+  border: 1px solid color-mix(in srgb, var(--category-color) 20%, transparent); /* 카테고리 색을 연하게 (○는 진한 색 그대로) */
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.todoChip:hover {
+  background: var(--color-section-bg);
+}
+
+.todoChip .chipTime {
+  color: var(--color-text-secondary);
+}
+
+.todoCheck {
+  flex-shrink: 0;
+  align-self: center;
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--category-color) 50%, transparent); /* ○ = 카테고리 색을 반만 (테두리보다는 진하게) */
+  color: inherit;
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+.todoCheck:hover {
+  background: var(--color-primary-light);
+}
+
+/* 완료: 테두리·동그라미 회색, ✓, 제목은 취소선 + 흐리게 */
+.done {
+  border-color: var(--color-border);
+  color: var(--color-text-disabled);
+}
+
+.done .todoCheck {
+  border-color: var(--color-text-disabled);
+  background: var(--color-text-disabled);
+  color: var(--color-surface); /* 흰 ✓ */
+}
+
+.done .chipTitle {
+  text-decoration: line-through;
+}
+
+/* 일·주 칩은 세로로 쌓이는데(위 규칙) 할 일은 ○ 옆에 제목이 와야 해서 가로로 */
+.calendar :global(.fc-timegrid-event).todoChip .chipText {
+  flex-direction: row;
 }
