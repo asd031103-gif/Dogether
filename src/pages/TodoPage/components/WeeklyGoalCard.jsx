@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
-import { useGoals } from "../../../contexts/goalContext";
-import { getRemainingDays, getWeekDates } from "../../../utils/date";
+import { loadGoals } from "../../../utils/loadGoals";
+import {
+  mockTodos,
+  mockGoalContributions,
+  mockTimeRecords,
+} from "../../../data/goalTestData";
+import { calculateGoalProgress } from "../../../utils/goalProgress";
+import { getRemainingDays } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 

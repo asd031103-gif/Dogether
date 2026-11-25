@@ -10,8 +10,10 @@ import CategoryLegend from "./components/CategoryLegend";
 import DatePanel from "./components/DatePanel";
 import EventFormModal from "./components/EventFormModal";
 import AddKindTabs from "./components/AddKindTabs";
+import WeekStatusColumn from "./components/WeekStatusColumn";
 import TodoDetailModal from "../TodoPage/components/TodoDetailModal"; // 홈과 같은 할 일 창
 import TodoFormModal from "../TodoPage/components/TodoFormModal";
+import EventDetailModal from "./components/EventDetailModal";
 import EventProvider from "./contexts/EventProvider";
 import { useEvents } from "./contexts/eventContext";
 import { useCategories, useTodos } from "../../contexts/todoContext";
@@ -64,19 +66,25 @@ export default function CalendarPage() {
 }
 
 function CalendarView() {
-  const { events } = useEvents(); // 저장소에서 일정 목록 꺼내기
+  const { events, deleteEvent } = useEvents(); // 저장소에서 일정 목록 꺼내기 (삭제는 상세 창에서)
   const { todos, toggleTodo, deleteTodo } = useTodos(); // 홈과 같은 할 일 저장소 (체크하면 홈에도 바로 반영)
   const categories = useCategories();
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
   const [currentView, setCurrentView] = useState("month"); // 일·주·월 보기, 기본은 월 (명세)
   const [selectedDate, setSelectedDate] = useState(formatDate()); // 패널에 보일 날짜, 처음엔 오늘 (명세)
+  const [weekLayout, setWeekLayout] = useState(null); // 주간 열 자리: { header, weeks } — 달력을 재서 채움
+  const gridRef = useRef(null); // 달력을 감싼 상자 (줄 위치를 잴 때 기준)
 
   // 할 일 창 (홈 TodoList와 같은 이름·같은 흐름: 상세 → 수정·삭제, 추가)
   const [detailTodoId, setDetailTodoId] = useState(null); // 상세 창에 보일 할 일 id
   const [isTodoFormOpen, setIsTodoFormOpen] = useState(false);
   const [editingTodo, setEditingTodo] = useState(null); // null이면 추가, 할 일이 들어 있으면 수정
   const detailTodo = todos.find((todo) => todo.id === detailTodoId); // id로 찾아야 수정 뒤에도 최신
+
+  // 일정 상세 창 (할 일 상세와 같은 방식: 누르면 상세 → [수정]·[삭제])
+  const [detailEventId, setDetailEventId] = useState(null); // 상세 창에 보일 일정 id
+  const detailEvent = events.find((event) => event.id === detailEventId);
 
   // 머리 ⊕ 추가로 연 창: "event" | "todo" | null(안 열림). 탭을 누르면 이 값만 바뀌어 창이 바뀐다
   // shortcut: 탭을 바꾸면 창을 새로 그려서 쓰던 제목이 안 넘어간다, 이어 주려면 제목 상태를 여기로 올리기
@@ -96,10 +104,22 @@ function CalendarView() {
     api().gotoDate(date);
   }
 
-  // 일정 수정 창 열기 (달력 칩·패널 일정 줄이 같이 쓴다)
+  // 일정 수정 창 열기 (상세 창의 [수정]이 부른다)
   function openEditForm(eventId) {
     setSelectedEventId(eventId);
     setIsEventFormOpen(true);
+  }
+
+  // 일정 상세 → 수정·삭제 (할 일 openTodoEdit·handleTodoDelete와 같은 흐름)
+  function openEventEdit(event) {
+    setDetailEventId(null); // 상세 창을 닫고
+    openEditForm(event.id); // 수정 창을 연다
+  }
+
+  function handleEventDelete(event) {
+    if (!window.confirm(`"${event.title}"을(를) 삭제할까요?`)) return; // 되돌릴 수 없으니 확인
+    deleteEvent(event.id);
+    setDetailEventId(null);
   }
 
   function openTodoEdit(todo) {
@@ -137,12 +157,39 @@ function CalendarView() {
 
   const isMonth = currentView === "month";
 
+  // 달력 줄 재기: 요일 머리와 주 줄마다 "상자 위에서 몇 px 아래, 높이 몇 px"인지 → 주간 열이 같은 자리에 칸을 놓는다
+  function measureWeeks() {
+    const grid = gridRef.current;
+    const monthView = grid?.querySelector(".fc-dayGridMonth-view"); // 월 보기일 때만 있음
+    if (!monthView) return; // 일·주 보기면 재지 않음 (열도 안 보임)
+
+    const gridTop = grid.getBoundingClientRect().top;
+    // 화면 위치 → 상자 기준 위치로 바꾸기
+    const place = (element) => {
+      const box = element.getBoundingClientRect();
+      return { top: box.top - gridTop, height: box.height };
+    };
+
+    const rows = monthView.querySelectorAll(".fc-daygrid-body tr"); // 주 줄들 (4~6개)
+    setWeekLayout({
+      header: place(monthView.querySelector(".fc-col-header")),
+      weeks: [...rows].map((row) => ({
+        weekStart: row.querySelector("[data-date]").dataset.date, // 줄 첫 칸 = 일요일 "2026-11-22"
+        ...place(row),
+      })),
+    });
+  }
+
   // 카드 폭이 바뀌면(페이지 스크롤바가 생기거나 사라질 때 등) 달력 폭도 다시 맞춘다.
   // FullCalendar는 창 크기 변화만 알아채서, 안 맞추면 오른쪽 열이 조금 비어 보인다.
   const cardRef = useRef(null);
   useEffect(() => {
-    const observer = new ResizeObserver(() => calendarRef.current?.getApi().updateSize());
+    const observer = new ResizeObserver(() => {
+      calendarRef.current?.getApi().updateSize();
+      measureWeeks(); // 크기가 바뀌면 줄 높이도 바뀌니 다시 재기
+    });
     observer.observe(cardRef.current);
+    observer.observe(gridRef.current); // 달력 상자도 지켜보기 (주간 열이 생기면 달력 폭이 줄어듦, 칩이 늘면 줄이 높아짐)
     return () => observer.disconnect(); // 페이지를 떠나면 지켜보기 끝
   }, []);
 
@@ -165,75 +212,83 @@ function CalendarView() {
             onAdd={() => setAddKind("event")} // 일정 탭부터, 날짜는 선택한 날
           />
           {/* 일·주는 24시간이라 높이를 고정하고 안에서 스크롤 (구글·애플 캘린더처럼), 월은 내용 높이 */}
-          <div className={isMonth ? undefined : styles.timeGrid}>
-            <FullCalendar
-              ref={calendarRef} // 손잡이 연결
-              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-              initialView="dayGridMonth"
-              locale={koLocale}
-              firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
-              height={isMonth ? "auto" : "100%"} // 일·주는 위 .timeGrid 높이를 꽉 채움
-              fixedWeekCount={false}
-              headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
-              datesSet={(info) => setTitle(info.view.title)} // 달이 바뀔 때마다 제목 갱신
-              dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
-              dayHeaderFormat={isMonth ? { weekday: "short" } : { weekday: "short", day: "numeric" }} // 주·일은 "25 (수)"
-              allDayText="종일" // 일·주 맨 위 종일 줄
-              slotDuration="01:00:00" // 1시간 칸
-              slotLabelFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "09:00"
-              scrollTime="08:00:00" // 열면 8시가 맨 위 (새벽은 위로 스크롤)
-              nowIndicator // 지금 시각 빨간 선
-              events={[...events.map(toCalendarEvent), ...todos.map(toCalendarTodo)]} // 일정 + 할 일
-              eventOrder="kind,isCompleted,start,title" // 칸 안 순서: 일정 → 미완료 할 일 → 완료 할 일
-              dayMaxEvents={3} // 월 칸에 3줄까지, 넘치면 "+2개"
-              eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
-              eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
-              // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
-              eventContent={(arg) => (
-                <span className={styles.chipText}>
-                  {/* 할 일이면 앞에 ○ (누르면 완료 — 아래 eventClick에서 처리) */}
-                  {arg.event.extendedProps.kind === "todo" && (
-                    <button
-                      type="button"
-                      className={styles.todoCheck}
-                      data-todo-check
-                      aria-label={`${arg.event.title} ${arg.event.extendedProps.isCompleted ? "완료 취소" : "완료"}`}
-                    >
-                      {arg.event.extendedProps.isCompleted && "✓"}
-                    </button>
-                  )}
-                  <span className={styles.chipTitle}>{arg.event.title}</span>
-                  {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
-                </span>
-              )}
-              // 칸 클릭 = 그날 선택 (추가는 머리·패널 버튼). 시간 칸은 dateStr에 시각까지 와서 날짜 10글자만
-              dateClick={(info) => setSelectedDate(info.dateStr.slice(0, 10))}
-              // "+N 개" = 그날 선택 (전체 목록은 오른쪽 패널에). 아무것도 안 돌려주면 FullCalendar가 기본 팝업을 띄워서,
-              // 글자가 아닌 값(true)을 돌려준다 → 팝업도 보기 이동도 안 함 (FullCalendar 코드에서 확인)
-              moreLinkClick={(info) => {
-                setSelectedDate(formatDate(info.date));
-                return true;
-              }}
-              dayCellClassNames={(arg) => (formatDate(arg.date) === selectedDate ? styles.selectedDay : "")}
-              eventClick={(info) => {
-                const { kind, todoId } = info.event.extendedProps;
-                if (kind === "todo") {
-                  // FullCalendar가 칩 클릭을 먼저 받아서, ○ 안을 눌렀는지 여기서 본다
-                  if (info.jsEvent.target.closest("[data-todo-check]")) toggleTodo(todoId);
-                  else setDetailTodoId(todoId); // ○ 밖(제목)을 누르면 상세 창
-                  return;
-                }
-                openEditForm(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
-              }}
-            />
+          <div className={styles.gridRow}>
+            <div ref={gridRef} className={isMonth ? styles.grid : `${styles.grid} ${styles.timeGrid}`}>
+              <FullCalendar
+                ref={calendarRef} // 손잡이 연결
+                plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                initialView="dayGridMonth"
+                locale={koLocale}
+                firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
+                height={isMonth ? "auto" : "100%"} // 일·주는 위 .timeGrid 높이를 꽉 채움
+                fixedWeekCount={false}
+                headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
+                datesSet={(info) => {
+                  setTitle(info.view.title); // 달이 바뀔 때마다 제목 갱신
+                  requestAnimationFrame(measureWeeks); // 다른 달로 넘어가면 주 날짜가 바뀌니 다시 재기 (달력이 다 그려진 다음 틈에)
+                }}
+                dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
+                dayHeaderFormat={isMonth ? { weekday: "short" } : { weekday: "short", day: "numeric" }} // 주·일은 "25 (수)"
+                allDayText="종일" // 일·주 맨 위 종일 줄
+                slotDuration="01:00:00" // 1시간 칸
+                slotLabelFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "09:00"
+                scrollTime="08:00:00" // 열면 8시가 맨 위 (새벽은 위로 스크롤)
+                nowIndicator // 지금 시각 빨간 선
+                slotEventOverlap={false} // 같은 시간 일정은 겹쳐 깔지 않고 나란히 (구글 캘린더처럼)
+                events={[...events.map(toCalendarEvent), ...todos.map(toCalendarTodo)]} // 일정 + 할 일
+                eventOrder="kind,isCompleted,start,title" // 칸 안 순서: 일정 → 미완료 할 일 → 완료 할 일
+                dayMaxEventRows={3} // 월 칸에 3줄까지 ("+N개"도 한 줄로 셈 → 칩 4개 이상이면 2개 + "+2개"), 주 줄 높이가 모두 같게
+                eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
+                eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
+                // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
+                eventContent={(arg) => (
+                  <span className={styles.chipText}>
+                    {/* 할 일이면 앞에 ○ (누르면 완료 — 아래 eventClick에서 처리) */}
+                    {arg.event.extendedProps.kind === "todo" && (
+                      <button
+                        type="button"
+                        className={styles.todoCheck}
+                        data-todo-check
+                        aria-label={`${arg.event.title} ${arg.event.extendedProps.isCompleted ? "완료 취소" : "완료"}`}
+                      >
+                        {arg.event.extendedProps.isCompleted && "✓"}
+                      </button>
+                    )}
+                    <span className={styles.chipTitle}>{arg.event.title}</span>
+                    {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
+                  </span>
+                )}
+                // 칸 클릭 = 그날 선택 (추가는 머리·패널 버튼). 시간 칸은 dateStr에 시각까지 와서 날짜 10글자만
+                dateClick={(info) => setSelectedDate(info.dateStr.slice(0, 10))}
+                // "+N 개" = 그날 선택 + 그날 전체 목록 팝업 (구글 캘린더처럼).
+                // 아무것도 안 돌려주면 FullCalendar가 기본 팝업을 띄운다 (FullCalendar 코드에서 확인)
+                moreLinkClick={(info) => {
+                  setSelectedDate(formatDate(info.date));
+                }}
+                dayCellClassNames={(arg) => (formatDate(arg.date) === selectedDate ? styles.selectedDay : "")}
+                eventClick={(info) => {
+                  const { kind, todoId } = info.event.extendedProps;
+                  if (kind === "todo") {
+                    // FullCalendar가 칩 클릭을 먼저 받아서, ○ 안을 눌렀는지 여기서 본다
+                    if (info.jsEvent.target.closest("[data-todo-check]")) toggleTodo(todoId);
+                    else setDetailTodoId(todoId); // ○ 밖(제목)을 누르면 상세 창
+                    return;
+                  }
+                  setDetailEventId(Number(info.event.id)); // 일정 칩 → 상세 창 (FullCalendar id는 글자라 숫자로)
+                }}
+              />
+            </div>
+            {/* 주간 열은 월 보기에서만 (명세) */}
+            {isMonth && weekLayout && <WeekStatusColumn header={weekLayout.header} weeks={weekLayout.weeks} />}
           </div>
           <CategoryLegend />
         </section>
         <DatePanel
+          key={selectedDate} // 날짜가 바뀌면 새로 그려서 "더 보기" 펼침이 다시 접힘
           date={selectedDate}
           onPrev={() => moveSelectedDate(-1)}
           onNext={() => moveSelectedDate(1)}
-          onOpenEvent={openEditForm}
+          onOpenEvent={setDetailEventId} // 패널 일정 줄 → 상세 창
           onAddEvent={() => openAddForm(selectedDate)}
           onOpenTodo={setDetailTodoId}
           onAddTodo={openTodoAdd}
@@ -254,6 +309,16 @@ function CalendarView() {
       )}
       {addKind === "todo" && (
         <TodoFormModal date={selectedDate} kindTabs={kindTabs} onClose={() => setAddKind(null)} />
+      )}
+
+      {detailEvent && (
+        <EventDetailModal
+          event={detailEvent}
+          categoryName={categories.find((category) => category.id === detailEvent.categoryId)?.name}
+          onClose={() => setDetailEventId(null)}
+          onEdit={() => openEventEdit(detailEvent)}
+          onDelete={() => handleEventDelete(detailEvent)}
+        />
       )}
 
       {detailTodo && (

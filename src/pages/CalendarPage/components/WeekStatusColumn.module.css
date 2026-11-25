@@ -1,0 +1,87 @@
+/* 주간 달성 열: 달력 옆 좁은 세로 칸. 안의 칸들은 달력 줄 위치에 맞춰 띄움 */
+.column {
+  position: relative; /* 안쪽 칸들의 top 기준 */
+  flex-shrink: 0;
+  width: var(--spacing-2xl);
+  /* 칸 맨 위에서 기호 가운데까지 (띠의 시작·끝 위치) — 아래 .cell 여백 + 기호 자리 반 */
+  --week-mark-center: calc(var(--spacing-xs) + var(--icon-size-md) / 2);
+}
+
+.head,
+.cell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* "주간 / 달성" 제목: 요일 머리 줄 높이에 두 줄로 */
+.head {
+  align-items: center;
+  color: var(--color-text-disabled); /* 요일 머리보다 한 단계 연하게 (보조 열이라 덜 튀게) */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* 기호는 칸 위쪽 (날짜 숫자와 같은 줄) */
+.cell {
+  align-items: flex-start;
+  padding-top: var(--spacing-xs);
+}
+
+/* 주들을 잇는 세로 띠: 홈 주간 실천일 띠와 같은 굵기(--spacing-md)·그라데이션 — 기호 뒤로 지나감 */
+.band {
+  position: absolute;
+  --band-width: calc(var(--spacing-md) + var(--spacing-xs)); /* 20px */
+  left: calc(50% - var(--band-width) / 2);
+  width: var(--band-width);
+  border-radius: var(--radius-full);
+  background: var(--gradient-streak-vertical);
+  box-shadow: inset 0 0 0 calc(var(--spacing-xs) / 2) var(--color-streak-border); /* 홈 띠와 같은 테두리 (상자 크기 안 바뀌게 안쪽 그림자) */
+}
+
+/* 기호 자리: 모두 같은 크기·같은 가운데 */
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+/* 동그라미: 할 일 체크(TodoItem .checkbox)와 같은 크기·테두리 */
+.mark {
+  display: grid;
+  place-content: center;
+  width: var(--icon-size-check);
+  height: var(--icon-size-check);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface); /* 흰 바탕이라 띠를 가림 */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ✓ 끝낸 주: 할 일 체크했을 때와 똑같이 파랑 채움 + 흰 체크 */
+.done {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* ✕ 못 끝낸 주: 빈 동그라미 + 연한 회색 ✕ (혼내는 느낌 없이) */
+.missed {
+  color: var(--color-text-disabled);
+}
+
+/* 🔥 이번 주: 홈 오늘 불꽃 그림 */
+.flame {
+  flex-shrink: 0; /* 자리(24px)보다 크게, 가운데 그대로 */
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  overflow: visible; /* 위로 올린 불꽃 끝이 잘리지 않게 (홈과 같음) */
+}

@@ -30,7 +30,7 @@
   height: var(--spacing-sm);
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--color-border);
+  background: var(--color-disabled-background); /* 트랙: 채운 부분과 대비 크게 */
 }
 
 .fill {
