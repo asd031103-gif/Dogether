@@ -6,6 +6,8 @@ import {
   mockTimeRecords,
 } from "../../../data/goalTestData";
 import { calculateGoalProgress } from "../../../utils/goalProgress";
+import {getWeekDates} from "../../../utils/date"
+import { useGoals } from "../../../contexts/goalContext"
 import { getRemainingDays } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";

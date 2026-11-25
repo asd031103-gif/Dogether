@@ -120,6 +120,7 @@ export default function TodoProvider({ children }) {
   return (
     <TodoContext.Provider
       value={{ todos , 
+             allTodos : todos, 
              addTodo,
              updateTodo,
              deleteTodo,

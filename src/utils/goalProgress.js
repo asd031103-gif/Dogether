@@ -10,11 +10,13 @@ export function calculateGoalProgress(goal, todos, timeRecords, period = goal) {
     todo.goalId === goal.id &&
     (todo.userId === goal.userId || (goal.userId === 101 && todo.userId === 1))
   );
+
   const linkedIds = new Set(linkedTodos.map((todo) => todo.id));
+  
   const currentAmount = goal.type === "time"
     ? timeRecords.reduce((seconds, record) => {
       if (!linkedIds.has(record.todoId) || !Number.isFinite(record.durationSeconds) ||
-          record.durationSeconds <= 0) return seconds;
+        record.durationSeconds <= 0) return seconds;
       const start = new Date(record.startedAt);
       return !Number.isNaN(start.getTime()) && inPeriod(formatDate(start))
         ? seconds + record.durationSeconds
