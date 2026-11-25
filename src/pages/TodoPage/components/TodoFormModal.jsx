@@ -3,6 +3,7 @@ import Modal from "../../../components/common/ui/Modal";
 import Button from "../../../components/common/ui/Button";
 import Select from "../../../components/common/ui/Select";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
+import { useGoals } from "../../../contexts/goalContext";
 import { formatDate } from "../../../utils/date";
 import segmentedStyles from "../../../components/common/ui/Segmented.module.css";
 import InfoIcon from "./InfoIcon";
@@ -24,6 +25,10 @@ const priorityOptions = [
 export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
   const { addTodo, updateTodo, addCategory } = useTodos();
   const categories = useCategories();
+  const { myGoals } = useGoals();
+  const [goalId, setGoalId] = useState(String(todo?.goalId ?? ""));
+  const [goalAmount, setGoalAmount] = useState(todo?.goalAmount ?? 1);
+  const selectedGoal = myGoals.find((goal) => String(goal.id) === goalId);
   const isEdit = Boolean(todo);
 
   const [title, setTitle] = useState(todo?.title ?? "");
@@ -77,6 +82,8 @@ export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
 
     const todoInput = {
       title: title.trim(),
+      goalId: selectedGoal?.id ?? null,
+      goalAmount: selectedGoal?.type === "quantity" ? Number(goalAmount) : undefined,
       dueDate,
       // 기간이 아니거나 시작일 = 마감일이면 필드 생략 (하루짜리)
       startDate: isRange && startDate < dueDate ? startDate : undefined,

@@ -1,29 +1,15 @@
 import { Link } from "react-router-dom";
-import { mockGoals } from "../../../data/goalMockData";
-import {
-  mockTodos,
-  mockGoalContributions,
-  mockTimeRecords,
-} from "../../../data/goalTestData";
-import { calculateGoalProgress } from "../../../utils/goalProgress";
-import { getRemainingDays } from "../../../utils/date";
+import { useGoals } from "../../../contexts/goalContext";
+import { getRemainingDays, getWeekDates } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 
-// shortcut: GoalPage와 같은 방식으로 localStorage에서 직접 읽음, 태규님이 목표 Context를 만들면 그걸로 교체
-function loadGoals() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("dogether-goals"));
-    if (Array.isArray(saved)) return saved;
-  } catch {
-    // 저장값이 깨졌으면 목업으로
-  }
-  return mockGoals;
-}
-
 export default function WeeklyGoalCard() {
-  // 주간 목표 중 첫 번째 하나 (여러 개일 때 기준은 협의 예정)
-  const goal = loadGoals().find((item) => item.periodType === "week");
+  const { myGoals, getProgress } = useGoals();
+  const week = getWeekDates();
+  const period = { startDate: week[0], endDate: week[6] };
+  const goal = myGoals.find((item) => item.periodType === "week" &&
+    item.startDate <= period.endDate && item.endDate >= period.startDate);
 
   if (!goal) {
     return (
@@ -35,13 +21,7 @@ export default function WeeklyGoalCard() {
     );
   }
 
-  // shortcut: 진행도는 태규님 목업 기록으로 계산, 6단계에서 실제 Todo 연결
-  const progress = calculateGoalProgress(
-    goal,
-    mockTodos,
-    mockGoalContributions,
-    mockTimeRecords,
-  );
+  const progress = getProgress(goal, period);
   const remainingDays = getRemainingDays(goal.endDate);
   const percent = Math.round(progress.progressRate);
   // 시간형은 시간 단위 소수가 나올 수 있어 소수 첫째 자리까지

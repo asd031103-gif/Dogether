@@ -4,7 +4,7 @@ import { getTodoTimeUsage } from "../utils/timerRecords";
 import { useTodos } from "../contexts/todoContext";
 import { formatDateTime } from "../utils/date";
 
-export default function useTimerRecording() {
+export default function useTimerRecording(userId = null) {
   const { todos, updateTodo } = useTodos();
   const segment = useRef(null);
   const [recordMessage, setRecordMessage] = useState("");
@@ -27,6 +27,7 @@ export default function useTimerRecording() {
     // 저장에 실패해 재시도하더라도 처음 정지한 시각과 측정값을 사용.
     current.record ??= {
       todoId: current.todoId,
+      userId,
       startedAt: current.startedAt,
       endedAt: current.endedAt ?? new Date().toISOString(),
       durationSeconds: measuredSeconds - current.startSeconds,
@@ -64,7 +65,7 @@ export default function useTimerRecording() {
       setRecordMessage("기록을 저장하지 못했습니다. 다시 시도해 주세요.");
       return null;
     }
-  }, [records, todos, updateTodo]);
+  }, [records, todos, updateTodo , userId]);
 
   const getPendingSeconds = (measuredSeconds) => {
     const current = segment.current;

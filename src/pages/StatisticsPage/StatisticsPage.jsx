@@ -8,7 +8,8 @@ import { useState } from "react";
 
 import { useCategories, useTodos } from "../../contexts/todoContext";
 import { formatDate } from "../../utils/date";
-import { loadTimerRecords } from "../../utils/timerRecords";
+import { getUserTimerRecords, loadTimerRecords } from "../../utils/timerRecords";
+import { useSocial } from "../../contexts/socialContext";
 import { getStatisticsRange, calculateStatistics, } from "../../utils/statistics";
 import { calculateCategoryStreaks } from "../../utils/categoryStreaks";
 import { getCategoryStreakKey } from "./components/CategoryStreakSelector";
@@ -24,6 +25,7 @@ Todo 개수는 dueDate가 조회 기간에 포함되는 Todo로 계산하고, �
 
 export default function StatisticsPage() {
   const { todos } = useTodos();
+  const { currentUserId } = useSocial();
   const categories = useCategories();
 
   const [period, setPeriod] = useState("week");

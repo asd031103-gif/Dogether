@@ -1,9 +1,11 @@
+import styles from "../../GoalSocial.module.css";
+
 const ProfileCard = ({ user }) => {
   return (
-    <article>
-      <h2>{user.displayName}</h2>
+    <article className={styles.panel}>
+      <h2 className={styles.heading}>{user.displayName}</h2>
 
-      <p>@{user.username}</p>
+      <p className={styles.meta}>@{user.username}</p>
 
       <p>{user.bio}</p>
     </article>
