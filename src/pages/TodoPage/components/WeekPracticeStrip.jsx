@@ -33,7 +33,7 @@ export default function WeekPracticeStrip({
 
       <ol className={styles.weekDays}>
         {weekDays.map((day, i) => {
-          // 앞뒤 날도 실천했으면 띠를 칸 끝까지 이어 붙인다
+          // 앞뒤 날도 접속했으면 띠를 칸 끝까지 이어 붙인다
           const joinLeft = weekDays[i - 1]?.isPracticed;
           const joinRight = weekDays[i + 1]?.isPracticed;
 
@@ -68,10 +68,9 @@ export default function WeekPracticeStrip({
 
       <div className={styles.side}>
         <p className={styles.summary}>
-          이번 주 {practicedCount}일 실천 · {currentStreakDays}일 연속
+          이번 주 {practicedCount}일 접속 · {currentStreakDays}일 연속
         </p>
 
-        {/* 창호님 라우트 오타(/calender) 수정 후 동작 */}
         <Link className={styles.calendarLink} to="/calendar">
           전체 캘린더 →
         </Link>

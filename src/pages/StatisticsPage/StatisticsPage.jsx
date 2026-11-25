@@ -1,6 +1,7 @@
 
 import StatisticsSetting from "./components/StatisticsSetting";
 import StatisticsDisplay from "./components/StatisticsDisplay";
+import StreakStatistics from "./components/StreakStatistics";
 import styles from "./StatisticsPage.module.css";
 
 import { useState } from "react";
@@ -10,6 +11,8 @@ import { formatDate } from "../../utils/date";
 import { getUserTimerRecords, loadTimerRecords } from "../../utils/timerRecords";
 import { useSocial } from "../../contexts/socialContext";
 import { getStatisticsRange, calculateStatistics, } from "../../utils/statistics";
+import { calculateCategoryStreaks } from "../../utils/categoryStreaks";
+import { getCategoryStreakKey } from "./components/CategoryStreakSelector";
 
 /* 집계 기준
 
@@ -28,6 +31,7 @@ export default function StatisticsPage() {
   const [period, setPeriod] = useState("week");
   const [selectedDate, setSelectedDate] = useState(() => formatDate());
   const [statisticsType, setStatisticsType] = useState("time");
+  const [selectedStreakKey, setSelectedStreakKey] = useState("");
 
   const [{ timeRecords, loadError }] = useState(() => {
     try {
@@ -38,28 +42,50 @@ export default function StatisticsPage() {
   });
 
   const range = getStatisticsRange(period, selectedDate);
-  const statisticsData = calculateStatistics(todos, getUserTimerRecords(timeRecords, currentUserId), range, categories);
+  const statisticsData = calculateStatistics(todos, timeRecords, range, categories);
+  const streakItems = calculateCategoryStreaks(todos, categories);
+
+
+  const selectedStreak =
+    streakItems.find(
+      (item) => getCategoryStreakKey(item.categoryId) === selectedStreakKey
+    ) ?? streakItems[0];
+
+  const activeStreakKey = selectedStreak
+    ? getCategoryStreakKey(selectedStreak.categoryId)
+    : "";
 
   return (
     <section className={styles.page}>
-      <h1>통계 페이지</h1>
+      <div className={styles.head}>
 
-      <StatisticsSetting
-        period={period}
-        selectedDate={selectedDate}
-        statisticsType={statisticsType}
-        onChangePeriod={setPeriod}
-        onChangeDate={setSelectedDate}
-        onChangeStatisticsType={setStatisticsType}
-      />
+        <div className={styles.mainColumn}>
+          <StatisticsSetting
+            period={period}
+            selectedDate={selectedDate}
+            statisticsType={statisticsType}
+            onChangePeriod={setPeriod}
+            onChangeDate={setSelectedDate}
+            onChangeStatisticsType={setStatisticsType}
+          />
+
+          {loadError ? (
+            <p className={styles.error} role="alert">시간 기록을 불러오지 못했습니다.</p>
+          ) : (
+            <StatisticsDisplay statisticsType={statisticsType} statisticsData={statisticsData} />
+          )}
+        </div>
+
+        <StreakStatistics
+          items={streakItems}
+          selectedKey={activeStreakKey}
+          selectedItem={selectedStreak}
+          onSelectCategory={setSelectedStreakKey}
+        />
+      </div>
 
       <p className={styles.range}>{range.startDate} ~ {range.endDate}</p>
 
-      {loadError ? (
-        <p className={styles.error} role="alert">시간 기록을 불러오지 못했습니다.</p>
-      ) : (
-        <StatisticsDisplay statisticsType ={statisticsType} statisticsData={statisticsData} />
-      )}
     </section>
   );
 }

@@ -14,6 +14,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-md);
   margin: 0;
+  width: 100%;
 }
 
 .summary > div,
@@ -24,6 +25,14 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-md);
+  min-width: 0;
 }
 
 .summary dt {
@@ -41,7 +50,13 @@
 }
 
 .chart {
-  margin-top: var(--spacing-sm);
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .chart h2 {
