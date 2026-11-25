@@ -15,14 +15,6 @@ const togetherProgress = {
   ],
 };
 
-function CrownIcon() {
-  return (
-    <svg className={styles.crown} viewBox="0 0 20 20" aria-label="1위">
-      <path d="M3 7l4 3 3-5 3 5 4-3-1.5 8h-11z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function TogetherGoalCard() {
   const participants = togetherProgress?.participants ?? [];
   const me = participants.find((person) => person.userId === CURRENT_USER_ID);
@@ -41,6 +33,11 @@ export default function TogetherGoalCard() {
   const ranked = [...participants].sort((a, b) => b.progressRate - a.progressRate);
   const remainingDays = getRemainingDays(myGoal.endDate);
   const remainingAmount = me.targetAmount - me.currentAmount;
+  const myRank = ranked.indexOf(me) + 1;
+  // 단상 순서: 2등 · 1등 · 3등 (가운데가 가장 높음). 3명이 안 되면 있는 사람만
+  const podium = [ranked[1], ranked[0], ranked[2]]
+    .map((person, i) => person && { person, rank: [2, 1, 3][i] })
+    .filter(Boolean);
 
   return (
     <section className={`${cardStyles.card} ${styles.together}`}>
@@ -52,38 +49,41 @@ export default function TogetherGoalCard() {
       </div>
 
       <p className={styles.goalTitle}>{myGoal.title}</p>
-      <p className={styles.bigPercent}>{Math.round(me.progressRate)}%</p>
+      <p className={styles.bigPercent}>
+        {Math.round(me.progressRate)}
+        <span className={styles.percentSign}>%</span>
+      </p>
       <p className={styles.myAmount}>
         {me.currentAmount} / {me.targetAmount}
         {myGoal.unit} · {remainingAmount}
         {myGoal.unit} 남음
       </p>
 
-      {/* 참여자마다: 위 줄 이름·퍼센트, 아래 줄 막대 (나는 파랑, 나머지는 회색) */}
-      <ul className={styles.list}>
-        {ranked.map((person, index) => {
+      {/* 단상: 상위 3명만 (그룹 인원이 늘어도 모양 그대로) — 위에 이름·퍼센트, 아래 순위 받침 */}
+      <ol className={styles.podium} aria-label="순위">
+        {podium.map(({ person, rank }) => {
           const isMe = person.userId === CURRENT_USER_ID;
-          const rate = Math.min(person.progressRate, 100);
-
           return (
-            <li key={person.userId} className={styles.row}>
-              <div className={styles.rowTop}>
-                <span className={`${styles.name} ${isMe ? styles.meName : ""}`}>
-                  {index === 0 && <CrownIcon />}
-                  {isMe ? "나" : person.displayName}
-                </span>
-                <span className={styles.percent}>{Math.round(rate)}%</span>
-              </div>
-              <div className={styles.bar}>
-                <div
-                  className={`${styles.fill} ${isMe ? styles.meFill : ""}`}
-                  style={{ width: `${rate}%` }}
-                />
-              </div>
+            <li key={person.userId} className={`${styles.place} ${styles[`rank${rank}`]}`}>
+              <span className={`${styles.name} ${isMe ? styles.meName : ""}`}>
+                {isMe ? "나" : person.displayName}
+              </span>
+              <span className={styles.percent}>{Math.round(Math.min(person.progressRate, 100))}%</span>
+              <span className={styles.block}>
+                <span className={styles.srOnly}>{rank}위</span>
+                <span aria-hidden="true">{rank}</span>
+              </span>
             </li>
           );
         })}
-      </ul>
+      </ol>
+
+      {/* 내가 3등 밖이면 내 순위를 따로 한 줄 */}
+      {myRank > 3 && (
+        <p className={styles.myRank}>
+          내 순위 <strong>{myRank}위</strong> · {Math.round(Math.min(me.progressRate, 100))}%
+        </p>
+      )}
 
       <div className={styles.footer}>
         <Link to="/goals" className={styles.link}>목표 보기</Link>

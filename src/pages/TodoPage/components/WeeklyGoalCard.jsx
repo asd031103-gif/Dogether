@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { mockGoals } from "../../../data/goalMockData";
+import { loadGoals } from "../../../utils/loadGoals";
 import {
   mockTodos,
   mockGoalContributions,
@@ -9,17 +9,6 @@ import { calculateGoalProgress } from "../../../utils/goalProgress";
 import { getRemainingDays } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
-
-// shortcut: GoalPage와 같은 방식으로 localStorage에서 직접 읽음, 태규님이 목표 Context를 만들면 그걸로 교체
-function loadGoals() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("dogether-goals"));
-    if (Array.isArray(saved)) return saved;
-  } catch {
-    // 저장값이 깨졌으면 목업으로
-  }
-  return mockGoals;
-}
 
 export default function WeeklyGoalCard() {
   // 주간 목표 중 첫 번째 하나 (여러 개일 때 기준은 협의 예정)

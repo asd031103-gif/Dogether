@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import styles from "./WeekPracticeStrip.module.css";
 
-// 오늘 날짜 뒤에 까는 불꽃 (그라데이션 파랑 → 청록)
+// 오늘 날짜 뒤에 까는 불꽃 (한 겹, 그라데이션 파랑 → 하늘)
 // viewBox를 4만큼 내려 잡아 그림이 위로 올라간다 (불꽃 몸통 = 숫자 위치)
-function FlameIcon() {
+export function FlameIcon({ className = styles.flame }) { // 캘린더 주간 열도 같이 씀
   return (
-    <svg className={styles.flame} viewBox="0 4 36 36" aria-hidden="true">
+    <svg className={className} viewBox="0 4 36 36" aria-hidden="true">
       <defs>
         <linearGradient id="todayFlameGradient" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="var(--color-primary)" />
-          <stop offset="100%" stopColor="var(--color-secondary)" />
+          <stop offset="100%" stopColor="var(--color-primary-soft)" />
         </linearGradient>
       </defs>
       <path
@@ -29,7 +29,8 @@ export default function WeekPracticeStrip({
 
   return (
     <section className={styles.strip}>
-      <strong className={styles.monthLabel}>{monthLabel}월 ▾</strong>
+      {/* ▾는 누를 수 있는 것처럼 보이는데 아무 동작이 없어서 뺌 — 이번 달 글자만 */}
+      <strong className={styles.monthLabel}>{monthLabel}월</strong>
 
       <ol className={styles.weekDays}>
         {weekDays.map((day, i) => {

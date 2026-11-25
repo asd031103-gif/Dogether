@@ -10,7 +10,7 @@ import styles from "./EventFormModal.module.css";
 // event를 받으면 "수정", 안 받으면 date 날짜에 "추가"
 // kindTabs: 창 맨 위에 그릴 [일정 | 할 일] 탭 (캘린더 머리 ⊕ 추가로 열 때만 넘어온다)
 export default function EventFormModal({ event, date, onClose, kindTabs }) {
-  const { addEvent, updateEvent, deleteEvent } = useEvents();
+  const { addEvent, updateEvent } = useEvents();
   const categories = useCategories();
   const isEdit = Boolean(event);
 
@@ -24,6 +24,7 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
   const [startTime, setStartTime] = useState(isTimed ? event.startAt.slice(11, 16) : "09:00");
   const [endTime, setEndTime] = useState(isTimed ? event.endAt.slice(11, 16) : "10:00");
   const [categoryId, setCategoryId] = useState(event?.categoryId ? String(event.categoryId) : "");
+  const [memo, setMemo] = useState(event?.memo ?? ""); // 할 일 메모와 같은 선택 필드
 
   // 입력칸 → 저장할 일시. 종일 = 그날 00:00 ~ 다음 날 00:00 (끝은 포함 안 함, 명세 제안)
   const startAt = `${eventDate}T${isAllDay ? "00:00" : startTime}:00`;
@@ -46,16 +47,11 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
       endAt,
       isAllDay,
       categoryId: categoryId ? Number(categoryId) : null,
+      memo: memo.trim() || undefined, // 비어 있으면 필드 자체를 뺌 (팀 규칙, 할 일 memo와 같게)
     };
 
     if (isEdit) updateEvent(event.id, eventInput);
     else addEvent(eventInput);
-    onClose();
-  }
-
-  function handleDelete() {
-    if (!window.confirm(`"${event.title}"을(를) 삭제할까요?`)) return; // 할 일 삭제와 같은 확인창
-    deleteEvent(event.id);
     onClose();
   }
 
@@ -132,19 +128,25 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
             <span className={styles.label}>카테고리</span>
             <Select options={categoryOptions} value={categoryId} onChange={setCategoryId} />
           </label>
+
+          {/* 메모: 장소·준비물 등 (구글 캘린더 "설명"과 같은 자리) */}
+          <label className={`${styles.row} ${styles.topAligned}`}>
+            <span className={styles.label}>메모</span>
+            <textarea
+              className={`${styles.input} ${styles.textarea}`}
+              rows={3}
+              value={memo}
+              onChange={(e) => setMemo(e.target.value)}
+              placeholder="메모 (선택)"
+            />
+          </label>
         </div>
 
-        {/* 수정: [삭제][저장] — 닫기는 X·바깥 클릭으로 충분해서 취소 없음 / 추가: [취소][추가] */}
+        {/* [취소][저장]·[취소][추가] — 삭제는 상세 창에서 (할 일 수정 창과 같은 버튼, D17) */}
         <div className={styles.actions}>
-          {isEdit ? (
-            <button type="button" className={`${styles.actionButton} ${styles.delete}`} onClick={handleDelete}>
-              삭제
-            </button>
-          ) : (
-            <button type="button" className={`${styles.actionButton} ${styles.cancel}`} onClick={onClose}>
-              취소
-            </button>
-          )}
+          <button type="button" className={`${styles.actionButton} ${styles.cancel}`} onClick={onClose}>
+            취소
+          </button>
           <button
             type="submit"
             className={`${styles.actionButton} ${styles.submit}`}

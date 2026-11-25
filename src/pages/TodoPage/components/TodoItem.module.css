@@ -22,6 +22,11 @@
 .priority { grid-column: 4; }
 .timerButton { grid-column: 5; }
 
+/* 줄 전체를 누르면 상세 창 (TodoItem onClick) */
+.item {
+  cursor: pointer;
+}
+
 .item:last-child {
   border-bottom: none;
 }
@@ -143,6 +148,30 @@
   height: var(--font-size-sm);
 }
 
+/* 메모 있음 표시: 시계 아이콘과 같은 크기·회색 */
+.memoIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+/* 시간 조각 하나: [· 🕑 19:00] — 조각 사이 점과 아이콘이 같은 간격 */
+.timePart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* 화면엔 안 보이고 화면 낭독기만 읽는 글자 ("시작 시각 19:00") */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* 중요도: 뱃지 대신 고정 폭 글자, 색 + 굵기로 3단계 (색만으로 구분하지 않게 굵기·글자 함께) */
 .priority {
   font-size: var(--font-size-sm);
@@ -223,3 +252,31 @@
     auto
     var(--priority-column-width);
 }
+
+/* 좁은 자리(캘린더 오른쪽 패널): 2줄
+   [체크] [제목 + 칩 ······] [중요도]
+   [    ] [시간            ]
+   한 줄이면 시간("14:00 시작 · 예상 40분")이 자리를 다 먹어 제목이 0이 되고 겹침 → 시간을 아래 줄로 */
+.compact {
+  grid-template-columns:
+    calc(var(--button-height) + var(--spacing-xs))
+    minmax(0, 1fr)
+    var(--priority-column-width);
+  row-gap: 0;
+}
+
+/* 패널에서는 줄 사이 선 없이, 올리면 연한 배경 (패널 일정 줄 .eventRow와 같은 모양) */
+.compact {
+  border-bottom: none;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.compact:hover {
+  background: var(--color-section-bg);
+}
+
+.compact .checkArea { grid-column: 1; grid-row: 1 / span 2; }
+.compact .main { grid-column: 2; grid-row: 1; }
+.compact .priority { grid-column: 3; grid-row: 1; }
+.compact .time { grid-column: 2; grid-row: 2; justify-self: start; }

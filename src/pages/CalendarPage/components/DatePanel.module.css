@@ -1,12 +1,17 @@
-/* 오른쪽 패널 카드 */
+/* 오른쪽 패널 카드: 홈 카드(공통 Card.module.css)와 같은 여백·둥글기·그림자 (테두리 없음) */
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md); /* 묶음 사이 (카드 안 간격은 16px, 카드끼리는 24px — 홈과 같은 규칙) */
   padding: var(--spacing-lg);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+  /* 화면보다 길어지면 패널 안에서만 스크롤, 페이지를 내려도 따라옴 (구글 캘린더 옆 패널처럼) */
+  position: sticky;
+  top: calc(var(--header-height) + var(--spacing-lg));
+  max-height: calc(100vh - var(--header-height) - var(--spacing-lg) * 2);
+  overflow-y: auto;
 }
 
 /* 머리: [11월 25일 (수)] ······ [‹ ›] */
@@ -55,6 +60,12 @@
   gap: var(--spacing-sm);
 }
 
+/* 묶음 사이 회색 줄: 일정 | 할 일 | 오늘의 목표 | 주간 목표 (GoalPanel의 두 묶음도 패널 바로 아래 section이라 같이 적용) */
+.panel > section + section {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
 .sectionHeader {
   display: flex;
   align-items: center;
@@ -75,6 +86,25 @@
 .list {
   display: flex;
   flex-direction: column;
+}
+
+/* "+ 2개 더 보기" / "접기": 홈 "다음 주 이후 할 일" 링크처럼 연한 회색, 올리면 파랑 */
+.more {
+  align-self: flex-start;
+  padding: 0 var(--spacing-sm);
+  border: none;
+  background: none;
+  color: var(--color-text-disabled);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.more:hover,
+.more:focus-visible {
+  color: var(--color-primary);
 }
 
 /* 일정 줄: [●] 제목 ······ 14:00 – 15:30 */
@@ -105,6 +135,18 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* 메모 있음 표시: 회색 선 아이콘 (할 일 줄과 같게, 마우스 올리면 내용 미리보기) */
+.memoIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.memoSvg {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}
+
 .eventTime {
   flex-shrink: 0;
   margin-left: auto; /* 시각은 오른쪽 끝 */
@@ -131,3 +173,13 @@
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
 .custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); }
+
+/* 일정 줄 앞 카테고리 색 점: 위 카테고리 클래스의 글자색(진한 색)으로 칠함
+   .eventRow .dot = 클래스 2개라 위 카테고리 바탕색(연한 색)보다 우선 */
+.eventRow .dot {
+  flex-shrink: 0;
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}

@@ -40,10 +40,16 @@ export default function TodoDetailModal({
           <dd>
             {todo.startDate && `${formatDateWithWeekday(todo.startDate)} ~ `}
             {formatDateWithWeekday(todo.dueDate)}
-            {todo.scheduledTime && ` ${todo.scheduledTime} 시작`}
-            {todo.allocatedTimeSeconds > 0 && ` · 예상 ${formatDuration(todo.allocatedTimeSeconds)}`}
+            {todo.scheduledTime && ` · ${todo.scheduledTime}`} {/* 시작 시각 = "언제"라 날짜와 한 줄 (구글처럼) */}
           </dd>
         </div>
+        {/* 예상 시간 = "얼마나" (타이머와 연동) → 폼처럼 따로 줄, 없으면 줄 숨김 */}
+        {todo.allocatedTimeSeconds > 0 && (
+          <div className={styles.row}>
+            <dt><InfoIcon name="timer" className={styles.icon} />예상 시간</dt>
+            <dd>{formatDuration(todo.allocatedTimeSeconds)}</dd>
+          </div>
+        )}
         <div className={styles.row}>
           <dt><InfoIcon name="priority" className={styles.icon} />중요도</dt>
           <dd>
