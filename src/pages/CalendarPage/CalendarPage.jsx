@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
+import timeGridPlugin from "@fullcalendar/timegrid"; // 일·주 시간 격자
 import interactionPlugin from "@fullcalendar/interaction"; // 날짜·칩 클릭용
 import koLocale from "@fullcalendar/core/locales/ko";
 import cardStyles from "../../components/common/ui/Card.module.css";
@@ -12,6 +13,9 @@ import { useEvents } from "./contexts/eventContext";
 import { formatDate } from "../../utils/date";
 import { categoryStyleKeys } from "../../data/todoData";
 import styles from "./CalendarPage.module.css";
+
+// 우리 보기 이름(노션 명세 currentView) → FullCalendar 보기 이름
+const viewNames = { day: "timeGridDay", week: "timeGridWeek", month: "dayGridMonth" };
 
 // 우리 일정 → FullCalendar가 읽는 모양
 function toCalendarEvent(event) {
@@ -41,6 +45,7 @@ function CalendarView() {
   const { events } = useEvents(); // 저장소에서 일정 목록 꺼내기
   const calendarRef = useRef(null); // 달력을 직접 조종할 손잡이 (이전·다음·오늘)
   const [title, setTitle] = useState(""); // 머리에 보일 "2026년 11월"
+  const [currentView, setCurrentView] = useState("month"); // 일·주·월 보기, 기본은 월 (명세)
 
   // 일정 폼 (노션 명세 calendarUiState 이름 그대로)
   const [isEventFormOpen, setIsEventFormOpen] = useState(false);
@@ -58,47 +63,76 @@ function CalendarView() {
   // 손잡이로 FullCalendar 조종 도구(api)를 꺼낸다
   const api = () => calendarRef.current.getApi();
 
+  // 탭을 누르면: 탭 표시 바꾸고 → FullCalendar 보기도 바꾼다
+  function handleViewChange(view) {
+    setCurrentView(view);
+    api().changeView(viewNames[view]);
+  }
+
+  const isMonth = currentView === "month";
+
+  // 카드 폭이 바뀌면(페이지 스크롤바가 생기거나 사라질 때 등) 달력 폭도 다시 맞춘다.
+  // FullCalendar는 창 크기 변화만 알아채서, 안 맞추면 오른쪽 열이 조금 비어 보인다.
+  const cardRef = useRef(null);
+  useEffect(() => {
+    const observer = new ResizeObserver(() => calendarRef.current?.getApi().updateSize());
+    observer.observe(cardRef.current);
+    return () => observer.disconnect(); // 페이지를 떠나면 지켜보기 끝
+  }, []);
+
   return (
     <div className={styles.page}>
       <div className={styles.columns}>
-        <section className={`${cardStyles.card} ${styles.calendar}`}>
+        <section ref={cardRef} className={`${cardStyles.card} ${styles.calendar}`}>
           <CalendarHeader
             title={title}
-            onPrev={() => api().prev()} // 이전 달로
-            onNext={() => api().next()} // 다음 달로
-            onToday={() => api().today()} // 오늘이 있는 달로
+            currentView={currentView}
+            onViewChange={handleViewChange}
+            onPrev={() => api().prev()} // 이전 달·주·하루로 (보기에 따라)
+            onNext={() => api().next()} // 다음 달·주·하루로
+            onToday={() => api().today()} // 오늘이 있는 기간으로
             // [+ 일정 추가] (노션 명세 AddEventButton, 위치는 다른 캘린더 앱처럼 머리 오른쪽)
             // shortcut: PR ③에서 기본 날짜를 오늘 → 선택일(selectedDate)로
             onAdd={() => openAddForm(formatDate())}
           />
-          <FullCalendar
-            ref={calendarRef} // 손잡이 연결
-            plugins={[dayGridPlugin, interactionPlugin]}
-            initialView="dayGridMonth"
-            locale={koLocale}
-            firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
-            height="auto"
-            fixedWeekCount={false}
-            headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
-            datesSet={(info) => setTitle(info.view.title)} // 달이 바뀔 때마다 제목 갱신
-            dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
-            events={events.map(toCalendarEvent)}
-            eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
-            eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
-            // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
-            eventContent={(arg) => (
-              <span className={styles.chipText}>
-                <span className={styles.chipTitle}>{arg.event.title}</span>
-                {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
-              </span>
-            )}
-            // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
-            dateClick={(info) => openAddForm(info.dateStr)}
-            eventClick={(info) => {
-              setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
-              setIsEventFormOpen(true);
-            }}
-          />
+          {/* 일·주는 24시간이라 높이를 고정하고 안에서 스크롤 (구글·애플 캘린더처럼), 월은 내용 높이 */}
+          <div className={isMonth ? undefined : styles.timeGrid}>
+            <FullCalendar
+              ref={calendarRef} // 손잡이 연결
+              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              locale={koLocale}
+              firstDay={0} // 일요일 시작 (홈 주간 띠와 같게)
+              height={isMonth ? "auto" : "100%"} // 일·주는 위 .timeGrid 높이를 꽉 채움
+              fixedWeekCount={false}
+              headerToolbar={false} // 기본 머리 끄기 (위 CalendarHeader 사용)
+              datesSet={(info) => setTitle(info.view.title)} // 달이 바뀔 때마다 제목 갱신
+              dayCellContent={(arg) => arg.dayNumberText.replace("일", "")}
+              dayHeaderFormat={isMonth ? { weekday: "short" } : { weekday: "short", day: "numeric" }} // 주·일은 "25 (수)"
+              allDayText="종일" // 일·주 맨 위 종일 줄
+              slotDuration="01:00:00" // 1시간 칸
+              slotLabelFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "09:00"
+              scrollTime="08:00:00" // 열면 8시가 맨 위 (새벽은 위로 스크롤)
+              nowIndicator // 지금 시각 빨간 선
+              events={events.map(toCalendarEvent)}
+              eventDisplay="block" // 시간 있는 일정도 점이 아니라 칩 모양으로
+              eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }} // "14:00"
+              // 칩 글자: 제목 먼저, 시각은 뒤에 작게 ("팀 회의 14:00"). 종일은 시각 없음
+              eventContent={(arg) => (
+                <span className={styles.chipText}>
+                  <span className={styles.chipTitle}>{arg.event.title}</span>
+                  {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
+                </span>
+              )}
+              // shortcut: PR ③에서 날짜 클릭은 "그날 선택"으로 바뀌고, 추가는 패널 "+ 일정" 버튼으로 옮긴다
+              // 시간 칸을 누르면 dateStr에 시각까지 와서("2026-11-25T10:00:00+09:00") 날짜 10글자만
+              dateClick={(info) => openAddForm(info.dateStr.slice(0, 10))}
+              eventClick={(info) => {
+                setSelectedEventId(Number(info.event.id)); // FullCalendar id는 글자라 숫자로
+                setIsEventFormOpen(true);
+              }}
+            />
+          </div>
           <CategoryLegend />
         </section>
         <aside className={cardStyles.card}>날짜 패널 자리</aside>

@@ -64,3 +64,10 @@
   align-items: center;
   gap: var(--spacing-xs);
 }
+
+/* 오른쪽 [일 | 주 | 월] [+ 일정 추가] */
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}

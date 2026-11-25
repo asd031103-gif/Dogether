@@ -25,55 +25,109 @@
 /* FullCalendar 색을 디자인 토큰으로 (라이브러리 CSS 변수) */
 .calendar :global(.fc) {
   --fc-border-color: var(--color-border);
-  --fc-today-bg-color: transparent; /* 오늘은 배경 대신 숫자 동그라미로 */
+  --fc-today-bg-color: var(--color-primary-light); /* 오늘 칸 연파랑 (시안) */
+  --fc-neutral-bg-color: var(--color-section-bg); /* 일·주 보기 종일 줄 등 */
   font-size: var(--font-size-sm);
 }
 
-/* 요일 머리글: 회색 */
-.calendar :global(.fc-col-header-cell-cushion) {
-  padding: var(--spacing-sm) 0;
-  color: var(--color-text-secondary);
+/* 격자 바깥: 둥근 모서리 (시안, 홈 카드와 같은 느낌) — 바깥 테두리는 여기서 한 번만 */
+.calendar :global(.fc-view-harness) {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
-/* 날짜 숫자: 동그라미 모양 자리 */
-.calendar :global(.fc-daygrid-day-number) {
+.calendar :global(.fc-theme-standard .fc-scrollgrid) {
+  border: none; /* 표 자체 바깥선은 끄고 위 둥근 틀을 쓴다 */
+}
+
+/* 표 가장자리 칸의 선이 둥근 틀과 겹치지 않게 */
+.calendar :global(.fc-theme-standard .fc-scrollgrid td:last-child),
+.calendar :global(.fc-theme-standard .fc-scrollgrid th:last-child) {
+  border-right: none;
+}
+
+.calendar :global(.fc-theme-standard .fc-scrollgrid-section-liquid > td),
+.calendar :global(.fc-theme-standard .fc-scrollgrid-section-body > td) {
+  border-bottom: none;
+}
+
+/* 요일 머리글: 오른쪽 정렬 회색 (시안) — 날짜 숫자와 같은 줄에 맞춤 */
+.calendar :global(.fc-col-header-cell) {
+  text-align: right;
+}
+
+.calendar :global(.fc-col-header-cell-cushion) {
+  padding: var(--spacing-sm) var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 월 보기 칸 높이: 칩 2개 + 여백 (시안) */
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
+  min-height: calc(var(--spacing-2xl) * 2 + var(--spacing-lg));
+}
+
+/* 날짜 숫자: 칸 오른쪽 위, 동그라미 모양 자리 (월 보기만 — 주·일의 종일 줄엔 숫자가 없어서 빈 점이 생김) */
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-number) {
   margin: var(--spacing-xs);
-  min-width: 28px;
-  height: 28px;
+  min-width: var(--icon-size-md);
+  height: var(--icon-size-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0 var(--spacing-xs);
   border-radius: var(--radius-full);
   color: var(--color-text);
 }
 
 /* 주말: 토요일 파랑 · 일요일 빨강 (한국 달력 관습) — 요일 머리글과 날짜 숫자 둘 다 */
 .calendar :global(.fc-day-sat .fc-col-header-cell-cushion),
-.calendar :global(.fc-day-sat .fc-daygrid-day-number) {
+.calendar :global(.fc-dayGridMonth-view .fc-day-sat .fc-daygrid-day-number) {
   color: var(--color-saturday);
 }
 
 .calendar :global(.fc-day-sun .fc-col-header-cell-cushion),
-.calendar :global(.fc-day-sun .fc-daygrid-day-number) {
+.calendar :global(.fc-dayGridMonth-view .fc-day-sun .fc-daygrid-day-number) {
   color: var(--color-sunday);
 }
 
-/* 다른 달 날짜: 연하게 (주말보다 아래에 둬서 주말이어도 연하게) */
-.calendar :global(.fc-day-other .fc-daygrid-day-number) {
+/* 다른 달 칸: 칸 전체 연회색 + 흐린 숫자 (시안) */
+.calendar :global(.fc-daygrid-day.fc-day-other) {
+  background: var(--color-section-bg);
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-day-other .fc-daygrid-day-number) {
   color: var(--color-text-disabled);
 }
 
-/* 오늘: 파란 동그라미 */
-.calendar :global(.fc-day-today .fc-daygrid-day-number) {
+/* 오늘: 칸은 연파랑(위 today 색), 숫자는 파란 동그라미 */
+.calendar :global(.fc-dayGridMonth-view .fc-day-today .fc-daygrid-day-number) {
   background: var(--color-primary);
   color: var(--color-surface);
   font-weight: var(--font-weight-bold);
 }
+
+/* 월 보기 칩: 칸 안에서 좌우 여백, 칩 사이 간격 (시안) */
+.calendar :global(.fc-daygrid-day-events) {
+  margin: 0 var(--spacing-xs);
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-event-harness) {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* 격자 안 스크롤바: 얇고 연하게 (윈도우 기본 화살표 스크롤바가 종일 줄·머리에 보이던 것 정리) */
+.calendar :global(.fc-scroller) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
 /* 일정 칩: 카테고리 연한 바탕 + 진한 글자 (범례·홈 칩과 같은 토큰) */
 .chip {
   border: none;
   border-radius: var(--radius-sm);
-  padding: 0 var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm); /* 시안처럼 조금 도톰하게 */
   font-size: var(--font-size-xs);
 }
 
@@ -109,3 +163,30 @@
   font-weight: var(--font-weight-regular); /* 제목(medium)보다 가늘게 */
 }
 
+/* 일·주 보기: 24시간 격자 높이 고정, 안에서 스크롤 */
+.timeGrid {
+  height: var(--calendar-time-grid-height);
+}
+
+/* 일·주 시간 칸 높이: 1시간 = 32px (24시간이 격자보다 길어서 8시부터 보이고 스크롤) */
+.calendar :global(.fc-timegrid-slot) {
+  height: var(--spacing-xl);
+}
+
+/* 일·주 시각 글자: 회색 작게 */
+.calendar :global(.fc-timegrid-slot-label-cushion),
+.calendar :global(.fc-timegrid-axis-cushion) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* 일·주 칩: 칸이 좁아서 제목 위 · 시각 아래로 쌓기 (가로면 시각에 밀려 제목이 사라짐) */
+.calendar :global(.fc-timegrid-event) .chipText {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.calendar :global(.fc-timegrid-event) .chipTitle {
+  flex: none;
+}
