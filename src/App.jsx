@@ -19,7 +19,7 @@ function App() {
      <Routes key={currentUserId}>
       <Route element={<MainLayout />}>
         <Route path="/" element={<TodoPage />} />
-        <Route path="/calender" element={<CalendarPage />} />
+        <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/timer" element={<TimerPage />} />
         <Route path="/statistics" element={<StatisticsPage />} />
         <Route path="/goals" element={<GoalPage />} />

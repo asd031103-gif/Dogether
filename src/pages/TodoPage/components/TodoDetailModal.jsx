@@ -1,6 +1,6 @@
 import Modal from "../../../components/common/ui/Modal";
 import { priorityLabels, categoryStyleKeys } from "../../../data/todoData";
-import { formatDateWithWeekday } from "../../../utils/date";
+import { formatDateWithWeekday, formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import itemStyles from "./TodoItem.module.css";
 import styles from "./TodoDetailModal.module.css";
@@ -38,8 +38,10 @@ export default function TodoDetailModal({
         <div className={styles.row}>
           <dt><InfoIcon name="date" className={styles.icon} />날짜</dt>
           <dd>
+            {todo.startDate && `${formatDateWithWeekday(todo.startDate)} ~ `}
             {formatDateWithWeekday(todo.dueDate)}
-            {todo.scheduledTime && ` ${todo.scheduledTime}`}
+            {todo.scheduledTime && ` ${todo.scheduledTime} 시작`}
+            {todo.allocatedTimeSeconds > 0 && ` · 예상 ${formatDuration(todo.allocatedTimeSeconds)}`}
           </dd>
         </div>
         <div className={styles.row}>

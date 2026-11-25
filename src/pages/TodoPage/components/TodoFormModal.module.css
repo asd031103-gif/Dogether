@@ -41,11 +41,39 @@
   height: var(--spacing-md);
 }
 
-/* 날짜 + 시간 나란히 */
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+/* 새 카테고리 입력칸 + 추가·취소 */
+.newCategory {
+  display: flex;
+  align-items: center;
   gap: var(--spacing-sm);
+}
+
+.newCategory .input {
+  flex: 1;
+}
+
+/* 중요도 칸 안의 색 점 (목록 뱃지와 같은 색) */
+.priorityDot {
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+}
+
+.high { background: var(--color-priority-high); }
+.medium { background: var(--color-priority-medium); }
+.low { background: var(--color-priority-low); }
+
+/* 예상 시간: [ 1 ] 시간 [ 30 ] 분 */
+.duration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
 }
 
 .input {
@@ -126,4 +154,31 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-xs);
   }
+}
+
+/* 기간: [시작일] ~ [마감일] */
+.dateRange {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.dateRange .input {
+  flex: 1;
+}
+
+/* "여러 날에 걸쳐 하기" 체크: 날짜 칸 바로 아래, 입력칸 시작선에 맞춤 */
+.rangeToggle {
+  margin-top: calc(var(--spacing-sm) * -1);
+}
+
+.rangeToggleText {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
 }

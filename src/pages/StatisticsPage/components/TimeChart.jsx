@@ -16,6 +16,7 @@ function TimeChart({ categoryStats }) {
   }
 
   return (
+    // 이 컴포넌트는 AI를 활용하여 생성한 코드입니다.
     <ResponsiveContainer
       width="100%"
       height={Math.max(240, categoryStats.length * 48)}

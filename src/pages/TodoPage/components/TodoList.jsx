@@ -2,17 +2,29 @@ import { useState } from "react";
 import Button from "../../../components/common/ui/Button";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
 import cardStyles from "../../../components/common/ui/Card.module.css";
-import { formatDate } from "../../../utils/date";
+import segmentedStyles from "../../../components/common/ui/Segmented.module.css";
+import {
+  formatDate,
+  formatMonthDay,
+  formatPeriodLabel,
+  getPeriodRange,
+  isTodoInRange,
+} from "../../../utils/date";
 import TodoDetailModal from "./TodoDetailModal";
 import TodoFilter from "./TodoFilter";
 import TodoFormModal from "./TodoFormModal";
 import TodoItem from "./TodoItem";
 import styles from "./TodoList.module.css";
 
-export default function TodoList() {
+// onTimerClick(todo): ▶를 눌렀을 때 할 일 (쓰는 페이지마다 다르게 넘긴다)
+// 안 넘기면 ▶를 그리지 않는다
+export default function TodoList({ onTimerClick }) {
   const { todos, toggleTodo, deleteTodo } = useTodos();
   const categories = useCategories();
-  const [filter, setFilter] = useState("today"); // 카드 이름이 "오늘의 할 일"이라 처음엔 오늘 탭
+  // 기간: today | week (처음엔 오늘). 한 달처럼 긴 범위는 캘린더 담당이라 홈에는 두지 않는다
+  const [period, setPeriod] = useState("today");
+  const [status, setStatus] = useState("all"); // 상태: all | incomplete | completed
+  const [isImportantOnly, setIsImportantOnly] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTodo, setEditingTodo] = useState(null); // null이면 추가, 할 일이 들어 있으면 수정
   const [detailTodoId, setDetailTodoId] = useState(null); // 상세 창에 보여줄 할 일의 id
@@ -21,21 +33,69 @@ export default function TodoList() {
   // id로 찾아야 수정한 뒤에도 최신 내용이 보인다
   const detailTodo = todos.find((todo) => todo.id === detailTodoId);
 
-  // 탭: 전체(모든 날짜) · 중요(높음) · 오늘(dueDate가 오늘) · 완료
-  const visibleTodos = todos
+  // 1) 기간 안 + (켜져 있으면) 중요만 → 탭 개수는 여기서 센다
+  const { start, end } = getPeriodRange(period);
+  const periodTodos = todos.filter(
+    (todo) =>
+      isTodoInRange(todo, start, end) && // 기간 할 일은 하루라도 걸치면 보인다
+      (!isImportantOnly || todo.priority === "high"), // 중요 = high
+  );
+  const counts = {
+    all: periodTodos.length,
+    incomplete: periodTodos.filter((todo) => !todo.isCompleted).length,
+    completed: periodTodos.filter((todo) => todo.isCompleted).length,
+  };
+
+  // 묶을 날짜: 하루짜리 = 마감일, 기간 할 일 = 시작일 (기간 앞에서 시작했으면 기간 첫날)
+  // → 기간 할 일은 시작하는 날 줄에 한 번만 보인다 (D15)
+  const groupDateOf = (todo) => {
+    if (!todo.startDate) return todo.dueDate;
+    return todo.startDate < start ? start : todo.startDate;
+  };
+
+  // 2) 상태 탭 → 3) 날짜 → 미완료 먼저 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
+  const visibleTodos = periodTodos
     .filter((todo) => {
-      if (filter === "important") return todo.priority === "high"; // 중요 = high
-      if (filter === "today") return todo.dueDate === today;
-      if (filter === "completed") return todo.isCompleted;
+      if (status === "incomplete") return !todo.isCompleted;
+      if (status === "completed") return todo.isCompleted;
       return true; // all
     })
-    // 완료한 것은 맨 아래로 → 그 안에서 날짜 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
     .toSorted(
       (a, b) =>
+        groupDateOf(a).localeCompare(groupDateOf(b)) ||
         Number(a.isCompleted) - Number(b.isCompleted) ||
-        a.dueDate.localeCompare(b.dueDate) ||
         (a.scheduledTime ?? "99:99").localeCompare(b.scheduledTime ?? "99:99"),
     );
+
+  // 오늘이 아닐 때는 날짜별로 묶는다: [{ date: "2026-11-16", items: [...] }, ...]
+  const groups = [];
+  for (const todo of visibleTodos) {
+    const last = groups.at(-1);
+    const date = groupDateOf(todo);
+    if (last?.date === date) last.items.push(todo);
+    else groups.push({ date, items: [todo] });
+  }
+
+  const headingByPeriod = { today: "오늘의 할 일", week: "이번 주 할 일" };
+  const periodOptions = [
+    { value: "today", label: "오늘" },
+    { value: "week", label: "이번 주" },
+  ];
+  const emptyByPeriod = { today: "오늘", week: "이번 주" };
+
+  function renderItem(todo) {
+    return (
+      <TodoItem
+        key={todo.id}
+        todo={todo}
+        categoryName={getCategoryName(todo.categoryId)}
+        onToggle={toggleTodo}
+        onOpen={() => setDetailTodoId(todo.id)}
+        // ▶ 동작은 부모 페이지가 정한다. 누른 할 일을 그대로 넘겨 준다
+        onStartTimer={onTimerClick ? () => onTimerClick(todo) : undefined}
+      />
+    );
+  }
 
   function getCategoryName(categoryId) {
     return categories.find((category) => category.id === categoryId)?.name;
@@ -62,7 +122,10 @@ export default function TodoList() {
   return (
     <section className={`${cardStyles.card} ${styles.section}`}>
       <div className={styles.header}>
-        <h2 className={styles.heading}>오늘의 할 일</h2>
+        <div>
+          <h2 className={styles.heading}>{headingByPeriod[period]}</h2>
+          <p className={styles.subheading}>{formatPeriodLabel(period)}</p>
+        </div>
         {/* 공통 Button 모양은 그대로, 안쪽 내용(아이콘+글자) 배치만 홈에서 정한다 */}
         <Button variant="text" onClick={openAddForm} aria-label="할 일 추가">
           <span className={styles.addLabel}>
@@ -74,27 +137,49 @@ export default function TodoList() {
         </Button>
       </div>
 
+      {/* 기간: 공통 세그먼트 (오늘 · 이번 주 · 이번 달) */}
+      <div className={`${segmentedStyles.segmented} ${styles.periodTabs}`} role="group" aria-label="기간">
+        {periodOptions.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={`${segmentedStyles.segment} ${period === option.value ? segmentedStyles.active : ""}`}
+            aria-pressed={period === option.value}
+            onClick={() => setPeriod(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
       <TodoFilter
-        filter={filter}
-        onFilterChange={setFilter}
+        status={status}
+        onStatusChange={setStatus}
+        counts={counts}
+        isImportantOnly={isImportantOnly}
+        onImportantOnlyChange={setIsImportantOnly}
       />
 
       {visibleTodos.length === 0 ? (
         <p className={styles.empty}>
-          {filter === "today" ? "오늘 할 일이 없어요." : "조건에 맞는 할 일이 없어요."}
+          {status === "all" && !isImportantOnly
+            ? `${emptyByPeriod[period]} 할 일이 없어요.`
+            : "조건에 맞는 할 일이 없어요."}
         </p>
+      ) : period === "today" ? (
+        <ul className={styles.list}>{visibleTodos.map(renderItem)}</ul>
       ) : (
-        <ul className={styles.list}>
-          {visibleTodos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              categoryName={getCategoryName(todo.categoryId)}
-              onToggle={toggleTodo}
-              onOpen={() => setDetailTodoId(todo.id)}
-            />
+        <div className={styles.list}>
+          {groups.map((group) => (
+            <section key={group.date} className={styles.group}>
+              <h3 className={`${styles.groupHeading} ${group.date === today ? styles.groupToday : ""}`}>
+                {formatMonthDay(group.date)}
+                {group.date === today && " · 오늘"}
+              </h3>
+              <ul className={styles.groupList}>{group.items.map(renderItem)}</ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
 
       {detailTodo && (
