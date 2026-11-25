@@ -1,0 +1,142 @@
+/* 할 일 추가 폼(TodoFormModal)과 같은 모양 */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 입력 줄 묶음: 줄 사이 16px, 아래에 버튼과 나누는 구분선 */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 라벨(고정 폭) + 입력칸 */
+.row {
+  display: grid;
+  grid-template-columns: calc(var(--spacing-2xl) * 2 + var(--spacing-sm)) minmax(0, 1fr);
+  align-items: center;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.input {
+  min-width: 0;
+  min-height: var(--input-height);
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* [날짜][시각] 나란히 */
+.dateTime {
+  display: flex;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.dateTime .input {
+  flex: 1;
+}
+
+/* "하루 종일" 체크: 입력칸 시작선에 맞춤 */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+/* 종료가 시작보다 빠를 때 */
+.error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+/* 하단 버튼: 같은 너비 */
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-lg);
+}
+
+.actionButton {
+  flex: 1;
+  height: calc(var(--button-height) + var(--spacing-xs));
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-day);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.delete {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.cancel {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.cancel:hover,
+.delete:hover {
+  background: var(--color-surface-hover);
+}
+
+.submit {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.submit:disabled {
+  border-color: var(--color-disabled-background);
+  background: var(--color-disabled-background);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 좁은 화면: 라벨을 입력칸 위로 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xs);
+  }
+}
+
+/* [시작] ~ [종료] 사이 물결 */
+.tilde {
+  align-self: center;
+  color: var(--color-text-secondary);
+}
