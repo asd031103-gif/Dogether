@@ -183,11 +183,6 @@
   font-weight: var(--font-weight-medium);
 }
 
-.chipTime {
-  flex-shrink: 0;
-  font-weight: var(--font-weight-regular); /* 제목(medium)보다 가늘게 */
-}
-
 /* 달력 | 주간 열 가로로 */
 .gridRow {
   display: flex;
@@ -225,11 +220,6 @@
 
 .calendar :global(.fc-timegrid-event) .chipTitle {
   flex: none;
-}
-
-/* 일·주 칩에는 시각을 안 보임: 왼쪽 시각 눈금·칩 위치가 이미 시간이고, 좁으면 "02:0"처럼 잘려 잡음만 됨 (월 보기는 그대로) */
-.calendar :global(.fc-timegrid-event) .chipTime {
-  display: none;
 }
 
 /* 일·주 칩 글자가 칩 밖으로 튀어나오지 않게 (30분짜리처럼 짧은 칩) */
@@ -277,10 +267,6 @@
 
 .todoChip:hover {
   background: var(--color-section-bg);
-}
-
-.todoChip .chipTime {
-  color: var(--color-text-secondary);
 }
 
 .todoCheck {

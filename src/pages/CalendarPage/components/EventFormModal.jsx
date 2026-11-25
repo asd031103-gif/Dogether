@@ -1,10 +1,14 @@
 import { useState } from "react";
 import Modal from "../../../components/common/ui/Modal";
 import Select from "../../../components/common/ui/Select";
-import { useCategories } from "../../../contexts/todoContext";
+import Button from "../../../components/common/ui/Button";
+import { useCategories, useTodos } from "../../../contexts/todoContext";
 import { useEvents } from "../contexts/eventContext";
 import { nextDay } from "../../../utils/date";
 import styles from "./EventFormModal.module.css";
+
+const NEW_CATEGORY = "new"; // 카테고리 선택칸의 "+ 직접 입력" 값 (할 일 추가 창과 같게)
+const CATEGORY_NAME_MAX = 10; // 칩이 넘치지 않게
 
 
 // event를 받으면 "수정", 안 받으면 date 날짜에 "추가"
@@ -12,6 +16,7 @@ import styles from "./EventFormModal.module.css";
 export default function EventFormModal({ event, date, onClose, kindTabs }) {
   const { addEvent, updateEvent } = useEvents();
   const categories = useCategories();
+  const { addCategory } = useTodos(); // 카테고리는 할 일과 같은 저장소 (새로 만들면 할 일 창에도 보임)
   const isEdit = Boolean(event);
 
   // 1차는 하루짜리 일정만 (명세): 날짜 1칸 + 시작·종료 시각
@@ -24,6 +29,8 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
   const [startTime, setStartTime] = useState(isTimed ? event.startAt.slice(11, 16) : "09:00");
   const [endTime, setEndTime] = useState(isTimed ? event.endAt.slice(11, 16) : "10:00");
   const [categoryId, setCategoryId] = useState(event?.categoryId ? String(event.categoryId) : "");
+  const [isAddingCategory, setIsAddingCategory] = useState(false); // "+ 직접 입력"을 골랐나
+  const [newCategoryName, setNewCategoryName] = useState("");
   const [memo, setMemo] = useState(event?.memo ?? ""); // 할 일 메모와 같은 선택 필드
 
   // 입력칸 → 저장할 일시. 종일 = 그날 00:00 ~ 다음 날 00:00 (끝은 포함 안 함, 명세 제안)
@@ -35,7 +42,25 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
   const categoryOptions = [
     { value: "", label: "선택 안 함" },
     ...categories.map((category) => ({ value: String(category.id), label: category.name })),
+    { value: NEW_CATEGORY, label: "+ 직접 입력" },
   ];
+
+  function handleCategoryChange(value) {
+    if (value === NEW_CATEGORY) {
+      setIsAddingCategory(true); // 선택값은 그대로 두고 입력칸만 연다
+      return;
+    }
+    setCategoryId(value);
+  }
+
+  // 새 카테고리를 저장하고 바로 그걸 선택한다 (같은 이름이 있으면 그걸 선택)
+  function handleAddCategory() {
+    const id = addCategory(newCategoryName);
+    if (id === null) return; // 빈 이름
+    setCategoryId(String(id));
+    setNewCategoryName("");
+    setIsAddingCategory(false);
+  }
 
   function handleSubmit(e) {
     e.preventDefault(); // 폼 제출 시 페이지가 새로고침되는 것을 막는다
@@ -126,8 +151,37 @@ export default function EventFormModal({ event, date, onClose, kindTabs }) {
 
           <label className={styles.row}>
             <span className={styles.label}>카테고리</span>
-            <Select options={categoryOptions} value={categoryId} onChange={setCategoryId} />
+            <Select options={categoryOptions} value={categoryId} onChange={handleCategoryChange} />
           </label>
+
+          {isAddingCategory && (
+            <div className={styles.row}>
+              <span aria-hidden="true" />
+              <div className={styles.newCategory}>
+                <input
+                  className={styles.input}
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault(); // 폼 전체가 제출되지 않게
+                      handleAddCategory();
+                    }
+                  }}
+                  maxLength={CATEGORY_NAME_MAX}
+                  placeholder={`새 카테고리 (${CATEGORY_NAME_MAX}자 이내)`}
+                  aria-label="새 카테고리 이름"
+                  autoFocus
+                />
+                <Button variant="secondary" onClick={handleAddCategory} disabled={!newCategoryName.trim()}>
+                  추가
+                </Button>
+                <Button variant="text" onClick={() => setIsAddingCategory(false)}>
+                  취소
+                </Button>
+              </div>
+            </div>
+          )}
 
           {/* 메모: 장소·준비물 등 (구글 캘린더 "설명"과 같은 자리) */}
           <label className={`${styles.row} ${styles.topAligned}`}>

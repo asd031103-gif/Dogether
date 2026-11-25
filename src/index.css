@@ -17,9 +17,9 @@
 
   --color-background: #f5f6f8; /* 무채색 연회색 (파랑 기 뺌 — 포인트 파랑이 또렷하게, 2026-11-25) */
   --color-surface: #ffffff;
-  --color-text: #141e30;
-  --color-text-secondary: #708096;
-  --color-text-disabled: #aab6c6;
+  --color-text: #262b33; /* 본문: 새까만 남색 → 부드러운 먹색 (흰 바탕 대비 14:1, 2026-11-25) */
+  --color-text-secondary: #6b7280; /* 무채색 회색 (흰 바탕 4.8:1) */
+  --color-text-disabled: #a3a9b3;
   --color-border: #e5e8ec; /* 무채색 테두리 */
   --color-surface-hover: #f8f9fa;
   --color-disabled-background: #eef0f3;
@@ -35,20 +35,21 @@
   --color-sunday: #dc2626; /* 약 4.8:1 (--color-danger #ef4444는 3.8:1이라 날짜 숫자엔 부족) */
 
   /* Category */
-  --color-category-study: #2563eb;
-  --color-category-study-bg: #eaf1ff;
+  /* 카테고리: 색은 맑게(채도 유지), 밝기만 한 단계 내려 칩 글자 ↔ 칩 바탕 대비 모두 4.5:1 이상 (전엔 2.2~4.6) */
+  --color-category-study: #2f63d6;
+  --color-category-study-bg: #eaf1fe;
 
-  --color-category-exercise: #22a873;
-  --color-category-exercise-bg: #e4f7ed;
+  --color-category-exercise: #0b7752;
+  --color-category-exercise-bg: #e3f6ee;
 
-  --color-category-reading: #e85d9a;
-  --color-category-reading-bg: #fdeaf2;
+  --color-category-reading: #c2336f;
+  --color-category-reading-bg: #fdebf2;
 
-  --color-category-project: #8b5cf6;
-  --color-category-project-bg: #f0eaff;
+  --color-category-project: #6f45d9;
+  --color-category-project-bg: #f1ebfd;
 
-  --color-category-etc: #f58a22;
-  --color-category-etc-bg: #fff0e2;
+  --color-category-etc: #ac4d08;
+  --color-category-etc-bg: #fef0e3;
 
   /* 사용자가 추가한 카테고리: 회색 (기본 5개 색과 겹치지 않게) */
   --color-category-custom: var(--color-text-secondary);

@@ -147,3 +147,14 @@
   align-self: center;
   color: var(--color-text-secondary);
 }
+
+/* 새 카테고리 입력줄: [입력칸 ······][추가][취소] (할 일 추가 창과 같게) */
+.newCategory {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.newCategory .input {
+  flex: 1;
+}

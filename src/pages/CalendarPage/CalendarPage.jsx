@@ -255,7 +255,7 @@ function CalendarView() {
                       </button>
                     )}
                     <span className={styles.chipTitle}>{arg.event.title}</span>
-                    {arg.timeText && <span className={styles.chipTime}>{arg.timeText}</span>}
+                    {/* 시각은 칩에 안 넣음: 월은 칸이 좁아 제목이 잘리고, 일·주는 눈금이 이미 시간 — 시각은 패널·상세 창에서 */}
                   </span>
                 )}
                 // 칸 클릭 = 그날 선택 (추가는 머리·패널 버튼). 시간 칸은 dateStr에 시각까지 와서 날짜 10글자만
