@@ -34,7 +34,7 @@ export default function TodoList({ onTimerClick }) {
   // id로 찾아야 수정한 뒤에도 최신 내용이 보인다
   const detailTodo = todos.find((todo) => todo.id === detailTodoId);
 
-  // 1) 기간 안 + (켜져 있으면) 중요만 → 탭 개수는 여기서 센다
+  // 1) 기간 안 + (켜져 있으면) 높음만 → 탭 개수는 여기서 센다
   const { start, end } = getPeriodRange(period);
   const periodTodos = todos.filter(
     (todo) =>
@@ -47,7 +47,7 @@ export default function TodoList({ onTimerClick }) {
     completed: periodTodos.filter((todo) => todo.isCompleted).length,
   };
 
-  // 묶을 날짜: 하루짜리 = 마감일, 기간 할 일 = 시작일 (기간 앞에서 시작했으면 기간 첫날)
+  // 묶을 날짜: 하루짜리 = 마감일, 기간 할 일 = 시작일 (이미 시작해서 진행 중이면 오늘, 다 지났으면 기간 첫날)
   // → 기간 할 일은 시작하는 날 줄에 한 번만 보인다 (D15)
   // 다음 주 이후에 시작하는 미완료 할 일 수 (D16). 오늘 탭이어도 "이번 주" 기준으로 센다
   // (안 하면 다음 주 이후 날짜로 추가한 할 일이 사라진 것처럼 보인다)
@@ -58,10 +58,15 @@ export default function TodoList({ onTimerClick }) {
 
   const groupDateOf = (todo) => {
     if (!todo.startDate) return todo.dueDate;
-    return todo.startDate < start ? start : todo.startDate;
+    // 오늘 진행 중인 기간 할 일은 오늘 줄에 (지난 날짜 쪽으로 밀려 내려가지 않게), 다 지난 기간은 기간 첫날
+    const first = todo.dueDate >= today ? today : start;
+    return todo.startDate < first ? first : todo.startDate;
   };
 
-  // 2) 상태 탭 → 3) 날짜 → 미완료 먼저 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
+  // 지난 날짜인가? → 오늘·앞으로 먼저, 지난 날짜는 아래로 (오늘 할 일이 밀리지 않게)
+  const isPast = (todo) => groupDateOf(todo) < today;
+
+  // 2) 상태 탭 → 3) 오늘·앞으로 먼저 → 날짜 → 미완료 먼저 → 시간 순 (시간 없는 할 일은 그날 맨 뒤)
   const visibleTodos = periodTodos
     .filter((todo) => {
       if (status === "incomplete") return !todo.isCompleted;
@@ -70,6 +75,7 @@ export default function TodoList({ onTimerClick }) {
     })
     .toSorted(
       (a, b) =>
+        Number(isPast(a)) - Number(isPast(b)) || // 예: 오늘 1일 → 1, 3, 4, 5일 … 그다음 지난 20, 30일
         groupDateOf(a).localeCompare(groupDateOf(b)) ||
         Number(a.isCompleted) - Number(b.isCompleted) ||
         (a.scheduledTime ?? "99:99").localeCompare(b.scheduledTime ?? "99:99"),
@@ -180,7 +186,7 @@ export default function TodoList({ onTimerClick }) {
         <div className={styles.list}>
           {groups.map((group) => (
             <section key={group.date} className={styles.group}>
-              <h3 className={`${styles.groupHeading} ${group.date === today ? styles.groupToday : ""}`}>
+              <h3 className={`${styles.groupHeading} ${group.date === today ? styles.groupToday : ""} ${group.date < today ? styles.groupPast : ""}`}>
                 {formatMonthDay(group.date)}
                 {group.date === today && " · 오늘"}
               </h3>

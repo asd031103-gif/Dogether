@@ -7,6 +7,18 @@ export function formatDate(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+// "2026-11-28" → "2026-11-29" (종일·기간은 끝날 다음 날 0시까지로 저장·표시한다)
+export function nextDay(dateText) {
+  return addDays(dateText, 1);
+}
+
+// "2026-11-30", 1 → "2026-12-01" / -1 → "2026-11-29" (달·해 넘김은 Date가 알아서)
+export function addDays(dateText, days) {
+  const date = new Date(`${dateText}T00:00:00`); // 로컬 자정
+  date.setDate(date.getDate() + days);
+  return formatDate(date);
+}
+
 // 일시를 "2026-11-20T10:00:00" 형식(로컬, Z 없음)으로 바꿔준다.
 export function formatDateTime(date = new Date()) {
   const hours = String(date.getHours()).padStart(2, "0");

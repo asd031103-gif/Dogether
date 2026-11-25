@@ -3,18 +3,13 @@ import Modal from "../../../components/common/ui/Modal";
 import Select from "../../../components/common/ui/Select";
 import { useCategories } from "../../../contexts/todoContext";
 import { useEvents } from "../contexts/eventContext";
-import { formatDate } from "../../../utils/date";
+import { nextDay } from "../../../utils/date";
 import styles from "./EventFormModal.module.css";
 
-// "2026-11-28" → "2026-11-29"
-function nextDay(dateText) {
-  const date = new Date(`${dateText}T00:00:00`); // 로컬 자정
-  date.setDate(date.getDate() + 1);
-  return formatDate(date);
-}
 
 // event를 받으면 "수정", 안 받으면 date 날짜에 "추가"
-export default function EventFormModal({ event, date, onClose }) {
+// kindTabs: 창 맨 위에 그릴 [일정 | 할 일] 탭 (캘린더 머리 ⊕ 추가로 열 때만 넘어온다)
+export default function EventFormModal({ event, date, onClose, kindTabs }) {
   const { addEvent, updateEvent, deleteEvent } = useEvents();
   const categories = useCategories();
   const isEdit = Boolean(event);
@@ -67,6 +62,7 @@ export default function EventFormModal({ event, date, onClose }) {
   return (
     <Modal isOpen onClose={onClose} title={isEdit ? "일정 수정" : "일정 추가"}>
       <form className={styles.form} onSubmit={handleSubmit}>
+        {kindTabs}
         <div className={styles.fields}>
           <label className={styles.row}>
             <span className={styles.label}>제목</span>

@@ -29,3 +29,4 @@
 .reading { background: var(--color-category-reading); }
 .project { background: var(--color-category-project); }
 .etc { background: var(--color-category-etc); }
+.custom { background: var(--color-category-custom); } /* 사용자가 추가한 카테고리 */

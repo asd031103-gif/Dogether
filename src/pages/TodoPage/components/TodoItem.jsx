@@ -1,4 +1,4 @@
-import { priorityLabels, categoryStyleKeys } from "../../../data/todoData";
+import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
 import { formatDuration, formatMonthDay } from "../../../utils/date";
 import styles from "./TodoItem.module.css";
 
@@ -37,10 +37,10 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
     .filter(Boolean)
     .join(" · ");
 
-  const categoryKey = categoryStyleKeys[todo.categoryId] ?? "etc";
+  const categoryKey = getCategoryStyleKey(todo.categoryId);
 
   return (
-    <li className={`${styles.item} ${todo.isCompleted ? styles.completed : ""}`}>
+    <li className={`${styles.item} ${todo.isCompleted ? styles.completed : ""} ${onStartTimer ? "" : styles.noTimer}`}>
       <label className={styles.checkArea}>
         <input
           type="checkbox"

@@ -65,7 +65,7 @@
   padding: var(--spacing-xs) var(--spacing-sm);
   border-left: var(--section-accent-width) solid transparent;
   border-radius: var(--radius-sm);
-  background: var(--color-section-bg);
+  background: var(--color-disabled-background); /* 오늘·앞으로 날짜: 흰 카드 위에서 보이게 살짝 진한 회색 */
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
@@ -76,6 +76,11 @@
   border-left-color: var(--color-primary);
   background: var(--color-primary-light);
   color: var(--color-primary);
+}
+
+/* 지난 날짜 (아래로 내려간 못 한 할 일): 원래 연한 회색 → 앞으로 할 날짜보다 덜 눈에 띄게 */
+.groupPast {
+  background: var(--color-section-bg);
 }
 
 .groupList {

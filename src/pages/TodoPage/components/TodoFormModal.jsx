@@ -19,7 +19,10 @@ const priorityOptions = [
 ];
 
 // todo를 받으면 "수정", 안 받으면 "추가"
-export default function TodoFormModal({ todo, onClose }) {
+// shortcut: 목표 연결(goalId) 선택은 태규님 목표 데이터 연동 때 추가 (6단계)
+// date: 추가할 때 처음 채울 날짜 (캘린더 패널 = 선택한 날). 안 넘기면 오늘 (홈)
+// kindTabs: 창 맨 위에 꽂을 것 (캘린더 머리 ⊕ 추가의 [일정 | 할 일] 탭). 홈은 안 넘겨서 그대로
+export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
   const { addTodo, updateTodo, addCategory } = useTodos();
   const categories = useCategories();
   const { myGoals } = useGoals();
@@ -30,9 +33,9 @@ export default function TodoFormModal({ todo, onClose }) {
 
   const [title, setTitle] = useState(todo?.title ?? "");
   // 하루짜리: dueDate만. 기간: startDate(시작일) ~ dueDate(마감일). 시작일은 오늘이 아니어도 된다
-  const [dueDate, setDueDate] = useState(todo?.dueDate ?? formatDate());
+  const [dueDate, setDueDate] = useState(todo?.dueDate ?? date ?? formatDate());
   const [isRange, setIsRange] = useState(Boolean(todo?.startDate));
-  const [startDate, setStartDate] = useState(todo?.startDate ?? todo?.dueDate ?? formatDate());
+  const [startDate, setStartDate] = useState(todo?.startDate ?? todo?.dueDate ?? date ?? formatDate());
   const [scheduledTime, setScheduledTime] = useState(todo?.scheduledTime ?? "");
   // 예상 시간 = allocatedTimeSeconds (타이머 ▶가 이 시간으로 시작). 입력은 시·분, 비우면 0
   const allocatedMinutes = Math.round((todo?.allocatedTimeSeconds ?? 0) / 60);
@@ -105,6 +108,7 @@ export default function TodoFormModal({ todo, onClose }) {
     <Modal isOpen onClose={onClose} title={isEdit ? "할 일 수정" : "할 일 추가"}>
       {/* 상세 팝업과 같은 모양: 아이콘 + 고정 폭 라벨 + 입력칸 */}
       <form className={styles.form} onSubmit={handleSubmit}>
+        {kindTabs}
         <div className={styles.fields}>
           <label className={styles.row}>
             <span className={styles.label}>
@@ -308,7 +312,7 @@ export default function TodoFormModal({ todo, onClose }) {
             className={`${styles.actionButton} ${styles.submit}`}
             disabled={!title.trim()}
           >
-            {isEdit ? "저장하기" : "추가하기"}
+            {isEdit ? "저장" : "추가"}
           </button>
         </div>
       </form>
