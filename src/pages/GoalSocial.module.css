@@ -1,0 +1,191 @@
+.page {
+  max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+.page,
+.stack,
+.panel {
+  display: grid;
+  gap: var(--spacing-lg);
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  line-height: 1.2;
+}
+
+.heading {
+  font-size: var(--font-size-lg);
+}
+
+.panel {
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+  align-content: start;
+  gap: var(--spacing-md);
+}
+
+.columns,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+.columns {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.goalColumns {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+
+.header,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.header,
+.row {
+  justify-content: space-between;
+}
+
+.row {
+  min-height: var(--input-height);
+  padding-block: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.meta,
+.empty,
+.field {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.empty {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-hover);
+}
+
+.field {
+  display: grid;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.formFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.fullField {
+  grid-column: 1 / -1;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-height);
+  padding: var(--spacing-sm) 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.search {
+  max-width: 420px;
+}
+
+.badge {
+  justify-self: start;
+  padding: var(--spacing-xs) var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary-active);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.danger {
+  color: var(--color-priority-high);
+}
+
+.percent {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--spacing-sm);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--color-border);
+}
+
+.progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--gradient-progress);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--gradient-progress);
+}
+
+.link {
+  justify-self: start;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 1100px) {
+  .columns,
+  .goalColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cards,
+  .formFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: var(--spacing-md);
+  }
+}

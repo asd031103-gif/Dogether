@@ -3,6 +3,7 @@ import Modal from "../../../components/common/ui/Modal";
 import Button from "../../../components/common/ui/Button";
 import Select from "../../../components/common/ui/Select";
 import { useTodos, useCategories } from "../../../contexts/todoContext";
+import { useGoals } from "../../../contexts/goalContext";
 import { formatDate } from "../../../utils/date";
 import segmentedStyles from "../../../components/common/ui/Segmented.module.css";
 import InfoIcon from "./InfoIcon";
@@ -18,10 +19,13 @@ const priorityOptions = [
 ];
 
 // todo를 받으면 "수정", 안 받으면 "추가"
-// shortcut: 목표 연결(goalId) 선택은 태규님 목표 데이터 연동 때 추가 (6단계)
 export default function TodoFormModal({ todo, onClose }) {
   const { addTodo, updateTodo, addCategory } = useTodos();
   const categories = useCategories();
+  const { myGoals } = useGoals();
+  const [goalId, setGoalId] = useState(String(todo?.goalId ?? ""));
+  const [goalAmount, setGoalAmount] = useState(todo?.goalAmount ?? 1);
+  const selectedGoal = myGoals.find((goal) => String(goal.id) === goalId);
   const isEdit = Boolean(todo);
 
   const [title, setTitle] = useState(todo?.title ?? "");
@@ -75,6 +79,8 @@ export default function TodoFormModal({ todo, onClose }) {
 
     const todoInput = {
       title: title.trim(),
+      goalId: selectedGoal?.id ?? null,
+      goalAmount: selectedGoal?.type === "quantity" ? Number(goalAmount) : undefined,
       dueDate,
       // 기간이 아니거나 시작일 = 마감일이면 필드 생략 (하루짜리)
       startDate: isRange && startDate < dueDate ? startDate : undefined,

@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { useSocial } from "./contexts/socialContext";
 
 import MainLayout from "./components/common/layout/MainLayout";
 
@@ -13,8 +14,9 @@ import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
 
 function App() {
+  const { currentUserId } = useSocial();
   return (
-     <Routes>
+     <Routes key={currentUserId}>
       <Route element={<MainLayout />}>
         <Route path="/" element={<TodoPage />} />
         <Route path="/calendar" element={<CalendarPage />} />

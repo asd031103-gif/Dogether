@@ -1,53 +1,37 @@
-export const calculateGoalProgress = (
-  goal,
-  todos,
-  goalContributions,
-  timeRecords,
-) => {
-  let currentAmount = 0;
+import { formatDate } from "./date.js";
 
-  if (goal.type === "quantity") {
-    currentAmount = goalContributions
-      .filter((item) => item.goalId === goal.id)
-      .filter((item) => {
-        const todo = todos.find((todo) => todo.id === item.todoId);
+export function calculateGoalProgress(goal, todos, timeRecords, period = goal) {
+  const startDate = goal.startDate > period.startDate ? goal.startDate : period.startDate;
+  const endDate = goal.endDate < period.endDate ? goal.endDate : period.endDate;
+  const inPeriod = (date) => date >= startDate && date <= endDate;
 
-        return (
-          todo &&
-          todo.userId === goal.userId &&
-          todo.isCompleted &&
-          todo.completedAt &&
-          todo.completedAt.slice(0, 10) >= goal.startDate &&
-          todo.completedAt.slice(0, 10) <= goal.endDate
-        );
-      })
-      .reduce((sum, item) => sum + item.amount, 0);
-  }
-
-  if (goal.type === "time") {
-    currentAmount =
-      timeRecords
-        .filter((record) => {
-          const todo = todos.find((todo) => todo.id === record.todoId);
-
-          return (
-            todo &&
-            todo.userId === goal.userId &&
-            todo.goalId === goal.id &&
-            record.startedAt.slice(0, 10) >= goal.startDate &&
-            record.startedAt.slice(0, 10) <= goal.endDate
-          );
-        })
-        .reduce((sum, record) => sum + record.durationSeconds, 0) / 3600;
-  }
-
-  const progressRate =
-    goal.targetAmount > 0 ? (currentAmount / goal.targetAmount) * 100 : 0;
+  // 사용자 A의 기존 Todo에는 초기 구현의 사용자 ID 1이 저장되어 있다.
+  const linkedTodos = todos.filter((todo) =>
+    todo.goalId === goal.id &&
+    (todo.userId === goal.userId || (goal.userId === 101 && todo.userId === 1))
+  );
+  const linkedIds = new Set(linkedTodos.map((todo) => todo.id));
+  const currentAmount = goal.type === "time"
+    ? timeRecords.reduce((seconds, record) => {
+      if (!linkedIds.has(record.todoId) || !Number.isFinite(record.durationSeconds) ||
+          record.durationSeconds <= 0) return seconds;
+      const start = new Date(record.startedAt);
+      return !Number.isNaN(start.getTime()) && inPeriod(formatDate(start))
+        ? seconds + record.durationSeconds
+        : seconds;
+    }, 0) / 3600
+    : linkedTodos.reduce((amount, todo) => {
+      const contribution = Number(todo.goalAmount ?? 1);
+      return todo.isCompleted && inPeriod(todo.completedAt?.slice(0, 10)) &&
+        Number.isFinite(contribution) && contribution > 0
+        ? amount + contribution
+        : amount;
+    }, 0);
 
   return {
     goalId: goal.id,
     currentAmount,
     targetAmount: goal.targetAmount,
-    progressRate: Math.min(progressRate, 100),
+    progressRate: goal.targetAmount > 0 ? Math.min(currentAmount / goal.targetAmount * 100, 100) : 0,
   };
-};
+}
