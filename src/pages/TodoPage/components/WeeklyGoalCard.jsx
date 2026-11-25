@@ -11,8 +11,11 @@ import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 
 export default function WeeklyGoalCard() {
-  // 주간 목표 중 첫 번째 하나 (여러 개일 때 기준은 협의 예정)
-  const goal = loadGoals().find((item) => item.periodType === "week");
+  const { myGoals, getProgress } = useGoals();
+  const week = getWeekDates();
+  const period = { startDate: week[0], endDate: week[6] };
+  const goal = myGoals.find((item) => item.periodType === "week" &&
+    item.startDate <= period.endDate && item.endDate >= period.startDate);
 
   if (!goal) {
     return (
@@ -24,13 +27,7 @@ export default function WeeklyGoalCard() {
     );
   }
 
-  // shortcut: 진행도는 태규님 목업 기록으로 계산, 6단계에서 실제 Todo 연결
-  const progress = calculateGoalProgress(
-    goal,
-    mockTodos,
-    mockGoalContributions,
-    mockTimeRecords,
-  );
+  const progress = getProgress(goal, period);
   const remainingDays = getRemainingDays(goal.endDate);
   const percent = Math.round(progress.progressRate);
   // 시간형은 시간 단위 소수가 나올 수 있어 소수 첫째 자리까지

@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { useGoals } from "../../../contexts/goalContext";
+import { useSocial } from "../../../contexts/socialContext";
+import { mockUsers } from "../../../data/socialMockData";
 import { getRemainingDays } from "../../../utils/date";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TogetherGoalCard.module.css";
@@ -16,15 +19,20 @@ const togetherProgress = {
 };
 
 export default function TogetherGoalCard() {
-  const participants = togetherProgress?.participants ?? [];
-  const me = participants.find((person) => person.userId === CURRENT_USER_ID);
+  const { currentUserId } = useSocial();
+  const { togetherGroups, myGoals } = useGoals();
+  const group = togetherGroups.find(({ goal }) => getRemainingDays(goal.endDate) >= 0);
+  const participants = group?.participants ?? [];
+  const me = participants.find((person) => person.userId === currentUserId);
+  const myGoal = myGoals.find((goal) => goal.id === me?.goalId);
 
   // 참여 중인 그룹이 없거나, 그룹에 내가 없으면
-  if (!me) {
+  if (!myGoal) {
     return (
       <section className={`${cardStyles.card} ${styles.together}`}>
         <h2 className={styles.label}>함께하는 목표</h2>
         <p className={styles.empty}>함께하는 목표가 아직 없어요.</p>
+        <Link to="/explore" className={styles.link}>목표 탐색</Link>
       </section>
     );
   }
@@ -54,7 +62,7 @@ export default function TogetherGoalCard() {
         <span className={styles.percentSign}>%</span>
       </p>
       <p className={styles.myAmount}>
-        {me.currentAmount} / {me.targetAmount}
+        {Number(me.currentAmount.toFixed(2))} / {me.targetAmount}
         {myGoal.unit} · {remainingAmount}
         {myGoal.unit} 남음
       </p>
@@ -86,7 +94,7 @@ export default function TogetherGoalCard() {
       )}
 
       <div className={styles.footer}>
-        <Link to="/goals" className={styles.link}>목표 보기</Link>
+        <Link to="/socials" className={styles.link}>같이하기 보기</Link>
       </div>
     </section>
   );

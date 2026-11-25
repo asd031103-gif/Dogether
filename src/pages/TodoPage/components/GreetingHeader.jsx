@@ -1,3 +1,4 @@
+import HomeNotifications from "./HomeNotifications";
 import styles from "./GreetingHeader.module.css";
 
 export default function GreetingHeader({ displayName }) {
