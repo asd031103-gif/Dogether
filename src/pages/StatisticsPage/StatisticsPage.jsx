@@ -11,8 +11,7 @@ import { formatDate } from "../../utils/date";
 import { getUserTimerRecords, loadTimerRecords } from "../../utils/timerRecords";
 import { useSocial } from "../../contexts/socialContext";
 import { getStatisticsRange, calculateStatistics, } from "../../utils/statistics";
-import { calculateCategoryStreaks } from "../../utils/categoryStreaks";
-import { getCategoryStreakKey } from "./components/CategoryStreakSelector";
+import { calculateCategoryStreaks, getCategoryStreakKey } from "../../utils/categoryStreaks";
 
 /* 집계 기준
 
@@ -24,8 +23,9 @@ Todo 개수는 dueDate가 조회 기간에 포함되는 Todo로 계산하고, �
 */
 
 export default function StatisticsPage() {
-  const { todos } = useTodos();
+  const { todos: allTodos } = useTodos();
   const { currentUserId } = useSocial();
+  const todos = allTodos.filter((todo) => todo.userId === currentUserId);
   const categories = useCategories();
 
   const [period, setPeriod] = useState("week");
@@ -33,7 +33,7 @@ export default function StatisticsPage() {
   const [statisticsType, setStatisticsType] = useState("time");
   const [selectedStreakKey, setSelectedStreakKey] = useState("");
 
-  const [{ timeRecords, loadError }] = useState(() => {
+  const [{ timeRecords: allTimeRecords, loadError }] = useState(() => {
     try {
       return { timeRecords: loadTimerRecords(), loadError: false };
     } catch {
@@ -41,6 +41,7 @@ export default function StatisticsPage() {
     }
   });
 
+  const timeRecords = getUserTimerRecords(allTimeRecords, currentUserId);
   const range = getStatisticsRange(period, selectedDate);
   const statisticsData = calculateStatistics(todos, timeRecords, range, categories);
   const streakItems = calculateCategoryStreaks(todos, categories);

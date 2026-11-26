@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Button from "../../../components/common/ui/Button";
 import Modal from "../../../components/common/ui/Modal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TimerRecords.module.css";
@@ -43,7 +42,7 @@ function RecordItems({ records, todos, onDelete }) {
     );
 }
 
-function TimerRecordList({ records, todos, loadError, onDelete, recordMessage }) {
+function TimerRecordList({ records, todos, loadError, onDelete }) {
     const [isOpen, setIsOpen] = useState(false);
     const hasRecords = records.length > 0;
 
