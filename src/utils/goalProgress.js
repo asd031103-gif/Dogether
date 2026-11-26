@@ -1,6 +1,6 @@
 import { formatDate } from "./date.js";
 
-export function calculateGoalProgress(goal, todos, timeRecords, period = goal) {
+export function calculateGoalProgress(goal, todos, timeRecords, period = goal, goalRecords = []) {
   const startDate = goal.startDate > period.startDate ? goal.startDate : period.startDate;
   const endDate = goal.endDate < period.endDate ? goal.endDate : period.endDate;
   const inPeriod = (date) => date >= startDate && date <= endDate;
@@ -12,6 +12,13 @@ export function calculateGoalProgress(goal, todos, timeRecords, period = goal) {
   );
 
   const linkedIds = new Set(linkedTodos.map((todo) => todo.id));
+
+  const recordedAmount = goal.type === "quantity" ? goalRecords.reduce((sum, record) =>
+    record.goalId === goal.id && record.userId === goal.userId &&
+    inPeriod(record.recordedAt?.slice(0, 10)) &&
+    Number.isFinite(record.amount) && record.amount > 0
+      ? sum + record.amount
+      : sum, 0) : 0;
   
   const currentAmount = goal.type === "time"
     ? timeRecords.reduce((seconds, record) => {
@@ -28,7 +35,7 @@ export function calculateGoalProgress(goal, todos, timeRecords, period = goal) {
         Number.isFinite(contribution) && contribution > 0
         ? amount + contribution
         : amount;
-    }, 0);
+    }, recordedAmount);
 
   return {
     goalId: goal.id,

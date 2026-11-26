@@ -1,8 +1,9 @@
 export const GOALS_KEY = "dogether-goals";
 export const TODOS_KEY = "dogether-todos";
 
-export function nextGoalId(goals, todos) {
-  const ids = [...goals.map(({ id }) => id), ...todos.map(({ goalId }) => goalId)];
+export function nextGoalId(goals, todos, goalRecords = []) {
+  const ids = [...goals.map(({ id }) => id), ...todos.map(({ goalId }) => goalId),
+    ...goalRecords.map(({ goalId }) => goalId)];
   return ids.reduce((max, id) => Number.isSafeInteger(id) ? Math.max(max, id) : max, 0) + 1;
 }
 

@@ -6,7 +6,7 @@ import GoalForm from "./components/GoalForm";
 import styles from "../GoalSocial.module.css";
 
 export default function GoalPage() {
-  const { myGoals, addGoal, updateGoal, deleteGoal, getProgress } = useGoals();
+  const { myGoals, addGoal, updateGoal, deleteGoal, getProgress, getPinType } = useGoals();
   const location = useLocation();
   const [editingGoalId, setEditingGoalId] = useState(null);
   const editingGoal = myGoals.find((goal) => goal.id === editingGoalId);
@@ -37,7 +37,9 @@ export default function GoalPage() {
           {myGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} progress={getProgress(goal)}
               onDelete={handleDelete} onEdit={setEditingGoalId}
-              onTogglePin={() => updateGoal(goal.id, { isShownOnHome: !goal.isShownOnHome })} />
+              onTogglePin={getPinType(goal)
+                ? () => updateGoal(goal.id, { isShownOnHome: !goal.isShownOnHome })
+                : undefined} />
           ))}
         </section>
       </div>

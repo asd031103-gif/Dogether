@@ -27,6 +27,21 @@ test("counts linked, completed Todos within the requested week", () => {
   assert.equal(progress.progressRate, 100);
 });
 
+test("quantity progress sums separate records and linked completed Todos in the selected period", () => {
+  const target = { id: 9, userId: 101, type: "quantity", targetAmount: 10, startDate: "2026-11-01", endDate: "2026-11-30" };
+  const period = { startDate: "2026-11-23", endDate: "2026-11-29" };
+  const item = { goalId: 9, userId: 101, amount: 2, recordedAt: "2026-11-26T10:00:00" };
+  const todos = [{ id: 1, goalId: 9, userId: 101, goalAmount: 3, isCompleted: true, completedAt: item.recordedAt }];
+  const records = [
+    item,
+    { ...item, userId: 102 },
+    { ...item, goalId: 8 },
+    { ...item, recordedAt: "2026-11-22T10:00:00" },
+  ];
+  assert.equal(calculateGoalProgress(target, todos, [], period, records).currentAmount, 5);
+  assert.equal(calculateGoalProgress({ ...target, type: "time" }, todos, [], period, records).currentAmount, 0);
+});
+
 test("calculates Timer hours using the local date and ignores unrelated or invalid records", () => {
   const start = new Date(2026, 10, 1, 0, 10).toISOString();
   const goalInHours = { ...goal, type: "time", targetAmount: 0.5 };

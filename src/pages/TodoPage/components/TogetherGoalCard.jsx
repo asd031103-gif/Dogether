@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { useSocial } from "../../../contexts/socialContext";
 import { getRemainingDays } from "../../../utils/date";
-import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
+import { canShowOnHome, compareHomeGoals } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TogetherGoalCard.module.css";
 
@@ -16,10 +16,7 @@ export default function TogetherGoalCard() {
       && getRemainingDays(group.goal.endDate) >= 0 && getRemainingDays(goal.endDate) >= 0
       ? [{ goal, me, participants: group.participants }]
       : [];
-  }).toSorted((a, b) => compareHomeGoals(
-    { ...a.goal, isShownOnHome: getHomePinType(a.goal) === "together" && a.goal.isShownOnHome },
-    { ...b.goal, isShownOnHome: getHomePinType(b.goal) === "together" && b.goal.isShownOnHome },
-  ))[0];
+  }).toSorted((a, b) => compareHomeGoals(a.goal, b.goal))[0];
 
   // 참여 중인 그룹이 없거나, 그룹에 내가 없으면
   if (!selection) {

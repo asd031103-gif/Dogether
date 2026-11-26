@@ -2,14 +2,15 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { GoalContext } from "./goalContext";
 import { useTodos } from "./todoContext";
 import { useSocial } from "./socialContext";
-import { formatDate } from "../utils/date";
+import { formatDate, formatDateTime } from "../utils/date";
 import { canDiscoverGoal, canJoinGoal, getTogetherGroups } from "../utils/togetherProgress";
 import { mockGoals } from "../data/goalMockData";
 import { calculateGoalProgress } from "../utils/goalProgress";
 import { getTimerRecordSnapshot, subscribeToTimerRecords } from "../utils/timerRecords";
 
 import { GOALS_KEY, nextGoalId } from "../utils/goalStorage";
-import { updateGoalForOwner } from "../utils/homeGoal";
+import { clearChangedHomePins, getHomePinType, updateGoalForOwner } from "../utils/homeGoal";
+import { GOAL_RECORDS_KEY, loadGoalRecords } from "../utils/goalRecords";
 
 function loadGoals() {
   try {
@@ -27,6 +28,7 @@ export default function GoalProvider({ children }) {
   const { allTodos } = useTodos();
   const { currentUserId, friendships } = useSocial();
   const [goals, setGoals] = useState(loadGoals);
+  const [goalRecords, setGoalRecords] = useState(() => loadGoalRecords(localStorage));
   const records = useSyncExternalStore(subscribeToTimerRecords, getTimerRecordSnapshot);
   const myGoals = goals.filter((goal) => goal.userId === currentUserId);
 
@@ -36,13 +38,31 @@ export default function GoalProvider({ children }) {
 
   function addGoal(input) {
     setGoals((previous) => [...previous, {
-      ...input, id: nextGoalId(previous, allTodos), userId: currentUserId,
+      ...input, id: nextGoalId(previous, allTodos, goalRecords), userId: currentUserId,
       togetherGroupId: null, isShownOnHome: false, isHiddenOnHome: false,
     }]);
   }
 
   function updateGoal(id, input) {
     setGoals((previous) => updateGoalForOwner(previous, id, currentUserId, input));
+  }
+
+  function addGoalRecord(goalId, amount) {
+    const goal = myGoals.find((item) => item.id === goalId);
+    const recordedAt = formatDateTime();
+    const date = recordedAt.slice(0, 10);
+    if (goal?.type !== "quantity" || date < goal.startDate || date > goal.endDate ||
+      !Number.isFinite(amount) || amount <= 0) return false;
+
+    const record = { id: crypto.randomUUID(), goalId, userId: currentUserId, amount, recordedAt };
+    const next = [...loadGoalRecords(localStorage), record];
+    try {
+      localStorage.setItem(GOAL_RECORDS_KEY, JSON.stringify(next));
+      setGoalRecords(next);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function deleteGoal(id) {
@@ -56,7 +76,8 @@ export default function GoalProvider({ children }) {
     });
   }
 
-  const getProgress = (goal, period) => calculateGoalProgress(goal, allTodos, records, period);
+  const getProgress = (goal, period) => calculateGoalProgress(goal, allTodos, records, period, goalRecords);
+  const getPinType = (goal) => getHomePinType(goal, goals);
   const discoverableGoals = goals.filter((goal) => canDiscoverGoal(goal, currentUserId, friendships));
   const togetherGroups = getTogetherGroups(goals, friendships, currentUserId, getProgress);
   const canJoin = (goal) => canJoinGoal(goal, currentUserId, goals, friendships, formatDate());
@@ -67,24 +88,24 @@ export default function GoalProvider({ children }) {
       const source = previous.find((goal) => goal.id === sourceId);
       if (!source || !canJoinGoal(source, currentUserId, previous, friendships, today)) return previous;
       const memberGoal = {
-        ...source, id: nextGoalId(previous, allTodos), userId: currentUserId,
+        ...source, id: nextGoalId(previous, allTodos, goalRecords), userId: currentUserId,
         visibility: "private", togetherGroupId: source.id, isShownOnHome: false, isHiddenOnHome: false,
       };
-      return [...previous, memberGoal];
+      return clearChangedHomePins(previous, [...previous, memberGoal]);
     });
   }
 
   function leaveGroup(groupId) {
-    setGoals((previous) => previous.map((goal) =>
+    setGoals((previous) => clearChangedHomePins(previous, previous.map((goal) =>
       goal.togetherGroupId === groupId && goal.userId === currentUserId
         ? { ...goal, togetherGroupId: null, isShownOnHome: false, isHiddenOnHome: false }
         : goal
-    ));
+    )));
   }
 
   return (
     <GoalContext.Provider value={{
-      myGoals, addGoal, updateGoal, deleteGoal, getProgress,
+      myGoals, addGoal, updateGoal, deleteGoal, getProgress, addGoalRecord, getPinType,
       discoverableGoals, togetherGroups, canJoin, joinGoal, leaveGroup,
     }}>
       {children}
