@@ -1,14 +1,11 @@
 import { Outlet } from "react-router-dom";
 
-import Header from "./Header";
 import Sidebar from "./Sidebar";
 import styles from "./MainLayout.module.css";
 
 function MainLayout() {
   return (
     <div className={styles.mainLayout}>
-      <Header />
-
       <div className={styles.layoutBody}>
         <Sidebar />
 

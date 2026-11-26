@@ -57,8 +57,7 @@
 }
 
 .title {
-  flex: 1;
-  min-width: 0;
+  min-width: 0; /* 2026-11-26 제목 바로 옆에 👥 함께 (할 일 카테고리 칩처럼) */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -67,6 +66,7 @@
 
 .amount {
   flex-shrink: 0;
+  margin-left: auto; /* 진행량은 오른쪽 끝 */
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }

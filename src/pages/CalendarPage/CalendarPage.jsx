@@ -48,7 +48,7 @@ function toCalendarTodo(todo) {
   return {
     id: `todo-${todo.id}`, // 일정 id(1, 2, 3)와 안 겹치게
     title: todo.title,
-    start: isTimed ? `${todo.dueDate}T${todo.scheduledTime}:00` : (todo.startDate ?? todo.dueDate), // 기간 할 일은 시작일부터
+    start: isTimed ? `${todo.dueDate}T${todo.scheduledTime}:00` : todo.dueDate, // 2026-11-26 기간 할 일도 마감일 칸에만 (긴 막대가 다른 칸을 가려서)
     end: isTimed ? undefined : nextDay(todo.dueDate), // 종일은 마감 다음 날 0시까지 (FullCalendar 방식)
     allDay: !isTimed,
     classNames: [styles.chip, styles[colorKey], styles.todoChip, todo.isCompleted ? styles.done : ""],
