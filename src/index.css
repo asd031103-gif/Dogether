@@ -65,7 +65,6 @@
 
   /* Size */
   --sidebar-width: 200px;
-  --header-height: 88px;
   --button-height: 40px;
   --input-height: 40px;
   --control-height-sm: 32px;
@@ -227,7 +226,6 @@ p {
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 72px;
-    --header-height: 72px;
     --page-padding: 20px;
     --font-size-xl: 24px;
     --font-size-2xl: 30px;

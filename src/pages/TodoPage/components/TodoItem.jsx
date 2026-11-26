@@ -1,6 +1,6 @@
 import { useGoals } from "../../../contexts/goalContext";
 import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
-import { formatDuration, formatMonthDay } from "../../../utils/date";
+import { formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import styles from "./TodoItem.module.css";
 
@@ -49,12 +49,10 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
   const { myGoals } = useGoals();
   const linkedGoal = myGoals.find((goal) => goal.id === todo.goalId);
   // 시각과 예상 시간 중 있는 것만 " · "로 잇는다 → "10:00 · 1시간 30분"
-  // "~11월 25일 · 19:00 시작 · 예상 1시간 30분" (뜻을 글자로 붙여서 숫자만 보고 헷갈리지 않게)
   const duration = formatDuration(todo.allocatedTimeSeconds ?? 0);
-  // 글자를 줄이려고 "시작·예상" 대신 아이콘으로 뜻 표시 (D23): "~11월 25일 · 🕑 19:00 · ⏳ 1시간 30분"
+  // 글자를 줄이려고 "시작·예상" 대신 아이콘으로 뜻 표시 (D23): "🕑 19:00 · ⏳ 1시간 30분"
   // 마우스를 올리면 title로 "시작 시각 / 예상 시간" 글자가 뜬다
   const timeParts = [
-    todo.startDate && { key: "due", title: "마감일", text: `~${formatMonthDay(todo.dueDate, false)}` }, // 기간 할 일만
     todo.scheduledTime && { key: "start", title: "시작 시각", icon: <ClockIcon />, text: todo.scheduledTime },
     duration && { key: "duration", title: "예상 시간", icon: <HourglassIcon />, text: duration },
   ].filter(Boolean);

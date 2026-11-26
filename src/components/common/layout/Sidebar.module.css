@@ -1,15 +1,28 @@
 .sidebar {
   position: sticky;
-  top: var(--header-height);
+  top: 0;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   width: var(--sidebar-width);
-  height: calc(100vh - var(--header-height));
-  height: calc(100dvh - var(--header-height));
+  height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
   background: var(--color-surface);
   border-right: 1px solid var(--color-border);
+}
+
+.logo {
+  margin: 0;
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md) calc(var(--spacing-md) + 12px);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.5px;
+}
+
+.logoAccent {
+  color: var(--color-primary);
 }
 
 .navigation {
@@ -69,6 +82,7 @@
 
 @media (max-width: 768px) {
   .navigation, .bottomArea { padding-inline: var(--spacing-sm); }
+  .logo { padding-inline: 0; text-align: center; font-size: var(--font-size-sm); }
   .navItem, .profileButton { justify-content: center; padding-inline: 0; }
   .navItem, .profileButton { font-size: var(--font-size-xs); }
 }

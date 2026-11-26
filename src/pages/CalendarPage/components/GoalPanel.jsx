@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { formatDate, formatMonthDay, getRemainingDays } from "../../../utils/date";
+import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
 import styles from "./GoalPanel.module.css";
 
 const ACTIVE_LIMIT = 3; // 진행 중인 목표는 3개까지, 더 있으면 "목표 전체 보기"
@@ -44,11 +45,13 @@ export default function GoalPanel() {
   const byEndDate = (a, b) => a.endDate.localeCompare(b.endDate);
 
   const activeGoals = myGoals.filter(isActiveToday);
-  // 주간 목표: 마감이 가장 가까운 것 하나
-  const weeklyGoal = activeGoals.filter((goal) => goal.periodType === "week").toSorted(byEndDate)[0];
+  // 2026-11-26 주간 목표: 홈 카드와 같은 기준 (태규님 homeGoal — 📌 고정 먼저, 없으면 마감 가까운 것)
+  const weeklyGoal = activeGoals
+    .filter((goal) => getHomePinType(goal) === "weekly" && canShowOnHome(goal))
+    .toSorted(compareHomeGoals)[0];
   const weeklyProgress = weeklyGoal ? getProgress(weeklyGoal) : null;
-  // 진행 중인 목표: 주간 말고 나머지(일간·월간·연간·함께하기), 마감 가까운 순
-  const otherGoals = activeGoals.filter((goal) => goal.periodType !== "week").toSorted(byEndDate);
+  // 진행 중인 목표: 위 주간 목표 하나만 빼고 전부 (다른 주간·함께하기 주간 목표도 여기), 마감 가까운 순
+  const otherGoals = activeGoals.filter((goal) => goal !== weeklyGoal).toSorted(byEndDate);
 
   return (
     <>
@@ -62,8 +65,7 @@ export default function GoalPanel() {
           )}
         </div>
         {weeklyGoal ? (
-          // shortcut: 명세는 /goals/:goalId인데 아직 주소가 없어서 /goals로 — 생기면 바꾸기
-          <Link to="/goals" className={styles.linkRow}>
+          <Link to={`/goals/${weeklyGoal.id}`} className={styles.linkRow}>
             <span className={styles.title}>{weeklyGoal.title}</span>
             <span className={styles.amount}>
               {Math.round(weeklyProgress.progressRate)}% · {round1(weeklyProgress.currentAmount)}/
@@ -92,7 +94,7 @@ export default function GoalPanel() {
               const progress = getProgress(goal);
               return (
                 <li key={goal.id}>
-                  <Link to="/goals" className={styles.linkRow}>
+                  <Link to={`/goals/${goal.id}`} className={styles.linkRow}>
                     <span className={styles.title}>{goal.title}</span>
                     {isTogether(goal) && <span className={styles.together}>👥 함께</span>}
                     <span className={styles.amount}>
