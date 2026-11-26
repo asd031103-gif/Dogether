@@ -26,7 +26,7 @@ test("prevents duplicate and expired joins and exposes progress only to particip
   assert.deepEqual(getTogetherGroups([source, member], pending, 102, getProgress), []);
   assert.deepEqual(getTogetherGroups([member], accepted, 102, getProgress), []);
   assert.deepEqual(getTogetherGroups([source, member], accepted, 102, getProgress)[0].participants, [
-    { goalId: "source", userId: 101, progressRate: 25 },
-    { goalId: "member", userId: 102, progressRate: 75 },
+    { goalId: "source", userId: 101, displayName: "사용자 A", progressRate: 25 },
+    { goalId: "member", userId: 102, displayName: "사용자 B", progressRate: 75 },
   ]);
 });

@@ -8,12 +8,15 @@ import { mockGoals } from "../data/goalMockData";
 import { calculateGoalProgress } from "../utils/goalProgress";
 import { getTimerRecordSnapshot, subscribeToTimerRecords } from "../utils/timerRecords";
 
-const GOALS_KEY = "dogether-goals";
+import { GOALS_KEY, nextGoalId } from "../utils/goalStorage";
+import { updateGoalForOwner } from "../utils/homeGoal";
 
 function loadGoals() {
   try {
     const stored = JSON.parse(localStorage.getItem(GOALS_KEY));
-    if (Array.isArray(stored)) return stored;
+    if (Array.isArray(stored)) {
+      return stored.map((goal) => ({ ...goal, isShownOnHome: goal.isShownOnHome === true }));
+    }
   } catch {
     // 손상된 저장값은 예시 목표로 복구한다.
   }
@@ -32,23 +35,21 @@ export default function GoalProvider({ children }) {
   }, [goals]);
 
   function addGoal(input) {
-    const goal = { ...input, id: crypto.randomUUID(), userId: currentUserId, togetherGroupId: null };
-    setGoals((previous) => [...previous, goal]);
+    setGoals((previous) => [...previous, {
+      ...input, id: nextGoalId(previous, allTodos), userId: currentUserId,
+      togetherGroupId: null, isShownOnHome: false,
+    }]);
   }
 
   function updateGoal(id, input) {
-    setGoals((previous) => previous.map((goal) =>
-      goal.id === id && goal.userId === currentUserId
-        ? { ...goal, ...input, id: goal.id, userId: goal.userId, togetherGroupId: goal.togetherGroupId }
-        : goal
-    ));
+    setGoals((previous) => updateGoalForOwner(previous, id, currentUserId, input));
   }
 
   function deleteGoal(id) {
     setGoals((previous) => {
       if (!previous.some((goal) => goal.id === id && goal.userId === currentUserId)) return previous;
       return previous.filter((goal) => goal.id !== id).map((goal) =>
-        goal.togetherGroupId === id ? { ...goal, togetherGroupId: null } : goal
+        goal.togetherGroupId === id ? { ...goal, togetherGroupId: null, isShownOnHome: false } : goal
       );
     });
   }
@@ -59,12 +60,14 @@ export default function GoalProvider({ children }) {
   const canJoin = (goal) => canJoinGoal(goal, currentUserId, goals, friendships, formatDate());
 
   function joinGoal(sourceId) {
-    const id = crypto.randomUUID();
     const today = formatDate();
     setGoals((previous) => {
       const source = previous.find((goal) => goal.id === sourceId);
       if (!source || !canJoinGoal(source, currentUserId, previous, friendships, today)) return previous;
-      const memberGoal = { ...source, id, userId: currentUserId, visibility: "private", togetherGroupId: source.id };
+      const memberGoal = {
+        ...source, id: nextGoalId(previous, allTodos), userId: currentUserId,
+        visibility: "private", togetherGroupId: source.id, isShownOnHome: false,
+      };
       return [...previous, memberGoal];
     });
   }
@@ -72,7 +75,7 @@ export default function GoalProvider({ children }) {
   function leaveGroup(groupId) {
     setGoals((previous) => previous.map((goal) =>
       goal.togetherGroupId === groupId && goal.userId === currentUserId
-        ? { ...goal, togetherGroupId: null }
+        ? { ...goal, togetherGroupId: null, isShownOnHome: false }
         : goal
     ));
   }

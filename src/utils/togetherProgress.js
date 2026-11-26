@@ -1,3 +1,5 @@
+import { mockUsers } from "../data/socialMockData.js";
+
 export function canDiscoverGoal(goal, viewerId, friendships) {
   if (goal.userId === viewerId || goal.togetherGroupId != null) return false;
   if (goal.visibility === "public") return true;
@@ -26,7 +28,11 @@ export function getTogetherGroups(goals, friendships, viewerId, getProgress) {
     return [{
       id: source.id,
       goal: source,
-      participants: participants.map((goal) => ({ ...getProgress(goal), userId: goal.userId })),
+      participants: participants.map((goal) => ({
+        ...getProgress(goal),
+        userId: goal.userId,
+        displayName: mockUsers.find((user) => user.id === goal.userId)?.displayName ?? "사용자",
+      })),
     }];
   });
 }

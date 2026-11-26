@@ -1,33 +1,27 @@
 import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { useSocial } from "../../../contexts/socialContext";
-import { mockUsers } from "../../../data/socialMockData";
 import { getRemainingDays } from "../../../utils/date";
+import { compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TogetherGoalCard.module.css";
-
-// shortcut: 태규님 togetherProgress·useCurrentUser가 아직 없어서 명세 모양 그대로 임시 데이터 (Q5·Q10), 받으면 아래 세 개를 교체
-const CURRENT_USER_ID = 101;
-const myGoal = { id: 3, title: "한 달 책 12권 읽기", unit: "권", endDate: "2026-11-30" };
-const togetherProgress = {
-  togetherGroupId: 1,
-  participants: [
-    { userId: 101, goalId: 3, displayName: "유빈", currentAmount: 7, targetAmount: 12, progressRate: 58.3 },
-    { userId: 102, goalId: 4, displayName: "창호", currentAmount: 9, targetAmount: 12, progressRate: 75 },
-    { userId: 103, goalId: 5, displayName: "태규", currentAmount: 4, targetAmount: 12, progressRate: 33.3 },
-  ],
-};
 
 export default function TogetherGoalCard() {
   const { currentUserId } = useSocial();
   const { togetherGroups, myGoals } = useGoals();
-  const group = togetherGroups.find(({ goal }) => getRemainingDays(goal.endDate) >= 0);
-  const participants = group?.participants ?? [];
-  const me = participants.find((person) => person.userId === currentUserId);
-  const myGoal = myGoals.find((goal) => goal.id === me?.goalId);
+  const selection = togetherGroups.flatMap((group) => {
+    const me = group.participants.find((person) => person.userId === currentUserId);
+    const goal = myGoals.find((item) => item.id === me?.goalId);
+    return goal && getRemainingDays(group.goal.endDate) >= 0 && getRemainingDays(goal.endDate) >= 0
+      ? [{ goal, me, participants: group.participants }]
+      : [];
+  }).toSorted((a, b) => compareHomeGoals(
+    { ...a.goal, isShownOnHome: getHomePinType(a.goal) === "together" && a.goal.isShownOnHome },
+    { ...b.goal, isShownOnHome: getHomePinType(b.goal) === "together" && b.goal.isShownOnHome },
+  ))[0];
 
   // 참여 중인 그룹이 없거나, 그룹에 내가 없으면
-  if (!myGoal) {
+  if (!selection) {
     return (
       <section className={`${cardStyles.card} ${styles.together}`}>
         <h2 className={styles.label}>함께하는 목표</h2>
@@ -38,9 +32,10 @@ export default function TogetherGoalCard() {
   }
 
   // 진행률 높은 순 (동점 기준은 협의 예정), 원본은 그대로 두고 복사본을 정렬
-  const ranked = [...participants].sort((a, b) => b.progressRate - a.progressRate);
+  const { goal: myGoal, me, participants } = selection;
+  const ranked = participants.toSorted((a, b) => b.progressRate - a.progressRate);
   const remainingDays = getRemainingDays(myGoal.endDate);
-  const remainingAmount = me.targetAmount - me.currentAmount;
+  const remainingAmount = Number(Math.max(0, me.targetAmount - me.currentAmount).toFixed(2));
   const myRank = ranked.indexOf(me) + 1;
   // 단상 순서: 2등 · 1등 · 3등 (가운데가 가장 높음). 3명이 안 되면 있는 사람만
   const podium = [ranked[1], ranked[0], ranked[2]]
@@ -70,7 +65,7 @@ export default function TogetherGoalCard() {
       {/* 단상: 상위 3명만 (그룹 인원이 늘어도 모양 그대로) — 위에 이름·퍼센트, 아래 순위 받침 */}
       <ol className={styles.podium} aria-label="순위">
         {podium.map(({ person, rank }) => {
-          const isMe = person.userId === CURRENT_USER_ID;
+          const isMe = person.userId === currentUserId;
           return (
             <li key={person.userId} className={`${styles.place} ${styles[`rank${rank}`]}`}>
               <span className={`${styles.name} ${isMe ? styles.meName : ""}`}>
@@ -94,6 +89,7 @@ export default function TogetherGoalCard() {
       )}
 
       <div className={styles.footer}>
+        <Link to={`/goals/${myGoal.id}`} className={styles.link}>목표 상세</Link>
         <Link to="/socials" className={styles.link}>같이하기 보기</Link>
       </div>
     </section>

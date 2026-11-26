@@ -1,15 +1,19 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import Button from "../../../components/common/ui/Button";
 import styles from "../../GoalSocial.module.css";
 
 const GoalForm = ({ onSubmit, initialData = null }) => {
+  const { state } = useLocation();
+  const requestedPeriod = ["day", "week", "month", "year"].includes(state?.periodType)
+    ? state.periodType : "year";
   const [formData, setFormData] = useState(() => ({
   title: initialData?.title ?? "",
   description: initialData?.description ?? "",
   type: initialData?.type ?? "quantity",
   targetAmount: initialData?.targetAmount ?? "",
   unit: initialData?.unit ?? "",
-  periodType: initialData?.periodType ?? "year",
+  periodType: initialData?.periodType ?? requestedPeriod,
   startDate: initialData?.startDate ?? "",
   endDate: initialData?.endDate ?? "",
   visibility: initialData?.visibility ?? "private",
