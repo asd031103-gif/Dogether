@@ -2,7 +2,7 @@
 .together {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md); /* 2026-11-26 줄 사이를 조금 넓혀 카드를 살짝 길게 */
 }
 
 .header {
@@ -146,6 +146,7 @@
 .footer {
   display: flex;
   justify-content: flex-end;
+  gap: var(--spacing-md); /* 2026-11-26 링크 두 개 사이 띄우기 */
   margin-top: var(--spacing-md);
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-border);
@@ -156,6 +157,11 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-primary);
   text-decoration: none;
+}
+
+/* 빈 카드 링크도 오른쪽 (홈 카드 링크 통일) */
+.emptyLink {
+  align-self: flex-end;
 }
 
 /* 58"%" — %만 작고 회색 */
