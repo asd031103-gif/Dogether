@@ -35,9 +35,8 @@
   flex-direction: column;
 }
 
-/* 목표 줄: [✓] 제목 ······ 2 / 2시간 */
-.row,
-.weeklyRow {
+/* 목표 줄: 제목 ······ 2 / 6권 · D-30 */
+.linkRow {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
@@ -47,13 +46,13 @@
   color: var(--color-text);
 }
 
-/* 주간 목표 줄만 링크: 밑줄 없이, 올리면 배경 (일정 줄과 같은 느낌) */
-.weeklyRow {
+/* 목표 줄은 링크: 밑줄 없이, 올리면 배경 (일정 줄과 같은 느낌) */
+.linkRow {
   text-decoration: none;
   transition: background var(--transition-fast);
 }
 
-.weeklyRow:hover {
+.linkRow:hover {
   background: var(--color-section-bg);
 }
 
@@ -72,21 +71,23 @@
   font-size: var(--font-size-sm);
 }
 
-/* ○ 진행 중 / ✓ 달성 */
-.mark,
-.done {
+/* 함께하기 목표 표시 */
+.together {
   flex-shrink: 0;
-  width: var(--spacing-lg);
-  text-align: center;
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
 }
 
-.mark {
-  color: var(--color-text-secondary);
-}
-
-.done {
-  color: var(--color-success);
-  font-weight: var(--font-weight-bold);
+/* 머리 오른쪽 "목표 전체 보기 →" */
+.more {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
 }
 
 /* 진행 막대: 홈 주간 목표 카드(WeeklyGoalCard)와 같은 모양 */

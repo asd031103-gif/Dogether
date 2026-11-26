@@ -280,3 +280,31 @@
 .compact .main { grid-column: 2; grid-row: 1; }
 .compact .priority { grid-column: 3; grid-row: 1; }
 .compact .time { grid-column: 2; grid-row: 2; justify-self: start; }
+
+/* 연결 목표 칩: 카테고리 칩 옆 회색 (🚩 목표 이름, 길면 …) */
+.goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  max-width: 50%;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-disabled-background);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.goalIcon {
+  flex-shrink: 0;
+  width: var(--font-size-xs);
+  height: var(--font-size-xs);
+}
+
+.goalTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

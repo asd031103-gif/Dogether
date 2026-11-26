@@ -1,4 +1,5 @@
 import Modal from "../../../components/common/ui/Modal";
+import { useGoals } from "../../../contexts/goalContext";
 import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
 import { formatDateWithWeekday, formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
@@ -15,6 +16,8 @@ export default function TodoDetailModal({
 }) {
   // 카테고리가 없으면 "기타"로 보여 준다 (저장값 categoryId는 null 그대로)
   const shownCategory = categoryName ?? "기타";
+  const { myGoals } = useGoals();
+  const linkedGoal = myGoals.find((goal) => goal.id === todo.goalId);
   const fadedClass = todo.isCompleted ? styles.faded : ""; // 완료면 칩·뱃지 흐리게
 
   const categoryChip = (
@@ -62,6 +65,16 @@ export default function TodoDetailModal({
           <dt><InfoIcon name="category" className={styles.icon} />카테고리</dt>
           <dd>{categoryChip}</dd>
         </div>
+        {/* 연결 목표: 수량형이면 이 할 일로 채우는 양까지 ("ㅇㅇ · 2권 기여") */}
+        {linkedGoal && (
+          <div className={styles.row}>
+            <dt><InfoIcon name="goal" className={styles.icon} />연결 목표</dt>
+            <dd>
+              {linkedGoal.title}
+              {linkedGoal.type === "quantity" && ` · ${todo.goalAmount ?? 1}${linkedGoal.unit} 기여`}
+            </dd>
+          </div>
+        )}
         <div className={styles.row}>
           <dt><InfoIcon name="status" className={styles.icon} />진행 상태</dt>
           <dd className={styles.status}>
