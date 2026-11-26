@@ -19,7 +19,6 @@ const priorityOptions = [
 ];
 
 // todo를 받으면 "수정", 안 받으면 "추가"
-// shortcut: 목표 연결(goalId) 선택은 태규님 목표 데이터 연동 때 추가 (6단계)
 // date: 추가할 때 처음 채울 날짜 (캘린더 패널 = 선택한 날). 안 넘기면 오늘 (홈)
 // kindTabs: 창 맨 위에 꽂을 것 (캘린더 머리 ⊕ 추가의 [일정 | 할 일] 탭). 홈은 안 넘겨서 그대로
 export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
@@ -29,6 +28,10 @@ export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
   const [goalId, setGoalId] = useState(String(todo?.goalId ?? ""));
   const [goalAmount, setGoalAmount] = useState(todo?.goalAmount ?? 1);
   const selectedGoal = myGoals.find((goal) => String(goal.id) === goalId);
+  const goalOptions = [
+    { value: "", label: "선택 안 함" },
+    ...myGoals.map((goal) => ({ value: String(goal.id), label: goal.title })),
+  ];
   const isEdit = Boolean(todo);
 
   const [title, setTitle] = useState(todo?.title ?? "");
@@ -286,6 +289,31 @@ export default function TodoFormModal({ todo, onClose, date, kindTabs }) {
                 </Button>
               </div>
             </div>
+          )}
+
+          {/* 연결 목표 (태규님 11/22 기능, 11/25 머지 때 빠져서 다시 붙임). 진행도는 연결한 할 일로 계산된다 */}
+          <label className={styles.row}>
+            <span className={styles.label}>
+              <InfoIcon name="goal" className={styles.icon} />
+              연결 목표
+            </span>
+            <Select options={goalOptions} value={selectedGoal ? goalId : ""} onChange={setGoalId} />
+          </label>
+
+          {/* 수량형 목표(예: 책 12권)는 이 할 일로 얼마나 채우는지 */}
+          {selectedGoal?.type === "quantity" && (
+            <label className={styles.row}>
+              <span className={styles.label}>기여량 ({selectedGoal.unit})</span>
+              <input
+                className={styles.input}
+                type="number"
+                min="0.01"
+                step="any"
+                required
+                value={goalAmount}
+                onChange={(event) => setGoalAmount(event.target.value)}
+              />
+            </label>
           )}
 
           <label className={`${styles.row} ${styles.topAligned}`}>

@@ -1,3 +1,4 @@
+import { useGoals } from "../../../contexts/goalContext";
 import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
 import { formatDuration, formatMonthDay } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
@@ -44,6 +45,9 @@ function PlayIcon() {
 export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStartTimer, isCompact = false }) {
   // 카테고리가 없으면 "기타"로 보여 준다 (저장값 categoryId는 null 그대로)
   const shownCategory = categoryName ?? "기타";
+  // 연결한 목표 (todo.goalId로 내 목표에서 찾기, 없으면 칩 안 보임)
+  const { myGoals } = useGoals();
+  const linkedGoal = myGoals.find((goal) => goal.id === todo.goalId);
   // 시각과 예상 시간 중 있는 것만 " · "로 잇는다 → "10:00 · 1시간 30분"
   // "~11월 25일 · 19:00 시작 · 예상 1시간 30분" (뜻을 글자로 붙여서 숫자만 보고 헷갈리지 않게)
   const duration = formatDuration(todo.allocatedTimeSeconds ?? 0);
@@ -86,6 +90,12 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
           {todo.title}
         </button>
         <span className={`${styles.category} ${styles[categoryKey]}`}>{shownCategory}</span>
+        {linkedGoal && (
+          <span className={styles.goal} title={`연결 목표: ${linkedGoal.title}`}>
+            <InfoIcon name="goal" className={styles.goalIcon} />
+            <span className={styles.goalTitle}>{linkedGoal.title}</span>
+          </span>
+        )}
         {/* 메모가 있으면 회색 메모 아이콘만 (상세 창 메모 아이콘과 같은 그림, 마우스 올리면 내용) */}
         {todo.memo && (
           <span className={styles.memoIcon} title={todo.memo} role="img" aria-label="메모 있음">
