@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GOALS_KEY, TODOS_KEY, migrateStoredGoalIds, nextGoalId } from "../src/utils/goalStorage.js";
-import { canShowOnHome, compareHomeGoals, updateGoalForOwner } from "../src/utils/homeGoal.js";
+import { canShowOnHome, clearChangedHomePins, compareHomeGoals, getHomePinType, updateGoalForOwner } from "../src/utils/homeGoal.js";
 
 test("goal ID migration keeps Todo and group links and can resume after a failed write", () => {
   const data = new Map([
@@ -55,6 +55,24 @@ test("unpinning a replacement does not make the displaced goal reappear", () => 
   const replaced = updateGoalForOwner([first, second], 2, 101, { isShownOnHome: true });
   const unpinned = updateGoalForOwner(replaced, 2, 101, { isShownOnHome: false });
   assert.deepEqual(unpinned.filter(canShowOnHome), []);
+});
+
+test("a source goal and its member goal both count as together for home pins", () => {
+  const source = { id: 1, userId: 101, periodType: "week", isShownOnHome: true };
+  const weekly = { id: 2, userId: 101, periodType: "week" };
+  const participation = { id: 3, userId: 101, togetherGroupId: 5, isShownOnHome: true };
+  const member = { id: 4, userId: 102, periodType: "week", togetherGroupId: 1, isShownOnHome: true };
+  const previous = [source, weekly, participation];
+  const joined = clearChangedHomePins(previous, [...previous, member]);
+  assert.equal(getHomePinType(source, previous), "weekly");
+  assert.equal(getHomePinType(source, joined), "together");
+  assert.equal(getHomePinType(member, joined), "together");
+  assert.equal(joined[0].isShownOnHome, false);
+  const pinned = updateGoalForOwner(joined, 1, 101, { isShownOnHome: true });
+  assert.equal(pinned[0].isShownOnHome, true);
+  assert.equal(pinned[2].isShownOnHome, false);
+  assert.equal(pinned[3].isShownOnHome, true);
+  assert.equal(getHomePinType(source, pinned.slice(0, 3)), "weekly");
 });
 
 test("explicitly unpinned goals stay out of home fallback until pinned again", () => {

@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useGoals } from "../../contexts/goalContext";
-import { useTodos } from "../../contexts/todoContext";
 import { formatDate } from "../../utils/date";
 import Button from "../../components/common/ui/Button";
 import GoalCard from "./components/GoalCard";
 import styles from "../GoalSocial.module.css";
 
 function GoalRecordForm({ goal, today }) {
-  const { addTodo } = useTodos();
+  const { addGoalRecord } = useGoals();
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
   const canRecord = today >= goal.startDate && today <= goal.endDate;
@@ -17,13 +16,10 @@ function GoalRecordForm({ goal, today }) {
     event.preventDefault();
     const contribution = Number(amount);
     if (!canRecord || !Number.isFinite(contribution) || contribution <= 0) return;
-    addTodo({
-      title: `${goal.title} · ${contribution}${goal.unit}`,
-      dueDate: today,
-      goalId: goal.id,
-      goalAmount: contribution,
-      isCompleted: true,
-    });
+    if (!addGoalRecord(goal.id, contribution)) {
+      setMessage("기록을 저장하지 못했어요. 다시 시도해 주세요");
+      return;
+    }
     setAmount("");
     setMessage(`${contribution}${goal.unit}을 기록했어요.`);
   }

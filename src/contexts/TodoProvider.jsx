@@ -74,8 +74,6 @@ export default function TodoProvider({ children }) {
 
   function addTodo(todoInput) {
     if (!todoInput.title?.trim()) return; // 제목 없으면 추가하지 않음
-    const createdAt = formatDateTime();
-    const isCompleted = todoInput.isCompleted === true;
 
     const newTodo = {
       userId: currentUserId,
@@ -85,9 +83,9 @@ export default function TodoProvider({ children }) {
       allocatedTimeSeconds: 0,
       ...todoInput,
       id: nextId,
-      isCompleted,
-      createdAt,
-      completedAt: isCompleted ? createdAt : null,
+      isCompleted: false,
+      createdAt: formatDateTime(),
+      completedAt: null,
     };
 
     setTodos((prev) => [...prev, newTodo]);

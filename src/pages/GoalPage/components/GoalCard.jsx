@@ -1,6 +1,5 @@
 import Button from "../../../components/common/ui/Button";
 import { Link } from "react-router-dom";
-import { getHomePinType } from "../../../utils/homeGoal";
 import styles from "../../GoalSocial.module.css";
 
 const visibilityLabels = { public: "전체 공개", friends: "친구 공개", private: "비공개" };
@@ -29,7 +28,7 @@ export default function GoalCard({ goal, progress, onDelete, onEdit, onTogglePin
         value={progress.progressRate} max="100" />
       {(onEdit || onDelete || onTogglePin) && (
         <div className={styles.actions}>
-          {onTogglePin && getHomePinType(goal) && (
+          {onTogglePin && (
             <Button variant="secondary" aria-pressed={goal.isShownOnHome === true} onClick={onTogglePin}>
               {goal.isShownOnHome ? "📌 홈 고정 해제" : "📌 홈 고정"}
             </Button>

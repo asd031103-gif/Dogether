@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { getRemainingDays, getWeekDates } from "../../../utils/date";
-import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
+import { canShowOnHome, compareHomeGoals } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 
 export default function WeeklyGoalCard() {
-  const { myGoals, getProgress } = useGoals();
+  const { myGoals, getProgress, getPinType } = useGoals();
   const week = getWeekDates();
   const period = { startDate: week[0], endDate: week[6] };
-  const goal = myGoals.filter((item) => canShowOnHome(item) && getHomePinType(item) === "weekly" &&
+  const goal = myGoals.filter((item) => canShowOnHome(item) && getPinType(item) === "weekly" &&
     item.startDate <= period.endDate && item.endDate >= period.startDate)
     .toSorted(compareHomeGoals)[0];
 
