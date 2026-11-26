@@ -4,9 +4,9 @@ import { useSocial } from "./socialContext";
 import { initialTodos, initialCategories } from "../data/todoData";
 import { formatDateTime } from "../utils/date";
 import { recordVisit } from "../utils/visitDays";
+import { TODOS_KEY } from "../utils/goalStorage";
 
 // 팀원들(goal, social)과 같은 "dogether-..." 이름 규칙
-const TODOS_KEY = "dogether-todos";
 const NEXT_ID_KEY = "dogether-todo-next-id";
 const CATEGORIES_KEY = "dogether-categories";
 
@@ -74,6 +74,8 @@ export default function TodoProvider({ children }) {
 
   function addTodo(todoInput) {
     if (!todoInput.title?.trim()) return; // 제목 없으면 추가하지 않음
+    const createdAt = formatDateTime();
+    const isCompleted = todoInput.isCompleted === true;
 
     const newTodo = {
       userId: currentUserId,
@@ -83,9 +85,9 @@ export default function TodoProvider({ children }) {
       allocatedTimeSeconds: 0,
       ...todoInput,
       id: nextId,
-      isCompleted: false,
-      createdAt: formatDateTime(),
-      completedAt: null,
+      isCompleted,
+      createdAt,
+      completedAt: isCompleted ? createdAt : null,
     };
 
     setTodos((prev) => [...prev, newTodo]);

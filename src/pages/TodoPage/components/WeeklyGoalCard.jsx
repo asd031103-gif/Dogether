@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom";
-import { loadGoals } from "../../../utils/loadGoals";
-import {
-  mockTodos,
-  mockGoalContributions,
-  mockTimeRecords,
-} from "../../../data/goalTestData";
-import { calculateGoalProgress } from "../../../utils/goalProgress";
-import {getWeekDates} from "../../../utils/date"
-import { useGoals } from "../../../contexts/goalContext"
-import { getRemainingDays } from "../../../utils/date";
+import { useGoals } from "../../../contexts/goalContext";
+import { getRemainingDays, getWeekDates } from "../../../utils/date";
+import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 
@@ -16,15 +9,16 @@ export default function WeeklyGoalCard() {
   const { myGoals, getProgress } = useGoals();
   const week = getWeekDates();
   const period = { startDate: week[0], endDate: week[6] };
-  const goal = myGoals.find((item) => item.periodType === "week" &&
-    item.startDate <= period.endDate && item.endDate >= period.startDate);
+  const goal = myGoals.filter((item) => canShowOnHome(item) && getHomePinType(item) === "weekly" &&
+    item.startDate <= period.endDate && item.endDate >= period.startDate)
+    .toSorted(compareHomeGoals)[0];
 
   if (!goal) {
     return (
       <section className={`${cardStyles.card} ${styles.weekly}`}>
         <h2 className={styles.label}>주간 목표</h2>
         <p className={styles.empty}>이번 주 목표가 아직 없어요.</p>
-        <Link to="/goals" className={styles.link}>목표 만들기</Link>
+        <Link to="/goals" state={{ periodType: "week" }} className={styles.link}>목표 만들기</Link>
       </section>
     );
   }
@@ -50,6 +44,7 @@ export default function WeeklyGoalCard() {
       <div className={styles.bar}>
         <div className={styles.fill} style={{ width: `${percent}%` }} />
       </div>
+      <Link to={`/goals/${goal.id}`} className={styles.link}>{goal.title} 상세 보기</Link>
     </section>
   );
 }
