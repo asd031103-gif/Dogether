@@ -40,11 +40,21 @@ test("pinning replaces the same user's pin of the same kind only", () => {
   ];
   let updated = updateGoalForOwner(goals, 2, 101, { isShownOnHome: true });
   assert.deepEqual(updated.slice(0, 4).map(({ isShownOnHome }) => isShownOnHome), [false, true, true, true]);
+  assert.equal(canShowOnHome(updated[0]), false);
   assert.equal(updated.slice(0, 2).toSorted(compareHomeGoals)[0].id, 2);
   updated = updateGoalForOwner(updated, 5, 101, { isShownOnHome: true });
   assert.equal(updated[2].isShownOnHome, false);
+  assert.equal(canShowOnHome(updated[2]), false);
   assert.equal(updated[4].isShownOnHome, true);
   assert.equal(updateGoalForOwner(updated, 4, 101, { isShownOnHome: false }), updated);
+});
+
+test("unpinning a replacement does not make the displaced goal reappear", () => {
+  const first = { id: 1, userId: 101, periodType: "week", isShownOnHome: true };
+  const second = { ...first, id: 2, isShownOnHome: false };
+  const replaced = updateGoalForOwner([first, second], 2, 101, { isShownOnHome: true });
+  const unpinned = updateGoalForOwner(replaced, 2, 101, { isShownOnHome: false });
+  assert.deepEqual(unpinned.filter(canShowOnHome), []);
 });
 
 test("explicitly unpinned goals stay out of home fallback until pinned again", () => {

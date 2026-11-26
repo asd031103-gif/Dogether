@@ -22,7 +22,7 @@ export function updateGoalForOwner(goals, id, userId, changes) {
     if (item === goal) return updated;
     if (updated.isShownOnHome && item.userId === userId &&
       item.isShownOnHome && getHomePinType(item) === pinType) {
-      return { ...item, isShownOnHome: false };
+      return { ...item, isShownOnHome: false, isHiddenOnHome: true };
     }
     return item;
   });
