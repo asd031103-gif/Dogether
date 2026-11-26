@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { useSocial } from "../../../contexts/socialContext";
 import { getRemainingDays } from "../../../utils/date";
-import { compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
+import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TogetherGoalCard.module.css";
 
@@ -12,7 +12,8 @@ export default function TogetherGoalCard() {
   const selection = togetherGroups.flatMap((group) => {
     const me = group.participants.find((person) => person.userId === currentUserId);
     const goal = myGoals.find((item) => item.id === me?.goalId);
-    return goal && getRemainingDays(group.goal.endDate) >= 0 && getRemainingDays(goal.endDate) >= 0
+    return goal && canShowOnHome(goal)
+      && getRemainingDays(group.goal.endDate) >= 0 && getRemainingDays(goal.endDate) >= 0
       ? [{ goal, me, participants: group.participants }]
       : [];
   }).toSorted((a, b) => compareHomeGoals(

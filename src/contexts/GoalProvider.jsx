@@ -37,7 +37,7 @@ export default function GoalProvider({ children }) {
   function addGoal(input) {
     setGoals((previous) => [...previous, {
       ...input, id: nextGoalId(previous, allTodos), userId: currentUserId,
-      togetherGroupId: null, isShownOnHome: false,
+      togetherGroupId: null, isShownOnHome: false, isHiddenOnHome: false,
     }]);
   }
 
@@ -49,7 +49,9 @@ export default function GoalProvider({ children }) {
     setGoals((previous) => {
       if (!previous.some((goal) => goal.id === id && goal.userId === currentUserId)) return previous;
       return previous.filter((goal) => goal.id !== id).map((goal) =>
-        goal.togetherGroupId === id ? { ...goal, togetherGroupId: null, isShownOnHome: false } : goal
+        goal.togetherGroupId === id
+          ? { ...goal, togetherGroupId: null, isShownOnHome: false, isHiddenOnHome: false }
+          : goal
       );
     });
   }
@@ -66,7 +68,7 @@ export default function GoalProvider({ children }) {
       if (!source || !canJoinGoal(source, currentUserId, previous, friendships, today)) return previous;
       const memberGoal = {
         ...source, id: nextGoalId(previous, allTodos), userId: currentUserId,
-        visibility: "private", togetherGroupId: source.id, isShownOnHome: false,
+        visibility: "private", togetherGroupId: source.id, isShownOnHome: false, isHiddenOnHome: false,
       };
       return [...previous, memberGoal];
     });
@@ -75,7 +77,7 @@ export default function GoalProvider({ children }) {
   function leaveGroup(groupId) {
     setGoals((previous) => previous.map((goal) =>
       goal.togetherGroupId === groupId && goal.userId === currentUserId
-        ? { ...goal, togetherGroupId: null, isShownOnHome: false }
+        ? { ...goal, togetherGroupId: null, isShownOnHome: false, isHiddenOnHome: false }
         : goal
     ));
   }

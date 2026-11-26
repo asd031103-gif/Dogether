@@ -12,6 +12,11 @@ export function updateGoalForOwner(goals, id, userId, changes) {
   updated.isShownOnHome = pinType !== null && (
     changes.isShownOnHome ?? (pinType === getHomePinType(goal) && goal.isShownOnHome === true)
   ) === true;
+  if (typeof changes.isShownOnHome === "boolean" && pinType !== null) {
+    updated.isHiddenOnHome = !changes.isShownOnHome;
+  } else if (pinType !== getHomePinType(goal)) {
+    updated.isHiddenOnHome = false;
+  }
 
   return goals.map((item) => {
     if (item === goal) return updated;
@@ -21,6 +26,10 @@ export function updateGoalForOwner(goals, id, userId, changes) {
     }
     return item;
   });
+}
+
+export function canShowOnHome(goal) {
+  return goal.isHiddenOnHome !== true;
 }
 
 export function compareHomeGoals(a, b) {

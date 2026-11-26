@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GOALS_KEY, TODOS_KEY, migrateStoredGoalIds, nextGoalId } from "../src/utils/goalStorage.js";
-import { compareHomeGoals, updateGoalForOwner } from "../src/utils/homeGoal.js";
+import { canShowOnHome, compareHomeGoals, updateGoalForOwner } from "../src/utils/homeGoal.js";
 
 test("goal ID migration keeps Todo and group links and can resume after a failed write", () => {
   const data = new Map([
@@ -45,4 +45,16 @@ test("pinning replaces the same user's pin of the same kind only", () => {
   assert.equal(updated[2].isShownOnHome, false);
   assert.equal(updated[4].isShownOnHome, true);
   assert.equal(updateGoalForOwner(updated, 4, 101, { isShownOnHome: false }), updated);
+});
+
+test("explicitly unpinned goals stay out of home fallback until pinned again", () => {
+  const first = { id: 1, userId: 101, periodType: "week", endDate: "2026-12-02", isShownOnHome: true };
+  const second = { ...first, id: 2, endDate: "2026-12-08", isShownOnHome: false };
+  const together = { ...first, id: 3, togetherGroupId: 10 };
+  let goals = updateGoalForOwner([first, second, together], 1, 101, { isShownOnHome: false });
+  assert.deepEqual(goals.filter(canShowOnHome).map(({ id }) => id), [2, 3]);
+  goals = updateGoalForOwner(goals, 3, 101, { isShownOnHome: false });
+  assert.deepEqual(goals.filter(canShowOnHome).map(({ id }) => id), [2]);
+  goals = updateGoalForOwner(goals, 1, 101, { isShownOnHome: true });
+  assert.deepEqual(goals.filter(canShowOnHome).toSorted(compareHomeGoals).map(({ id }) => id), [1, 2]);
 });
