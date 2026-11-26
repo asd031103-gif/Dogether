@@ -1,0 +1,307 @@
+/* ── 등급 ── */
+.grade {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-section-bg);
+}
+
+.gradeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+.gradeName {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.gradeNext,
+.gradeCount,
+.gradeHelp {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.gradeHelp {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bar {
+  height: var(--spacing-xs);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-disabled-background);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--gradient-progress);
+}
+
+/* 시기 줄: 학생 ✓ ─ [대학생 C B B+ A A+] ─ 🔒??? ─ • ─ • (선은 남는 폭을 나눠 가진다) */
+.ladder {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.line {
+  flex: 1;
+  min-width: var(--spacing-xs);
+  height: var(--section-accent-width);
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.linePassed {
+  background: var(--color-primary);
+}
+
+.stageDone {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 지금 시기 알약: 시기 이름 + 세부 5단계 */
+.stageNow {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--spacing-xs) / 2);
+  padding-left: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+}
+
+.stageNowName {
+  margin-right: var(--spacing-xs);
+  color: var(--color-primary-active);
+  font-weight: var(--font-weight-bold);
+}
+
+.step {
+  padding: calc(var(--spacing-xs) / 2) calc(var(--spacing-xs) * 1.5);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+}
+
+.stepDone {
+  color: var(--color-primary);
+}
+
+.stepNow {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 다음 시기: 점선 알약 🔒??? */
+.stageLocked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: calc(var(--spacing-xs) / 2) var(--spacing-sm);
+  border: 1.5px dashed var(--color-reward-secret-icon);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+}
+
+.lock {
+  width: var(--font-size-xs);
+  height: var(--font-size-xs);
+}
+
+.stageDot {
+  flex-shrink: 0;
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-reward-stage-dot);
+}
+
+/* ── 메달 묶음 ── */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.groupIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--reward-group-icon-size);
+  height: var(--reward-group-icon-size);
+  border-radius: var(--radius-full);
+  background: var(--group-bg);
+  color: var(--group-fg);
+}
+
+.groupIcon svg {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}
+
+.todo { --group-bg: var(--color-primary-light); --group-fg: var(--color-primary); }
+.timer { --group-bg: var(--color-reward-timer-inner); --group-fg: var(--color-reward-timer-text); }
+.goal { --group-bg: var(--color-reward-goal-inner); --group-fg: var(--color-reward-goal-text); }
+
+/* 1줄: 칸 이름, 2줄: 메달. 기본 3칸 | 세로선 | 히든 1칸 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1px minmax(0, 1fr);
+  column-gap: var(--spacing-sm);
+  row-gap: var(--spacing-sm);
+}
+
+.basicLabel,
+.hiddenLabel {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.basicLabel span,
+.hiddenLabel span {
+  font-weight: var(--font-weight-regular);
+}
+
+.basicLabel {
+  grid-column: 1 / span 3;
+  color: var(--color-text-secondary);
+}
+
+.hiddenLabel {
+  grid-column: 5;
+  color: var(--color-reward-hidden-text);
+  text-align: center;
+}
+
+/* 칸 이름부터 메달 아래까지 끊기지 않는 세로선 */
+.divider {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  background: var(--color-reward-secret-icon);
+}
+
+.hiddenCell {
+  grid-column: 5;
+  grid-row: 2;
+  display: flex;
+}
+
+.hiddenCell > .card {
+  flex: 1;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding: var(--spacing-sm) var(--spacing-xs);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.earnedCard {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.lockedCard {
+  background: var(--color-section-bg);
+}
+
+.hiddenCard {
+  border: 1px dashed var(--color-reward-hidden-line);
+  background: var(--color-reward-hidden-card);
+}
+
+.secretCard {
+  border: 1px dashed var(--color-reward-secret-line);
+  background: var(--color-reward-secret-card);
+}
+
+/* 받은 히든 칸 오른쪽 위 "히든" */
+.hiddenPill {
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  padding: 0 var(--spacing-xs);
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.name {
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  word-break: keep-all;
+}
+
+.dim {
+  color: var(--color-text-secondary);
+}
+
+.sub {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 창: 공통 모달 패널과 같은 모양, 폭만 넓게 (메달 칸이 세로로 길쭉해지지 않게) */
+.panel {
+  width: min(var(--reward-modal-width), 100%);
+  max-height: calc(100dvh - 2 * var(--spacing-lg));
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-modal);
+}
+
+/* 제목 줄 대신 오른쪽 위 닫기 버튼만 */
+.closeRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--spacing-md) var(--spacing-md) 0;
+  margin-bottom: calc(-1 * var(--spacing-md)); /* 아래 내용과 사이가 벌어지지 않게 */
+}
