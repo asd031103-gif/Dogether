@@ -1,9 +1,6 @@
 import Select from "../../../components/common/ui/Select";
 
-// 카테고리 id 문자열로 리턴
-export function getCategoryStreakKey(categoryId) {
-  return categoryId === null ? "uncategorized" : String(categoryId);
-}
+import { getCategoryStreakKey } from "../../../utils/categoryStreaks";
 
 function CategoryStreakSelector({ items, value, onChange }) {
   const options = items.map((item) => ({

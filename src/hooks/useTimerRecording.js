@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { saveTimerRecord, loadTimerRecords, deleteTimerRecord } from "../utils/timerRecords";
-import { getTodoTimeUsage } from "../utils/timerRecords";
+import { getTodoTimeUsage, getUserTimerRecords } from "../utils/timerRecords";
 import { useTodos } from "../contexts/todoContext";
 import { formatDateTime } from "../utils/date";
 
@@ -10,13 +10,14 @@ export default function useTimerRecording(userId = null) {
   const [recordMessage, setRecordMessage] = useState("");
 
   // 저장된 기록 상태
-  const [{ records, loadError }, setRecordState] = useState(() => {
+  const [{ records: allRecords, loadError }, setRecordState] = useState(() => {
     try {
       return { records: loadTimerRecords(), loadError: false };
     } catch {
       return { records: [], loadError: true };
     }
   });
+  const records = useMemo(() => getUserTimerRecords(allRecords, userId), [allRecords, userId]);
 
   // 이 함수는 AI를 활용하여 생성한 코드입니다.
   // 기록 저장
@@ -27,9 +28,9 @@ export default function useTimerRecording(userId = null) {
     // 저장에 실패해 재시도하더라도 처음 정지한 시각과 측정값을 사용.
     current.record ??= {
       todoId: current.todoId,
-      userId,
+      userId: current.userId,
       startedAt: current.startedAt,
-      endedAt: current.endedAt ?? new Date().toISOString(),
+      endedAt: current.endedAt ?? formatDateTime(),
       durationSeconds: measuredSeconds - current.startSeconds,
     };
 
@@ -60,24 +61,24 @@ export default function useTimerRecording(userId = null) {
         });
       }
 
-      return nextRecords;
+      return getUserTimerRecords(nextRecords, userId);
     } catch {
       setRecordMessage("기록을 저장하지 못했습니다. 다시 시도해 주세요.");
       return null;
     }
   }, [records, todos, updateTodo , userId]);
 
-  const getPendingSeconds = (measuredSeconds) => {
+  const getPendingSeconds = useCallback((measuredSeconds) => {
     const current = segment.current;
     if (current === null) return 0;
     return current.record?.durationSeconds ?? Math.max(measuredSeconds - current.startSeconds, 0);
-  };
+  }, []);
 
 
   // 기록 측정 시작 
   const startSegment = (todoId, measuredSeconds) => {
     const current = segment.current;
-    if (current && current.todoId === todoId && !current.record) {
+    if (current && current.todoId === todoId && current.userId === userId && !current.record) {
       current.endedAt = null;
       return true;
     }
@@ -85,7 +86,8 @@ export default function useTimerRecording(userId = null) {
 
     segment.current = {
       todoId,
-      startedAt: new Date().toISOString(),
+      userId,
+      startedAt: formatDateTime(),
       startSeconds: measuredSeconds,
       endedAt: null,
     };
@@ -94,7 +96,7 @@ export default function useTimerRecording(userId = null) {
 
   const pauseSegment = () => {
     if (segment.current && !segment.current.record) {
-      segment.current.endedAt = new Date().toISOString();
+      segment.current.endedAt = formatDateTime();
     }
   };
 

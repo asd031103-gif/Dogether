@@ -8,7 +8,6 @@ function TimerActivityPanel({
     records,
     todos,
     loadError,
-    recordMessage,
     onTimerCallback,
     onDeleteRecord,
 }) {
@@ -22,7 +21,7 @@ function TimerActivityPanel({
                         type="button"
                         className={`${styles.toggleOption} ${showRecords ? styles.active : ""
                             }`}
-                        aria-pressed={!showRecords}
+                        aria-pressed={showRecords}
                         onClick={() => setShowRecords(true)}
                     >
                         할 일 목록
@@ -32,7 +31,7 @@ function TimerActivityPanel({
                         type="button"
                         className={`${styles.toggleOption} ${!showRecords ? styles.active : ""
                             }`}
-                        aria-pressed={showRecords}
+                        aria-pressed={!showRecords}
                         onClick={() => setShowRecords(false)}
                     >
                         최근 기록
@@ -47,7 +46,6 @@ function TimerActivityPanel({
                         records={records}
                         todos={todos}
                         loadError={loadError}
-                        recordMessage={recordMessage}
                         onDelete={onDeleteRecord}
                     />
                 </div>
