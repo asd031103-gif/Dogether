@@ -101,7 +101,7 @@ function GradeSection({ grade }) {
       <div className={styles.gradeHead}>
         <span className={styles.gradeName}>
           {grade.stageName} · {grade.gradeName}{" "}
-          <span className={styles.gradeNext}>{grade.nextText}{grade.isMax ? "" : " 남음"}</span>
+          <span className={styles.gradeNext}>{grade.nextText}{grade.isMax || grade.isDailyFull ? "" : " 남음"}</span>
         </span>
         <span className={styles.gradeCount}>
           {STAGES.length * 5}단계 중 {grade.level}번째

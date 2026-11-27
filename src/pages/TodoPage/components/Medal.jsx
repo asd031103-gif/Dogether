@@ -49,7 +49,7 @@ export default function Medal({ group, earnedAt, isHidden, badgeText, size = "lg
   else if (isSecret) colorClass = styles.secret;
 
   const icon = isSpecial ? ICONS.calendar : ICONS[group];
-  const mark = isEarned ? String(Number(earnedAt.slice(8, 10))) : "";
+  const mark = "27"; // 히든 달력 숫자는 27로 고정 (설명 예시 "12월 27일"과 맞춤, 2026-11-27)
   const tag = isEarned ? badgeText : "???";
   const tagWidth = 12 + tag.length * 7;
 

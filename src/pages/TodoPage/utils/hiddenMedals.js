@@ -1,6 +1,6 @@
 import { formatDate } from "../../../utils/date";
 
-// 2026-11-26 보상 시스템: 히든 메달 3개 (유빈) — 주제 "날짜와 딱 맞추기", 그림은 금빛 달력 하나
+// 2026-11-26 보상 시스템: 히든 메달 3개 (유빈) — 주제 "날짜와 딱 맞추기" (할 일 = 개수, 타이머 = 길이, 목표 = 마감일), 그림은 금빛 달력 하나
 // id: 191 할 일, 291 타이머, 391 목표
 
 export const hiddenMedals = [
@@ -8,18 +8,20 @@ export const hiddenMedals = [
     id: 191,
     group: "todo",
     isHidden: true,
-    name: "날짜 시각 완료",
-    description: "11월 3일 11시 3분처럼, 날짜와 같은 시각에 할 일 완료",
-    badgeText: "시각",
+    name: "날짜만큼 완료",
+    description: "12월엔 하루 딱 12개 완료",
+    badgeText: "개수",
     isEarned: (data) => {
-      const matched = data.todos.filter((todo) => {
-        if (!todo.isCompleted || !todo.completedAt) return false;
-        const month = Number(todo.completedAt.slice(5, 7));
-        const day = Number(todo.completedAt.slice(8, 10));
-        const hour = Number(todo.completedAt.slice(11, 13));
-        const minute = Number(todo.completedAt.slice(14, 16));
-        return hour === month && minute === day;
-      });
+      // 날짜별 완료 개수를 세서, 그날 개수가 그 달 숫자와 같은 날이 있는지
+      const counts = {};
+      for (let i = 0; i < data.todos.length; i++) {
+        const todo = data.todos[i];
+        if (todo.isCompleted && todo.completedAt) {
+          const day = todo.completedAt.slice(0, 10);
+          counts[day] = (counts[day] || 0) + 1;
+        }
+      }
+      const matched = Object.keys(counts).filter((day) => counts[day] === Number(day.slice(5, 7)));
       return matched.length > 0;
     },
   },
@@ -28,7 +30,7 @@ export const hiddenMedals = [
     group: "timer",
     isHidden: true,
     name: "날짜만큼 집중",
-    description: "11월 3일에 11분 3초처럼, 날짜와 같은 길이로 집중",
+    description: "12월 27일엔 딱 12분 27초 집중",
     badgeText: "기록",
     isEarned: (data) => {
       const matched = data.timerRecords.filter((record) => {
@@ -45,7 +47,7 @@ export const hiddenMedals = [
     group: "goal",
     isHidden: true,
     name: "마감일 딱 달성",
-    description: "목표 마감일 당일에 100% 달성",
+    description: "12월 27일 마감이면 그날 딱 100% 달성",
     badgeText: "D-day",
     isEarned: (data) => {
       const today = formatDate();

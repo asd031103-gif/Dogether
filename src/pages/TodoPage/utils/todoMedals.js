@@ -11,10 +11,11 @@ function getCompletedTodos(todos) {
 
 function getLongestStreak(todos) {
   const days = [];
-  getCompletedTodos(todos).forEach((todo) => {
-    const day = todo.completedAt.slice(0, 10);
+  const completedTodos = getCompletedTodos(todos);
+  for (let i = 0; i < completedTodos.length; i++) {
+    const day = completedTodos[i].completedAt.slice(0, 10);
     if (!days.includes(day)) days.push(day);
-  });
+  }
   days.sort();
 
   let longest = 0;

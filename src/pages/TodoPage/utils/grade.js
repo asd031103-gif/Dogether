@@ -1,4 +1,5 @@
 // 2026-11-26 보상 시스템: 등급 (완료한 할 일 개수, notes/보상 시스템 등급 정리.md)
+import { formatDate } from "../../../utils/date";
 
 export const STAGES = [
   { name: "학생", grades: ["20점", "40점", "60점", "80점", "100점"] },
@@ -17,12 +18,13 @@ function getStepSize(level) {
 
 export function countGradePoints(todos) {
   const countByDay = {};
-  todos.forEach((todo) => {
+  for (let i = 0; i < todos.length; i++) {
+    const todo = todos[i];
     if (todo.isCompleted && todo.completedAt) {
       const day = todo.completedAt.slice(0, 10);
       countByDay[day] = (countByDay[day] || 0) + 1;
     }
-  });
+  }
 
   let total = 0;
   for (const day in countByDay) {
@@ -45,8 +47,15 @@ export function getGrade(todos) {
   const isMax = level === LAST_LEVEL;
   const need = getStepSize(level);
 
+  // 오늘 완료가 하루 한도(10개)를 채우면 더 체크해도 점수가 안 오르니 안내 (2026-11-27)
+  const today = formatDate();
+  const todayCount = todos.filter((todo) => todo.isCompleted && todo.completedAt && todo.completedAt.startsWith(today)).length;
+  const isDailyFull = !isMax && todayCount >= DAILY_LIMIT;
+
   let nextText = "최고 등급이에요";
-  if (!isMax) {
+  if (isDailyFull) {
+    nextText = `오늘 점수 다 모았어요 (${DAILY_LIMIT}/${DAILY_LIMIT})`;
+  } else if (!isMax) {
     const nextName = gradeIndex === 4 ? "다음 시기" : stage.grades[gradeIndex + 1];
     nextText = `${nextName}까지 할 일 ${need - points}개`;
   }
@@ -60,5 +69,6 @@ export function getGrade(todos) {
     progressPercent: isMax ? 100 : Math.round((points / need) * 100),
     nextText,
     isMax,
+    isDailyFull,
   };
 }
