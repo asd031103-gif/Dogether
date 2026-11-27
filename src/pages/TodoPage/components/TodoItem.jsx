@@ -4,31 +4,6 @@ import { formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import styles from "./TodoItem.module.css";
 
-function ClockIcon() {
-  return (
-    <svg className={styles.clockIcon} viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-// 예상 시간 모래시계 (시계 아이콘과 같은 선 굵기·크기)
-function HourglassIcon() {
-  return (
-    <svg className={styles.clockIcon} viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4 2h8M4 14h8M5 2v2.5L8 8l3-3.5V2M5 14v-2.5L8 8l3 3.5V14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function PlayIcon() {
   return (
     <svg className={styles.playIcon} viewBox="0 0 16 16" aria-hidden="true">
@@ -53,8 +28,8 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
   // 글자를 줄이려고 "시작·예상" 대신 아이콘으로 뜻 표시 (D23): "🕑 19:00 · ⏳ 1시간 30분"
   // 마우스를 올리면 title로 "시작 시각 / 예상 시간" 글자가 뜬다
   const timeParts = [
-    todo.scheduledTime && { key: "start", title: "시작 시각", icon: <ClockIcon />, text: todo.scheduledTime },
-    duration && { key: "duration", title: "예상 시간", icon: <HourglassIcon />, text: duration },
+    todo.scheduledTime && { key: "start", title: "시작 시각", icon: <InfoIcon name="clock" className={styles.clockIcon} />, text: todo.scheduledTime },
+    duration && { key: "duration", title: "예상 시간", icon: <InfoIcon name="timer" className={styles.clockIcon} />, text: duration },
   ].filter(Boolean);
 
   const categoryKey = getCategoryStyleKey(todo.categoryId);

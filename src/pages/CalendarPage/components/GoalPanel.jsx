@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useGoals } from "../../../contexts/goalContext";
 import { formatDate, formatMonthDay, getRemainingDays } from "../../../utils/date";
-import { canShowOnHome, compareHomeGoals, getHomePinType } from "../../../utils/homeGoal";
+import { canShowOnHome, compareHomeGoals } from "../../../utils/homeGoal";
 import styles from "./GoalPanel.module.css";
 
 const ACTIVE_LIMIT = 3; // 진행 중인 목표는 3개까지, 더 있으면 "목표 전체 보기"
@@ -35,7 +35,7 @@ function ProgressBar({ percent }) {
 
 // 패널 아래 목표 칸: 선택 날짜와 상관없이 항상 오늘 기준 (명세). 내 목표만 (태규님 useGoals)
 export default function GoalPanel() {
-  const { myGoals, togetherGroups, getProgress } = useGoals();
+  const { myGoals, togetherGroups, getProgress, getPinType } = useGoals();
   const today = formatDate();
   // 오늘이 목표 기간 안에 들어가나?
   const isActiveToday = (goal) => goal.startDate <= today && today <= goal.endDate;
@@ -45,9 +45,9 @@ export default function GoalPanel() {
   const byEndDate = (a, b) => a.endDate.localeCompare(b.endDate);
 
   const activeGoals = myGoals.filter(isActiveToday);
-  // 2026-11-26 주간 목표: 홈 카드와 같은 기준 (태규님 homeGoal — 📌 고정 먼저, 없으면 마감 가까운 것)
+  // 2026-11-26 주간 목표: 홈 카드와 같은 기준 (태규님 getPinType — 📌 고정 먼저, 없으면 마감 가까운 것)
   const weeklyGoal = activeGoals
-    .filter((goal) => getHomePinType(goal) === "weekly" && canShowOnHome(goal))
+    .filter((goal) => getPinType(goal) === "weekly" && canShowOnHome(goal))
     .toSorted(compareHomeGoals)[0];
   const weeklyProgress = weeklyGoal ? getProgress(weeklyGoal) : null;
   // 진행 중인 목표: 위 주간 목표 하나만 빼고 전부 (다른 주간·함께하기 주간 목표도 여기), 마감 가까운 순

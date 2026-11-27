@@ -15,8 +15,8 @@
   gap: var(--spacing-lg);
 }
 
-/* 화면 폭 1100px 이하: 1칸으로 (위아래로 쌓기) */
-@media (max-width: 1100px) {
+/* 화면 폭 960px 이하: 1칸으로 (2026-11-27 사이드바 빼고 남는 폭 기준, 1280 노트북은 2칸) */
+@media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -72,7 +72,7 @@
 
 /* 월 보기 칸 높이: 칩 2개 + 여백 (시안) */
 .calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
-  min-height: calc(var(--spacing-2xl) * 2 + var(--spacing-lg));
+  min-height: clamp(calc(var(--spacing-2xl) + var(--spacing-xl)), calc((100dvh - 260px) / 6), calc(var(--spacing-2xl) * 2 + var(--spacing-lg))); /* 2026-11-27 낮은 화면에선 칸을 줄여 6주가 한 화면에 */
 }
 
 /* 날짜 숫자: 칸 오른쪽 위, 동그라미 모양 자리 (월 보기만 — 주·일의 종일 줄엔 숫자가 없어서 빈 점이 생김) */

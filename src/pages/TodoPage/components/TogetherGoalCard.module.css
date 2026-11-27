@@ -61,7 +61,7 @@
   align-items: flex-end;
   justify-content: center;
   gap: var(--spacing-sm);
-  margin: var(--spacing-xl) 0 0; /* 위 "7 / 12권 · 5권 남음"과 띄우기 */
+  margin: calc(var(--spacing-2xl) + var(--spacing-md)) 0 0; /* 위 "7 / 12권 · 5권 남음"과 띄우기 (2026-11-26 카드가 길어져 조금 더 아래로) */
   padding: 0;
   list-style: none;
 }
@@ -109,19 +109,19 @@
 }
 
 .rank1 .block {
-  height: calc(var(--control-height-lg) * 1.5); /* 72px */
+  height: calc(var(--control-height-lg) * 1.75); /* 84px (2026-11-26 카드 길이에 맞춰 조금 키움) */
   background: var(--color-medal-gold-bg);
   color: var(--color-medal-gold);
 }
 
 .rank2 .block {
-  height: var(--control-height-lg); /* 48px */
+  height: calc(var(--control-height-lg) * 1.25); /* 60px */
   background: var(--color-medal-silver-bg);
   color: var(--color-medal-silver);
 }
 
 .rank3 .block {
-  height: var(--spacing-xl); /* 32px */
+  height: calc(var(--spacing-xl) * 1.25); /* 40px */
   background: var(--color-medal-bronze-bg);
   color: var(--color-medal-bronze);
 }
@@ -147,7 +147,7 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--spacing-md); /* 2026-11-26 링크 두 개 사이 띄우기 */
-  margin-top: var(--spacing-md);
+  margin-top: 0; /* 단상을 아래 선에 가깝게 */
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-border);
 }

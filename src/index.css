@@ -70,8 +70,8 @@
   --control-height-sm: 32px;
   --control-height-lg: 48px;
   --content-max-width: 1440px;
-  --calendar-time-grid-height: 640px; /* 캘린더 일·주 보기 24시간 격자 (안에서 스크롤) */
-  --page-padding: 48px;
+  --calendar-time-grid-height: clamp(400px, calc(100dvh - 240px), 800px); /* 캘린더 일·주 보기 24시간 격자, 화면 높이에 맞춤 (2026-11-27) */
+  --page-padding: clamp(20px, 3vw, 48px); /* 화면 폭에 따라 20~48px (2026-11-27) */
   --icon-size-sm: 18px;
   --icon-size-md: 24px;
   --icon-size-check: 20px; /* 할 일 체크 원 (누르는 영역은 44px) */
@@ -118,7 +118,7 @@
   --color-medal-bronze: #a0582c;
   --color-medal-bronze-bg: #f8e6da;
   --podium-place-width: 96px; /* 단상 한 칸 최대 폭 */
-  --home-todo-card-height: 490px;
+  --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px); /* 화면 높이에 맞춤 (2026-11-27) */
   --color-priority-high: #e11d48; /* 높음 = 빨강 굵게 */
   --color-priority-high-bg: #fee2e2;
   --color-priority-medium: #475569; /* 보통 = 중간 회색 */
