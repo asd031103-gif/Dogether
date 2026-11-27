@@ -6,8 +6,7 @@
 }
 
 .controls .mainButton,
-.controls .finishButton,
-.controls .resetButton {
+.controls .finishButton {
   min-height: 44px;
   padding-inline: var(--spacing-sm);
   border-radius: var(--radius-full);

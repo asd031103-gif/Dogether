@@ -141,8 +141,8 @@ export function createStatisticsTestData() {
                 timeRecords.push({
                     id: recordId++,
                     todoId: id,
-                    startedAt: startedAt.toISOString(),
-                    endedAt: endedAt.toISOString(),
+                    startedAt: formatDateTime(startedAt),
+                    endedAt: formatDateTime(endedAt),
                     durationSeconds,
                 });
             }
@@ -177,10 +177,10 @@ export function createStatisticsTestData() {
             timeRecords.push({
                 id: recordId++,
                 todoId: null,
-                startedAt: startedAt.toISOString(),
-                endedAt: new Date(
+                startedAt: formatDateTime(startedAt),
+                endedAt: formatDateTime(new Date(
                     startedAt.getTime() + durationSeconds * 1000
-                ).toISOString(),
+                )),
                 durationSeconds,
             });
         }

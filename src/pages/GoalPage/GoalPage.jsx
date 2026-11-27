@@ -37,9 +37,8 @@ export default function GoalPage() {
           {myGoals.map((goal) => (
             <GoalCard key={goal.id} goal={goal} progress={getProgress(goal)}
               onDelete={handleDelete} onEdit={setEditingGoalId}
-              onTogglePin={getPinType(goal)
-                ? () => updateGoal(goal.id, { isShownOnHome: !goal.isShownOnHome })
-                : undefined} />
+              pinType={getPinType(goal)}
+              onTogglePin={() => updateGoal(goal.id, { isShownOnHome: !goal.isShownOnHome })} />
           ))}
         </section>
       </div>

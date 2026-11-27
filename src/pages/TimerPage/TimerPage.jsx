@@ -9,23 +9,27 @@ import styles from "./TimerPage.module.css"
 import cardStyles from "../../components/common/ui/Card.module.css";
 
 import { useLocation } from "react-router-dom";
-import { getTodoTimeUsage, loadTimerRecords } from "../../utils/timerRecords";
+import { getTodoTimeUsage, getUserTimerRecords, loadTimerRecords } from "../../utils/timerRecords";
+import { useSocial } from "../../contexts/socialContext";
 import useTimerRecording from "../../hooks/useTimerRecording";
 import { useTodos } from "../../contexts/todoContext";
+import TodoSelector from "./components/TodoSelector";
 
-// [유빈 추가 2026-11-21, 창호님 동의] 홈 할 일 ▶로 들어오면 그 할 일의 남은 예상 시간으로 시작 (없으면 기본 25분)
-function getStartSeconds(todo) {
-  if (!todo) return 1500;
+function getStartSeconds(todo, userId) {
+  if (!todo) return 1800;
   try {
-    return getTodoTimeUsage(todo, loadTimerRecords()).remainingSeconds || 1500;
+    const records = getUserTimerRecords(loadTimerRecords(), userId);
+    return getTodoTimeUsage(todo, records).remainingSeconds;
   } catch {
-    return 1500;
+    return 1800;
   }
 }
 
 function TimerPage() {
 
-  const { todos } = useTodos();
+  const { todos: allTodos } = useTodos();
+  const { currentUserId } = useSocial();
+  const todos = allTodos.filter((todo) => todo.userId === currentUserId);
   const location = useLocation();
   const [startTodo] = useState(() => todos.find((todo) => todo.id === location.state?.todoId));
 
@@ -33,8 +37,8 @@ function TimerPage() {
 
   //#region 타이머 관련 상태
   // 타이머 상태
-  const [initialTime, setInitialTime] = useState(() => getStartSeconds(startTodo));
-  const [remainingTime, setRemainingTime] = useState(() => getStartSeconds(startTodo)); // 카운트다운 모드 남은 시간
+  const [initialTime, setInitialTime] = useState(() => getStartSeconds(startTodo, currentUserId));
+  const [remainingTime, setRemainingTime] = useState(initialTime); // 카운트다운 모드 남은 시간
   const [elapsedTime, setElapsedTime] = useState(0); // 스톱워치 모드 경과 시간
   const [isRunning, setIsRunning] = useState(false);
 
@@ -47,7 +51,7 @@ function TimerPage() {
   const [selectedTodoId, setSelectedTodoId] = useState(startTodo?.id ?? null);
 
   // 기록 측정 & 저장 커스텀 훅
-  const { records, loadError, startSegment, pauseSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage } = useTimerRecording();
+  const { records, loadError, startSegment, pauseSegment, savePendingSegment, getPendingSeconds, removeRecord, recordMessage } = useTimerRecording(currentUserId);
 
   //#endregion
 
@@ -57,9 +61,6 @@ function TimerPage() {
   // 선택된 todo 객체
   const selectedTodo = todos.find((todo) => todo.id === selectedTodoId);
   const pendingSeconds = getPendingSeconds(measuredSeconds);
-  const todoTimeRemaining = selectedTodo
-    ? getTodoTimeUsage(selectedTodo, records).remainingSeconds
-    : null;
 
   //#region 타이머 작동 관련 (타이머 작동 & 종료)
   // 타이머 시간 감소 (타이머 작동 중 일 시)
@@ -67,41 +68,29 @@ function TimerPage() {
     if (!isRunning) return;
 
     const interval = setInterval(() => {
+      const nextMeasuredSeconds = measuredSeconds + 1;
       if (timerMode === "countdown") {
-        setRemainingTime((prevTime) =>
-          Math.max(prevTime - 1, 0)
-        );
+        setRemainingTime(Math.max(remainingTime - 1, 0));
       } else {
-        setElapsedTime((prevTime) => prevTime + 1);
+        setElapsedTime(elapsedTime + 1);
+      }
+
+      const countdownFinished = timerMode === "countdown" && remainingTime <= 1;
+      const todoFinished = selectedTodo &&
+        !selectedTodo.isCompleted &&
+        Number.isFinite(selectedTodo.allocatedTimeSeconds) &&
+        selectedTodo.allocatedTimeSeconds > 0 &&
+        getPendingSeconds(nextMeasuredSeconds) >= getTodoTimeUsage(selectedTodo, records).remainingSeconds;
+
+      if (countdownFinished || todoFinished) {
+        clearInterval(interval);
+        setIsRunning(false);
+        savePendingSegment(nextMeasuredSeconds);
       }
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [isRunning, timerMode]);
-
-  // 타이머 종료 처리 (카운트다운 완료 시)
-  useEffect(() => {
-    if (!isRunning || timerMode !== "countdown" || remainingTime !== 0) return;
-
-    savePendingSegment(measuredSeconds);
-    setIsRunning(false);
-  }, [isRunning, timerMode, remainingTime, measuredSeconds, savePendingSegment]);
-
-  // 저장된 시간과 현재 측정 구간을 합산해 두 모드의 할당 시간 도달을 확인한다.
-  useEffect(() => {
-    if (
-      !isRunning ||
-      !selectedTodo ||
-      selectedTodo.isCompleted ||
-      !Number.isFinite(selectedTodo.allocatedTimeSeconds) ||
-      selectedTodo.allocatedTimeSeconds <= 0 ||
-      pendingSeconds <= 0 ||
-      pendingSeconds < todoTimeRemaining
-    ) return;
-
-    setIsRunning(false);
-    savePendingSegment(measuredSeconds);
-  }, [isRunning, selectedTodo, pendingSeconds, todoTimeRemaining, measuredSeconds, savePendingSegment]);
+  }, [isRunning, timerMode, remainingTime, elapsedTime, measuredSeconds, selectedTodo, records, getPendingSeconds, savePendingSegment]);
   //#endregion
 
   // todo 할당 시간 타이머 세팅
@@ -155,12 +144,10 @@ function TimerPage() {
 
   // 타이머 모드 선택
   const handleModeChange = (mode) => {
-
-    setIsRunning(false);
-    setTimerMode(mode);
-
     const savedRecords = savePendingSegment(measuredSeconds); // 기록 저장
     if (savedRecords === null) return;
+    setIsRunning(false);
+    setTimerMode(mode);
 
     // 모드 변경 시 시간 초기화
     applyCountdownTime(
@@ -207,51 +194,51 @@ function TimerPage() {
     // todo 할당 시간 타이머 세팅
     applyCountdownTime(nextTime);
   };
+
   //#endregion
 
   return (
     <div className={styles.timer}>
       <section className={`${cardStyles.card} ${styles.timerCard}`} aria-label="타이머">
-      <TimerModeSelector
-        mode={timerMode}
-        onChange={handleModeChange}
-        isRunning={isRunning}
-      />
-      <TimerDisplay
-        isRunning={isRunning}
-        onMinutesChange={handleMinutesChange}
-        onSecondsChange={handleSecondsChange}
-        totalTime={timerMode === "countdown" ? initialTime : null}
-        time={
-          timerMode === "countdown"
-            ? remainingTime
-            : elapsedTime
-        }
-      >
-        {isRunning && (
-          <span className={styles.runningIndicator} role="status">
-            진행 중
-          </span>
-        )}
-      </TimerDisplay>
-      <br></br>
-      <TimerControls
-        isRunning={isRunning}
-        canStart={
-          timerMode === "stopwatch" || remainingTime > 0
-        }
-        onStart={handleStart}
-        onPause={handlePause}
-        onFinish={handleFinish}
-        canFinish={pendingSeconds > 0}
-      />
+        <TimerModeSelector
+          mode={timerMode}
+          onChange={handleModeChange}
+          isRunning={isRunning}
+        />
+        <TimerDisplay
+          isRunning={isRunning}
+          onMinutesChange={handleMinutesChange}
+          onSecondsChange={handleSecondsChange}
+          totalTime={timerMode === "countdown" ? initialTime : null}
+          time={
+            timerMode === "countdown"
+              ? remainingTime
+              : elapsedTime
+          }
+        >
+          {isRunning && (
+            <span className={styles.runningIndicator} role="status">
+              진행 중
+            </span>
+          )}
+        </TimerDisplay>
+        <TodoSelector todos={todos} selectedTodoId={selectedTodoId} onClick={handleTodoChange}></TodoSelector>
+        <TimerControls
+          isRunning={isRunning}
+          canStart={
+            timerMode === "stopwatch" || remainingTime > 0
+          }
+          onStart={handleStart}
+          onPause={handlePause}
+          onFinish={handleFinish}
+          canFinish={pendingSeconds > 0}
+        />
       </section>
 
       <TimerActivityPanel
         records={records}
         todos={todos}
         loadError={loadError}
-        recordMessage={recordMessage}
         onTimerCallback={(todo) => {
           if (isRunning) return;
           handleTodoChange(todo.id);

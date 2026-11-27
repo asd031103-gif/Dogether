@@ -1,29 +1,25 @@
-import Select from "../../../components/common/ui/Select";
 import styles from "./TodoSelector.module.css";
 
-function TodoSelector({ todos, selectedTodoId, onChange, disabled }) {
-    const options = [
-        { value: "", label: "선택 안 함" },
-        ...todos.map(todo => ({
-            value: String(todo.id),
-            label: todo.title,
-        })),
-    ];
+function TodoSelector({ todos, selectedTodoId, onClick }) {
+  const selectedTodo = todos.find((todo) => todo.id === selectedTodoId);
+  if (!selectedTodo) return null;
 
-
-    return (
-        <label className={styles.selector}>
-            할 일 {" "}
-            <Select
-                className={styles.select}
-                options={options}
-                value={selectedTodoId === null ? "" : String(selectedTodoId)}
-                onChange={(value) => onChange(value === "" ? null : Number(value))}
-                disabled={disabled}
-            />
-
-        </label>
-    )
+  return (
+    <div className={styles.selector}>
+      <span className={styles.title} title={selectedTodo.title}>
+        <span className={styles.caption}>연결된 할 일</span>
+        {selectedTodo.title}
+      </span>
+      <button
+        type="button"
+        className={styles.disconnectButton}
+        onClick={() => onClick?.(null)}
+        aria-label={`${selectedTodo.title} 연결 해제`}
+      >
+        연결 해제
+      </button>
+    </div>
+  );
 }
 
 export default TodoSelector;
