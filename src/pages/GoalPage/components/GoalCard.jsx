@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import styles from "../../GoalSocial.module.css";
 
 const visibilityLabels = { public: "전체 공개", friends: "친구 공개", private: "비공개" };
+const pinLabels = { weekly: "주간 목표", together: "함께하는 목표" };
 
-export default function GoalCard({ goal, progress, onDelete, onEdit, onTogglePin }) {
+export default function GoalCard({ goal, progress, onDelete, onEdit, pinType, onTogglePin }) {
   const percent = progress.progressRate.toFixed(1);
   const currentAmount = Number(progress.currentAmount.toFixed(2));
+  const pinLabel = pinLabels[pinType];
+  const canPin = pinLabel && onTogglePin;
 
   return (
     <article className={styles.panel}>
@@ -26,11 +29,11 @@ export default function GoalCard({ goal, progress, onDelete, onEdit, onTogglePin
       </div>
       <progress className={styles.progress} aria-label={`${goal.title} 진행도`}
         value={progress.progressRate} max="100" />
-      {(onEdit || onDelete || onTogglePin) && (
+      {(onEdit || onDelete || canPin) && (
         <div className={styles.actions}>
-          {onTogglePin && (
+          {canPin && (
             <Button variant="secondary" aria-pressed={goal.isShownOnHome === true} onClick={onTogglePin}>
-              {goal.isShownOnHome ? "📌 홈 고정 해제" : "📌 홈 고정"}
+              {`📌 ${pinLabel}${goal.isShownOnHome ? " 해제" : ""}`}
             </Button>
           )}
           {onEdit && <Button variant="secondary" onClick={() => onEdit(goal.id)}>수정</Button>}
