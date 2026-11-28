@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EventContext } from "./eventContext";
 import { initialEvents } from "../../../data/eventData";
+import { useSocial } from "../../../contexts/socialContext";
 
 const EVENTS_KEY = "dogether-events";
 
@@ -8,14 +9,22 @@ const EVENTS_KEY = "dogether-events";
 function loadEvents() {
   try {
     const saved = localStorage.getItem(EVENTS_KEY);
-    return saved ? JSON.parse(saved) : initialEvents;
+    return withDemoUser(saved ? JSON.parse(saved) : initialEvents);
   } catch {
-    return initialEvents;
+    return withDemoUser(initialEvents);
   }
 }
 
+// 사용자 구분 전 일정(userId 1)은 테스트 사용자 A(101) 것 (TodoProvider와 같은 규칙)
+function withDemoUser(events) {
+  return events.map((event) => (event.userId === 1 ? { ...event, userId: 101 } : event));
+}
+
 export default function EventProvider({ children }) {
+  const { currentUserId } = useSocial();
   const [events, setEvents] = useState(loadEvents);
+  // 캘린더에는 지금 사용자 일정만 (할 일과 같게)
+  const myEvents = useMemo(() => events.filter((event) => event.userId === currentUserId), [events, currentUserId]);
 
   // events가 바뀔 때마다 브라우저에 저장
   useEffect(() => {
@@ -31,8 +40,7 @@ export default function EventProvider({ children }) {
       return [
         ...prev,
         {
-          // shortcut: userId 1 고정 (Q1 확정: ownerId 아님), 태규님 useCurrentUser() 나오면 교체
-          userId: 1,
+          userId: currentUserId, // Q1 확정: ownerId 아님
           isAllDay: false,
           categoryId: null,
           ...eventInput,
@@ -53,7 +61,7 @@ export default function EventProvider({ children }) {
   }
 
   return (
-    <EventContext.Provider value={{ events, addEvent, updateEvent, deleteEvent }}>
+    <EventContext.Provider value={{ events: myEvents, addEvent, updateEvent, deleteEvent }}>
       {children}
     </EventContext.Provider>
   );
