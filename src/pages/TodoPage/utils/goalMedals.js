@@ -1,11 +1,10 @@
 import { addDays, formatDate, getWeekDates } from "../../../utils/date.js";
 
-function hasCompletedGoals(count) {
-  return ({ goals, getProgress }) =>
-    goals.filter((goal) => getProgress(goal).progressRate >= 100).length >= count;
+function completedGoalCount(goals, getProgress) {
+  return goals.filter((goal) => getProgress(goal).progressRate >= 100).length;
 }
 
-function completedWeekCount({ goals, getProgress }) {
+function completedWeekCount(goals, getProgress) {
   const weeks = new Set();
   const today = formatDate();
   for (const goal of goals) {
@@ -27,7 +26,7 @@ function completedWeekCount({ goals, getProgress }) {
   return weeks.size;
 }
 
-function linkedTodoCount({ todos, goals }) {
+function linkedTodoCount(todos, goals) {
   const owners = new Map(goals.map(({ id, userId }) => [id, userId]));
   return new Set(todos.filter((todo) => {
     if (!todo.isCompleted || !owners.has(todo.goalId)) return false;
@@ -36,35 +35,154 @@ function linkedTodoCount({ todos, goals }) {
   }).map(({ id }) => id)).size;
 }
 
-function goalTimeSeconds({ goals, getProgress }) {
+function goalTimeSeconds(goals, getProgress) {
   return goals.filter(({ type }) => type === "time").reduce((total, goal) =>
     total + Math.round(getProgress(goal).currentAmount * 3600), 0);
 }
 
-function milestone(id, name, description, badgeText, getCount, threshold) {
-  return {
-    id, group: "goal", isHidden: false, name, description, badgeText,
-    isEarned: (data) => getCount(data) >= threshold,
-  };
-}
-
-const groupCount = ({ completedTogetherCount }) => completedTogetherCount;
-
 export const goalMedals = [
-  { id: 301, group: "goal", isHidden: false, name: "첫 목표 달성", description: "목표 1개 달성하기", badgeText: "1", isEarned: hasCompletedGoals(1) },
-  { id: 302, group: "goal", isHidden: false, name: "목표 3개 달성", description: "목표 3개 달성하기", badgeText: "3", isEarned: hasCompletedGoals(3) },
-  { id: 303, group: "goal", isHidden: false, name: "목표 10개 달성", description: "목표 10개 달성하기", badgeText: "10", isEarned: hasCompletedGoals(10) },
-  { id: 304, group: "goal", isHidden: false, name: "이어진 발자국", description: "목표 5개 달성하기", badgeText: "5", isEarned: hasCompletedGoals(5) },
-  milestone(305, "첫 새싹", "주간 목표를 1주에 달성하기", "1주", completedWeekCount, 1),
-  milestone(306, "한 송이 꽃", "주간 목표를 서로 다른 3주에 달성하기", "3주", completedWeekCount, 3),
-  milestone(307, "나의 정원", "주간 목표를 서로 다른 6주에 달성하기", "6주", completedWeekCount, 6),
-  milestone(308, "첫 지도 조각", "목표에 연결한 할 일 3개 완료하기", "3", linkedTodoCount, 3),
-  milestone(309, "펼쳐진 지도", "목표에 연결한 할 일 10개 완료하기", "10", linkedTodoCount, 10),
-  milestone(310, "완성된 지도", "목표에 연결한 할 일 25개 완료하기", "25", linkedTodoCount, 25),
-  milestone(311, "첫 모래알", "시간형 목표에 총 1시간 기록하기", "1h", goalTimeSeconds, 3600),
-  milestone(312, "쌓인 시간", "시간형 목표에 총 5시간 기록하기", "5h", goalTimeSeconds, 18000),
-  milestone(313, "가득 찬 시간", "시간형 목표에 총 15시간 기록하기", "15h", goalTimeSeconds, 54000),
-  milestone(314, "나란히 첫걸음", "같이하기 그룹 1개에서 전원 달성하기", "1", groupCount, 1),
-  milestone(315, "함께 걷는 길", "같이하기 그룹 3개에서 전원 달성하기", "3", groupCount, 3),
-  milestone(316, "함께 넘은 결승선", "같이하기 그룹 5개에서 전원 달성하기", "5", groupCount, 5),
+  {
+    id: 301,
+    group: "goal",
+    isHidden: false,
+    name: "첫 목표 달성",
+    description: "목표 1개 달성하기",
+    badgeText: "1",
+    isEarned: ({ goals, getProgress }) => completedGoalCount(goals, getProgress) >= 1,
+  },
+  {
+    id: 302,
+    group: "goal",
+    isHidden: false,
+    name: "목표 3개 달성",
+    description: "목표 3개 달성하기",
+    badgeText: "3",
+    isEarned: ({ goals, getProgress }) => completedGoalCount(goals, getProgress) >= 3,
+  },
+  {
+    id: 303,
+    group: "goal",
+    isHidden: false,
+    name: "목표 10개 달성",
+    description: "목표 10개 달성하기",
+    badgeText: "10",
+    isEarned: ({ goals, getProgress }) => completedGoalCount(goals, getProgress) >= 10,
+  },
+  {
+    id: 304,
+    group: "goal",
+    isHidden: false,
+    name: "이어진 발자국",
+    description: "목표 5개 달성하기",
+    badgeText: "5",
+    isEarned: ({ goals, getProgress }) => completedGoalCount(goals, getProgress) >= 5,
+  },
+  {
+    id: 305,
+    group: "goal",
+    isHidden: false,
+    name: "첫 새싹",
+    description: "주간 목표를 1주에 달성하기",
+    badgeText: "1주",
+    isEarned: ({ goals, getProgress }) => completedWeekCount(goals, getProgress) >= 1,
+  },
+  {
+    id: 306,
+    group: "goal",
+    isHidden: false,
+    name: "한 송이 꽃",
+    description: "주간 목표를 서로 다른 3주에 달성하기",
+    badgeText: "3주",
+    isEarned: ({ goals, getProgress }) => completedWeekCount(goals, getProgress) >= 3,
+  },
+  {
+    id: 307,
+    group: "goal",
+    isHidden: false,
+    name: "나의 정원",
+    description: "주간 목표를 서로 다른 6주에 달성하기",
+    badgeText: "6주",
+    isEarned: ({ goals, getProgress }) => completedWeekCount(goals, getProgress) >= 6,
+  },
+  {
+    id: 308,
+    group: "goal",
+    isHidden: false,
+    name: "첫 지도 조각",
+    description: "목표에 연결한 할 일 3개 완료하기",
+    badgeText: "3",
+    isEarned: ({ todos, goals }) => linkedTodoCount(todos, goals) >= 3,
+  },
+  {
+    id: 309,
+    group: "goal",
+    isHidden: false,
+    name: "펼쳐진 지도",
+    description: "목표에 연결한 할 일 10개 완료하기",
+    badgeText: "10",
+    isEarned: ({ todos, goals }) => linkedTodoCount(todos, goals) >= 10,
+  },
+  {
+    id: 310,
+    group: "goal",
+    isHidden: false,
+    name: "완성된 지도",
+    description: "목표에 연결한 할 일 25개 완료하기",
+    badgeText: "25",
+    isEarned: ({ todos, goals }) => linkedTodoCount(todos, goals) >= 25,
+  },
+  {
+    id: 311,
+    group: "goal",
+    isHidden: false,
+    name: "첫 모래알",
+    description: "시간형 목표에 총 1시간 기록하기",
+    badgeText: "1h",
+    isEarned: ({ goals, getProgress }) => goalTimeSeconds(goals, getProgress) >= 60 * 60,
+  },
+  {
+    id: 312,
+    group: "goal",
+    isHidden: false,
+    name: "쌓인 시간",
+    description: "시간형 목표에 총 5시간 기록하기",
+    badgeText: "5h",
+    isEarned: ({ goals, getProgress }) => goalTimeSeconds(goals, getProgress) >= 5 * 60 * 60,
+  },
+  {
+    id: 313,
+    group: "goal",
+    isHidden: false,
+    name: "가득 찬 시간",
+    description: "시간형 목표에 총 15시간 기록하기",
+    badgeText: "15h",
+    isEarned: ({ goals, getProgress }) => goalTimeSeconds(goals, getProgress) >= 15 * 60 * 60,
+  },
+  {
+    id: 314,
+    group: "goal",
+    isHidden: false,
+    name: "나란히 첫걸음",
+    description: "같이하기 그룹 1개에서 전원 달성하기",
+    badgeText: "1",
+    isEarned: ({ completedTogetherCount }) => completedTogetherCount >= 1,
+  },
+  {
+    id: 315,
+    group: "goal",
+    isHidden: false,
+    name: "함께 걷는 길",
+    description: "같이하기 그룹 3개에서 전원 달성하기",
+    badgeText: "3",
+    isEarned: ({ completedTogetherCount }) => completedTogetherCount >= 3,
+  },
+  {
+    id: 316,
+    group: "goal",
+    isHidden: false,
+    name: "함께 넘은 결승선",
+    description: "같이하기 그룹 5개에서 전원 달성하기",
+    badgeText: "5",
+    isEarned: ({ completedTogetherCount }) => completedTogetherCount >= 5,
+  },
 ];
