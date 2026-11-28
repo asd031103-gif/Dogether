@@ -3,8 +3,8 @@ import styles from "./HomeNotifications.module.css";
 
 // 최신순으로 배치한 화면 확인용 예시.
 const notifications = [
-  { id: "request", text: "사용자 B님이 친구 요청을 보냈어요." },
-  { id: "join", text: "사용자 C님이 ‘매일 독서하기’ 목표에 참여했어요." },
+  { id: "request", text: "태규님이 친구 요청을 보냈어요." },
+  { id: "join", text: "창호님이 ‘매일 독서하기’ 목표에 참여했어요." },
   { id: "complete", text: "‘주간 독서’ 목표를 달성했어요." },
 ];
 
