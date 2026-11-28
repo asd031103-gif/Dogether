@@ -65,6 +65,7 @@ export default function StatisticsPage() {
             period={period}
             selectedDate={selectedDate}
             statisticsType={statisticsType}
+            range={range}
             onChangePeriod={setPeriod}
             onChangeDate={setSelectedDate}
             onChangeStatisticsType={setStatisticsType}
@@ -85,7 +86,6 @@ export default function StatisticsPage() {
         />
       </div>
 
-      <p className={styles.range}>{range.startDate} ~ {range.endDate}</p>
 
     </section>
   );
