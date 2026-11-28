@@ -3,7 +3,7 @@ import { GoalContext } from "./goalContext";
 import { useTodos } from "./todoContext";
 import { useSocial } from "./socialContext";
 import { formatDate, formatDateTime } from "../utils/date";
-import { canDiscoverGoal, canJoinGoal, getTogetherGroups } from "../utils/togetherProgress";
+import { canDiscoverGoal, canJoinGoal, countCompletedTogetherGroups, getTogetherGroups } from "../utils/togetherProgress";
 import { mockGoals } from "../data/goalMockData";
 import { calculateGoalProgress } from "../utils/goalProgress";
 import { getTimerRecordSnapshot, subscribeToTimerRecords } from "../utils/timerRecords";
@@ -80,6 +80,7 @@ export default function GoalProvider({ children }) {
   const getPinType = (goal) => getHomePinType(goal, goals);
   const discoverableGoals = goals.filter((goal) => canDiscoverGoal(goal, currentUserId, friendships));
   const togetherGroups = getTogetherGroups(goals, friendships, currentUserId, getProgress);
+  const getCompletedTogetherCount = () => countCompletedTogetherGroups(togetherGroups, goals, formatDate(), getProgress);
   const canJoin = (goal) => canJoinGoal(goal, currentUserId, goals, friendships, formatDate());
 
   function joinGoal(sourceId) {
@@ -106,7 +107,7 @@ export default function GoalProvider({ children }) {
   return (
     <GoalContext.Provider value={{
       myGoals, addGoal, updateGoal, deleteGoal, getProgress, addGoalRecord, getPinType,
-      discoverableGoals, togetherGroups, canJoin, joinGoal, leaveGroup,
+      discoverableGoals, togetherGroups, getCompletedTogetherCount, canJoin, joinGoal, leaveGroup,
     }}>
       {children}
     </GoalContext.Provider>

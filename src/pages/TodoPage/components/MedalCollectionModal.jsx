@@ -152,7 +152,9 @@ export default function MedalCollectionModal({ reward, onClose }) {
           {groups.map((group) => {
             const basicMedals = group.medals.filter((medal) => !medal.isHidden);
             const hiddenMedal = group.medals.filter((medal) => medal.isHidden)[0];
-            const shown = basicMedals.slice(0, 3);
+            const sorted = basicMedals.toSorted((a, b) => Number(Boolean(b.earnedAt)) - Number(Boolean(a.earnedAt)));
+            const shown = sorted.slice(0, 3);
+            const extra = sorted.slice(3);
 
             return (
               <section key={group.key} className={styles.group} aria-labelledby={`medal-group-${group.key}`}>
@@ -179,6 +181,14 @@ export default function MedalCollectionModal({ reward, onClose }) {
                     </div>
                   )}
                 </div>
+                {extra.length > 0 && (
+                  <details className={styles.extraMedals}>
+                    <summary>기본 메달 {extra.length}개 더 보기</summary>
+                    <div className={styles.extraGrid}>
+                      {extra.map((medal) => <MedalCard key={medal.id} medal={medal} />)}
+                    </div>
+                  </details>
+                )}
               </section>
             );
           })}

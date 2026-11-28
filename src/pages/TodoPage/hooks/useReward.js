@@ -35,8 +35,11 @@ function getEarnedAt(earnedMedals, medalId) {
 
 export default function useReward() {
   const { todos } = useTodos();
-  const { myGoals, getProgress } = useGoals();
-  const data = { todos, timerRecords: readTimerRecords(), goals: myGoals, getProgress };
+  const { myGoals, getProgress, getCompletedTogetherCount } = useGoals();
+  const data = {
+    todos, timerRecords: readTimerRecords(), goals: myGoals, getProgress,
+    completedTogetherCount: getCompletedTogetherCount(),
+  };
 
   const savedMedals = loadEarnedMedals();
   const now = formatDateTime(); // 일시는 utils/date.js로 (팀 규칙)
