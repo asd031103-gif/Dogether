@@ -7,7 +7,7 @@ import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./TogetherGoalCard.module.css";
 
 export default function TogetherGoalCard() {
-  const { currentUserId } = useSocial();
+  const { users, currentUserId } = useSocial();
   const { togetherGroups, myGoals } = useGoals();
   const selection = togetherGroups.flatMap((group) => {
     const me = group.participants.find((person) => person.userId === currentUserId);
@@ -67,7 +67,7 @@ export default function TogetherGoalCard() {
           return (
             <li key={person.userId} className={`${styles.place} ${styles[`rank${rank}`]}`}>
               <span className={`${styles.name} ${isMe ? styles.meName : ""}`}>
-                {isMe ? "나" : person.displayName}
+                {isMe ? "나" : users.find((user) => user.id === person.userId)?.displayName ?? person.displayName}
               </span>
               <span className={styles.percent}>{Math.round(Math.min(person.progressRate, 100))}%</span>
               <span className={styles.block}>

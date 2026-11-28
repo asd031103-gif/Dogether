@@ -38,8 +38,8 @@ function Sidebar() {
 
       <div className={styles.bottomArea}>
         <nav>
-        <NavLink className={styles.profileButton} type="button" to="/profiles">
-          유빈
+        <NavLink className={styles.profileButton} to="/settings">
+          설정
         </NavLink>
         </nav>
       </div>

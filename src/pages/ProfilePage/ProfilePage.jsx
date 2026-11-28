@@ -1,11 +1,10 @@
 import { useSocial } from "../../contexts/socialContext";
-import { mockUsers } from "../../data/socialMockData";
 import styles from "../GoalSocial.module.css";
 import ProfileCard from "../SocialPage/components/ProfileCard";
 
 export default function ProfilePage() {
-  const { currentUserId } = useSocial();
-  const user = mockUsers.find(({ id }) => id === currentUserId);
+  const { users, currentUserId } = useSocial();
+  const user = users.find(({ id }) => id === currentUserId);
 
   return (
     <section className={styles.page}>

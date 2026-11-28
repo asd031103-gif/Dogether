@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Button from "../../components/common/ui/Button";
 import styles from "../GoalSocial.module.css";
-import { mockUsers, testUsers } from "../../data/socialMockData";
 import { useSocial } from "../../contexts/socialContext";
 import TogetherGroups from "./components/TogetherGroups";
 
@@ -10,15 +9,15 @@ import ProfileCard from "./components/ProfileCard";
 import FriendList from "./components/FriendList";
 
 const SocialPage = () => {
-  const { currentUserId, setCurrentUserId, friendships, setFriendships } = useSocial();
+  const { users, selectableUsers, currentUserId, setCurrentUserId, friendships, setFriendships } = useSocial();
   const [query, setQuery] = useState("");
 
-  const currentUser = mockUsers.find(
+  const currentUser = users.find(
     (user) => user.id === currentUserId
   );
 
   const search = query.trim().replace(/^@/, "").toLowerCase();
-  const matchingUsers = search ? mockUsers.filter(({ id, displayName, username }) =>
+  const matchingUsers = search ? users.filter(({ id, displayName, username }) =>
     id !== currentUserId && [displayName, username, String(id)].some((value) =>
       value.toLowerCase().includes(search)
     )
@@ -120,7 +119,7 @@ const SocialPage = () => {
                 setCurrentUserId(Number(e.target.value))
               }
             >
-              {testUsers.map((user) => (
+              {selectableUsers.map((user) => (
                 <option key={user.id} value={user.id}>
                   {user.displayName}
                 </option>
@@ -140,7 +139,7 @@ const SocialPage = () => {
             ) : (
               <ul>
                 {receivedRequests.map((request) => {
-                  const sender = mockUsers.find((user) => user.id === request.requesterId);
+                  const sender = users.find((user) => user.id === request.requesterId);
                   return (
                     <li key={request.id} className={styles.row}>
                       <span>{sender?.displayName ?? "알 수 없는 사용자"}</span>
@@ -157,7 +156,7 @@ const SocialPage = () => {
         </div>
         <div className={styles.stack}>
           <ProfileCard user={currentUser} />
-          <FriendList users={mockUsers} friendships={friendships} currentUserId={currentUser.id}
+          <FriendList users={users} friendships={friendships} currentUserId={currentUser.id}
             onRemove={handleRemoveFriend} />
           <section className={styles.panel}>
             <h2 className={styles.heading}>친구 추가</h2>

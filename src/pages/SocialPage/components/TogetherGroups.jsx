@@ -1,12 +1,11 @@
 import Button from "../../../components/common/ui/Button";
 import { useGoals } from "../../../contexts/goalContext";
 import { useSocial } from "../../../contexts/socialContext";
-import { mockUsers } from "../../../data/socialMockData";
 import styles from "../../GoalSocial.module.css";
 
 export default function TogetherGroups() {
   const { togetherGroups, leaveGroup } = useGoals();
-  const { currentUserId } = useSocial();
+  const { users, currentUserId } = useSocial();
 
   return (
     <section className={styles.panel}>
@@ -18,7 +17,7 @@ export default function TogetherGroups() {
           <ul>
             {participants.map((participant) => {
               const name = participant.userId === currentUserId ? "나" :
-                mockUsers.find((user) => user.id === participant.userId)?.displayName ?? "사용자";
+                users.find((user) => user.id === participant.userId)?.displayName ?? "사용자";
               return (
                 <li key={participant.userId} className={styles.row}>
                   <span>{name} · {participant.progressRate.toFixed(1)}%</span>

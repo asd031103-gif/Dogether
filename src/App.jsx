@@ -11,6 +11,7 @@ import GoalPage from "./pages/GoalPage/GoalPage";
 import GoalDetailPage from "./pages/GoalPage/GoalDetailPage";
 import SocialPage from "./pages/SocialPage/SocialPage";
 import ExplorePage from "./pages/ExplorePage/ExplorePage";
+import SettingsPage from "./pages/SettingsPage/SettingsPage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
 
@@ -27,6 +28,7 @@ function App() {
         <Route path="/goals/:goalId" element={<GoalDetailPage />} />
         <Route path="/socials" element={<SocialPage />} />
         <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profiles" element={<ProfilePage />} />
       </Route>
     </Routes>

@@ -1,12 +1,13 @@
+import { useSocial } from "../../contexts/socialContext";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../components/common/ui/Button";
 import { useGoals } from "../../contexts/goalContext";
-import { mockUsers } from "../../data/socialMockData";
 import { formatDate } from "../../utils/date";
 import styles from "../GoalSocial.module.css";
 
 export default function ExplorePage() {
+  const { users } = useSocial();
   const { discoverableGoals, joinGoal, canJoin } = useGoals();
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
@@ -37,7 +38,7 @@ export default function ExplorePage() {
                 <span className={styles.badge}>{goal.visibility === "public" ? "전체 공개" : "친구 공개"}</span>
               </div>
               {goal.description && <p>{goal.description}</p>}
-              <p className={styles.meta}>{mockUsers.find((user) => user.id === goal.userId)?.displayName} · 목표량 {goal.targetAmount}{goal.unit}</p>
+              <p className={styles.meta}>{users.find((user) => user.id === goal.userId)?.displayName} · 목표량 {goal.targetAmount}{goal.unit}</p>
               <p className={styles.meta}>{goal.startDate} ~ {goal.endDate}</p>
               {canJoin(goal) ? (
                 <div className={styles.actions}><Button onClick={() => handleJoin(goal)}>같이하기</Button></div>
