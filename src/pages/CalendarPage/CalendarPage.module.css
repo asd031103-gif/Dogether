@@ -15,8 +15,8 @@
   gap: var(--spacing-lg);
 }
 
-/* 화면 폭 1100px 이하: 1칸으로 (위아래로 쌓기) */
-@media (max-width: 1100px) {
+/* 화면 폭 960px 이하: 1칸으로 (2026-11-27 사이드바 빼고 남는 폭 기준, 1280 노트북은 2칸) */
+@media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -72,7 +72,7 @@
 
 /* 월 보기 칸 높이: 칩 2개 + 여백 (시안) */
 .calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
-  min-height: calc(var(--spacing-2xl) * 2 + var(--spacing-lg));
+  min-height: clamp(calc(var(--spacing-2xl) + var(--spacing-xl)), calc((100dvh - 260px) / 6), calc(var(--spacing-2xl) * 2 + var(--spacing-lg))); /* 2026-11-27 낮은 화면에선 칸을 줄여 6주가 한 화면에 */
 }
 
 /* 날짜 숫자: 칸 오른쪽 위, 동그라미 모양 자리 (월 보기만 — 주·일의 종일 줄엔 숫자가 없어서 빈 점이 생김) */
@@ -159,12 +159,12 @@
   color: inherit; /* FullCalendar 기본 흰 글자 대신 아래 카테고리 글자색 */
 }
 
-.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study); }
-.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise); }
-.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading); }
-.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project); }
-.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc); }
-.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom); } /* 사용자가 추가한 카테고리 */
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study-chart); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise-chart); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading-chart); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project-chart); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc-chart); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom-chart); } /* 사용자가 추가한 카테고리 */
 
 /* 칩 안: [제목 … ] [14:00] — 칸이 좁으면 제목만 말줄임, 시각은 항상 보이게 */
 .chipText {
@@ -260,7 +260,7 @@
 /* 할 일 칩: 흰 바탕 + 카테고리 색 테두리, 진한 제목 (일정 = 채운 칩, 할 일 = 테두리 칩으로 구분)
    카테고리 색 클래스보다 아래에 둬서 바탕·글자색을 덮는다 */
 .todoChip {
-  border: 1px solid color-mix(in srgb, var(--category-color) 20%, transparent); /* 카테고리 색을 연하게 (○는 진한 색 그대로) */
+  border: 1px solid color-mix(in srgb, var(--category-color) 65%, transparent); /* 카테고리 색을 조금 연하게 */
   background: var(--color-surface);
   color: var(--color-text);
 }
@@ -281,7 +281,7 @@
   border: 1px solid currentColor;
   border-radius: var(--radius-full);
   background: transparent;
-  border-color: color-mix(in srgb, var(--category-color) 50%, transparent); /* ○ = 카테고리 색을 반만 (테두리보다는 진하게) */
+  border-color: color-mix(in srgb, var(--category-color) 85%, var(--color-text)); /* ○ = 카테고리 색을 살짝 진하게 (흰 칸에서 잘 보이게) */
   color: inherit;
   font-size: var(--font-size-xs);
   line-height: 1;

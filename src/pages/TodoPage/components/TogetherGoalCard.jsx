@@ -24,7 +24,7 @@ export default function TogetherGoalCard() {
       <section className={`${cardStyles.card} ${styles.together}`}>
         <h2 className={styles.label}>함께하는 목표</h2>
         <p className={styles.empty}>함께하는 목표가 아직 없어요.</p>
-        <Link to="/explore" className={styles.link}>목표 탐색</Link>
+        <Link to="/explore" className={`${styles.link} ${styles.emptyLink}`}>목표 둘러보기 →</Link>
       </section>
     );
   }
@@ -87,8 +87,8 @@ export default function TogetherGoalCard() {
       )}
 
       <div className={styles.footer}>
-        <Link to={`/goals/${myGoal.id}`} className={styles.link}>목표 상세</Link>
-        <Link to="/socials" className={styles.link}>같이하기 보기</Link>
+        <Link to="/socials" className={styles.link}>같이하기 보기 →</Link>
+        <Link to={`/goals/${myGoal.id}`} className={styles.link}>상세 보기 →</Link>
       </div>
     </section>
   );

@@ -24,9 +24,9 @@
 }
 
 /* 카테고리 색 (홈 칩과 같은 토큰) */
-.study { background: var(--color-category-study); }
-.exercise { background: var(--color-category-exercise); }
-.reading { background: var(--color-category-reading); }
-.project { background: var(--color-category-project); }
-.etc { background: var(--color-category-etc); }
-.custom { background: var(--color-category-custom); } /* 사용자가 추가한 카테고리 */
+.study { background: var(--color-category-study-chart); }
+.exercise { background: var(--color-category-exercise-chart); }
+.reading { background: var(--color-category-reading-chart); }
+.project { background: var(--color-category-project-chart); }
+.etc { background: var(--color-category-etc-chart); }
+.custom { background: var(--color-category-custom-chart); } /* 사용자가 추가한 카테고리 */

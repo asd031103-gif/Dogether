@@ -167,19 +167,19 @@
   white-space: nowrap;
 }
 
-.study { background: var(--color-category-study-bg); color: var(--color-category-study); }
-.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
-.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
-.project { background: var(--color-category-project-bg); color: var(--color-category-project); }
-.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
-.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); }
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study-chart); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise-chart); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading-chart); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project-chart); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc-chart); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom-chart); }
 
-/* 일정 줄 앞 카테고리 색 점: 위 카테고리 클래스의 글자색(진한 색)으로 칠함
+/* 일정 줄 앞 카테고리 색 점: 차트와 같은 부드러운 카테고리 색 (2026-11-27)
    .eventRow .dot = 클래스 2개라 위 카테고리 바탕색(연한 색)보다 우선 */
 .eventRow .dot {
   flex-shrink: 0;
   width: var(--spacing-sm);
   height: var(--spacing-sm);
   border-radius: var(--radius-full);
-  background: currentColor;
+  background: var(--category-color);
 }

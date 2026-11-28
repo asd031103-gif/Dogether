@@ -18,7 +18,7 @@ export default function WeeklyGoalCard() {
       <section className={`${cardStyles.card} ${styles.weekly}`}>
         <h2 className={styles.label}>주간 목표</h2>
         <p className={styles.empty}>이번 주 목표가 아직 없어요.</p>
-        <Link to="/goals" state={{ periodType: "week" }} className={styles.link}>목표 만들기</Link>
+        <Link to="/goals" state={{ periodType: "week" }} className={styles.link}>목표 만들기 →</Link>
       </section>
     );
   }
@@ -31,9 +31,13 @@ export default function WeeklyGoalCard() {
 
   return (
     <section className={`${cardStyles.card} ${styles.weekly}`}>
-      <h2 className={styles.label}>
-        주간 목표 · {remainingDays >= 0 ? `${remainingDays}일 남음` : "종료"}
-      </h2>
+      {/* 2026-11-26 남은 날은 함께하는 목표 카드처럼 D-day 알약 */}
+      <div className={styles.header}>
+        <h2 className={styles.label}>
+          주간 목표 · <span className={styles.goalTitle}>{goal.title}</span>
+        </h2>
+        <span className={styles.dday}>{remainingDays >= 0 ? `D-${remainingDays}` : "종료"}</span>
+      </div>
       <p className={styles.value}>
         {percent}%{" "}
         <span className={styles.unit}>
@@ -44,7 +48,7 @@ export default function WeeklyGoalCard() {
       <div className={styles.bar}>
         <div className={styles.fill} style={{ width: `${percent}%` }} />
       </div>
-      <Link to={`/goals/${goal.id}`} className={styles.link}>{goal.title} 상세 보기</Link>
+      <Link to={`/goals/${goal.id}`} className={styles.link}>상세 보기 →</Link>
     </section>
   );
 }

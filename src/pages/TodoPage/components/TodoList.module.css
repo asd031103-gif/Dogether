@@ -96,6 +96,9 @@
 /* 목록 아래 "다음 주 이후 할 일 N개 · 캘린더에서 보기 →" (D16): 위에 얇은 선
    안내 글은 연한 회색, 누르는 부분만 파랑 (파랑 = 누를 수 있음 규칙) */
 .later {
+  display: flex; /* 2026-11-26 안내 글 왼쪽, 링크 오른쪽 (홈 카드 링크 통일) */
+  justify-content: space-between;
+  align-items: center;
   margin: var(--spacing-sm) 0 0;
   padding-top: var(--spacing-sm);
   border-top: 1px solid var(--color-border);

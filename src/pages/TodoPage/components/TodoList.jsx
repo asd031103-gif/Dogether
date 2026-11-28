@@ -198,7 +198,7 @@ export default function TodoList({ onTimerClick }) {
 
       {laterCount > 0 && (
         <p className={styles.later}>
-          다음 주 이후 할 일 {laterCount}개 ·{" "}
+          <span>다음 주 이후 할 일 {laterCount}개</span>
           <Link className={styles.laterLink} to="/calendar">
             캘린더에서 보기 →
           </Link>
