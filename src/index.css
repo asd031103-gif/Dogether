@@ -118,6 +118,46 @@
   --color-medal-bronze: #a0582c;
   --color-medal-bronze-bg: #f8e6da;
   --podium-place-width: 96px; /* 단상 한 칸 최대 폭 */
+  /* 보상 메달 (홈 인사말 옆·메달 모음 창). plate = 핑킹 판, inner = 안쪽 원, icon = 아이콘, text = 꼬리표 글자 */
+  --color-reward-todo-plate: #cfe0fd;
+  --color-reward-todo-inner: #e6effe;
+  --color-reward-todo-icon: #4b7fe0;
+  --color-reward-todo-text: #2f63d6;
+  --color-reward-timer-plate: #c9ecdc;
+  --color-reward-timer-inner: #e4f6ee;
+  --color-reward-timer-icon: #2e8f68;
+  --color-reward-timer-text: #0b7752;
+  --color-reward-goal-plate: #ddd2fb;
+  --color-reward-goal-inner: #efe9fd;
+  --color-reward-goal-icon: #7c5bd6;
+  --color-reward-goal-text: #6f45d9;
+  /* 받은 히든 메달: 연한 금빛 + 리본 꼬리 */
+  --color-reward-hidden-plate: #f3e3b8;
+  --color-reward-hidden-inner: #fbf3dd;
+  --color-reward-hidden-icon: #b7791f;
+  --color-reward-hidden-text: #8a5a12;
+  --color-reward-hidden-tail: #e8cf91;
+  --color-reward-hidden-tail-light: #efdaa8;
+  --color-reward-hidden-card: #fdf8ec; /* 모음 창 히든 칸 바탕 */
+  --color-reward-hidden-line: #e0c27a; /* 모음 창 히든 칸 점선 · "히든 메달" 글자는 --color-reward-hidden-text */
+  /* 못 받은 메달 (회색) */
+  --color-reward-locked-plate: #e3e6ea;
+  --color-reward-locked-inner: #f1f2f4;
+  --color-reward-locked-icon: #b4bac3;
+  /* 못 받은 히든 메달 (?만 보이는 더 연한 회색 + 리본 꼬리) */
+  --color-reward-secret-plate: #eceef1;
+  --color-reward-secret-inner: #f5f6f8;
+  --color-reward-secret-icon: #c3c8cf; /* ? 글자 · 모음 창 세로선 · 점점점 */
+  --color-reward-secret-tail: #e1e4e8;
+  --color-reward-secret-tail-light: #e7e9ec;
+  --color-reward-secret-card: #fbf9f4; /* 모음 창 못 받은 히든 칸 바탕 */
+  --color-reward-secret-line: #e8d6a8; /* 〃 점선 */
+  --color-reward-stage-dot: #d5d9df; /* 등급 줄 남은 시기 점 */
+  --shadow-reward-medal: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.08)); /* 받은 메달 그림자 (filter 값) */
+  --reward-medal-size-sm: 36px; /* 홈 인사말 옆 */
+  --reward-medal-size-lg: 72px; /* 메달 모음 창 */
+  --reward-modal-width: 720px; /* 메달 모음 창 폭 (공통 모달 480px보다 넓게) */
+  --reward-group-icon-size: 26px; /* 모음 창 묶음 제목 동그라미 */
   --home-todo-card-height: 490px;
   --color-priority-high: #e11d48; /* 높음 = 빨강 굵게 */
   --color-priority-high-bg: #fee2e2;
