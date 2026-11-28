@@ -37,7 +37,8 @@ const FriendList = ({
               {friend.displayName} (@{friend.username})
 
               <Button
-                variant="text"
+                variant="secondary"
+                className={styles.danger}
                 onClick={() => onRemove(friend.id)}
               >
                 친구 삭제
