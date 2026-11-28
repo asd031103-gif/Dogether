@@ -5,9 +5,9 @@
   align-items: stretch;
   gap: var(--spacing-lg);
   width: 100%;
-  max-width: 1424px;
+  max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
   margin-inline: auto;
-  padding-top: 20px;
+  padding: var(--page-padding);
 }
 
 .timer > section {
@@ -21,7 +21,7 @@
   text-align: center;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 960px) {
   .timer {
     grid-template-columns: minmax(0, 700px);
   }
@@ -33,7 +33,7 @@
   align-items: center;
   gap: var(--spacing-2xl);
   width: min(100%, 700px);
-  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  padding: var(--spacing-lg);
 }
 
 .timerCard > :first-child {

@@ -7,6 +7,7 @@ function StatisticsSetting({
     period,
     selectedDate,
     statisticsType,
+    range,
     onChangePeriod,
     onChangeDate,
     onChangeStatisticsType, }) {
@@ -25,6 +26,8 @@ function StatisticsSetting({
                 value={statisticsType}
                 onChange={onChangeStatisticsType}
             />
+
+            <p className={styles.range}>{range.startDate} ~ {range.endDate}</p>
         </div>
    
 
