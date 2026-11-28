@@ -1,9 +1,15 @@
 .greeting {
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* 인사말·보상 칸 세로 가운데 (시안 A안) */
   justify-content: space-between;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
 }
 
 .title {
