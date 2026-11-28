@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import { useSocial } from "../../contexts/socialContext";
 import { useTodos } from "../../contexts/todoContext";
+import { mockUsers } from "../../data/socialMockData";
 import { formatDate, getWeekDates } from "../../utils/date";
 import styles from "./TodoPage.module.css";
 import GreetingHeader from "./components/GreetingHeader";
@@ -25,7 +27,8 @@ function countStreak(practicedDates) {
 }
 
 function TodoPage() {
-  const displayName = "유빈";
+  const { currentUserId } = useSocial();
+  const displayName = mockUsers.find((user) => user.id === currentUserId)?.displayName ?? "사용자";
   const { visitDates } = useTodos();
   const navigate = useNavigate();
   const today = formatDate();
