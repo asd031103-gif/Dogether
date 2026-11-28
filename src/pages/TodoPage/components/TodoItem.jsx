@@ -29,7 +29,8 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
   // 마우스를 올리면 title로 "시작 시각 / 예상 시간" 글자가 뜬다
   const timeParts = [
     todo.scheduledTime && { key: "start", title: "시작 시각", icon: <InfoIcon name="clock" className={styles.clockIcon} />, text: todo.scheduledTime },
-    duration && { key: "duration", title: "예상 시간", icon: <InfoIcon name="timer" className={styles.clockIcon} />, text: duration },
+    // 캘린더(isCompact)에서는 예상 시간 숨김: 언제 하는지(시각)만, 얼마나 걸리는지는 홈에서 (2026-11-28)
+    !isCompact && duration && { key: "duration", title: "예상 시간", icon: <InfoIcon name="timer" className={styles.clockIcon} />, text: duration },
   ].filter(Boolean);
 
   const categoryKey = getCategoryStyleKey(todo.categoryId);
@@ -70,7 +71,8 @@ export default function TodoItem({ todo, categoryName, onToggle, onOpen, onStart
           </span>
         )}
         {/* 메모가 있으면 회색 메모 아이콘만 (상세 창 메모 아이콘과 같은 그림, 마우스 올리면 내용) */}
-        {todo.memo && (
+        {/* 캘린더(isCompact)에서는 메모 아이콘도 숨김 — 좁은 패널 (2026-11-28) */}
+        {todo.memo && !isCompact && (
           <span className={styles.memoIcon} title={todo.memo} role="img" aria-label="메모 있음">
             <InfoIcon name="memo" className={styles.clockIcon} />
           </span>

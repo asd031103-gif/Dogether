@@ -22,6 +22,8 @@
   --color-text-disabled: #a3a9b3;
   --color-border: #e5e8ec; /* 무채색 테두리 */
   --color-surface-hover: #f8f9fa;
+  --color-inset-bg: #f6f7f9; /* 카드 안 회색 박스(빈 상태·기록 줄·그룹·메시지): hover보다 한 단계 진하게 (2026-11-27) */
+  --color-inset-text: #4b5563; /* 회색 박스 안 보조 글자 (박스 바탕 대비 7:1) */
   --color-disabled-background: #eef0f3;
   --color-overlay: rgba(20, 30, 48, 0.4);
   --modal-width: 480px;
@@ -35,25 +37,33 @@
   --color-sunday: #dc2626; /* 약 4.8:1 (--color-danger #ef4444는 3.8:1이라 날짜 숫자엔 부족) */
 
   /* Category */
-  /* 카테고리: 색은 맑게(채도 유지), 밝기만 한 단계 내려 칩 글자 ↔ 칩 바탕 대비 모두 4.5:1 이상 (전엔 2.2~4.6) */
-  --color-category-study: #2f63d6;
-  --color-category-study-bg: #eaf1fe;
+  /* 카테고리: 맑지만 살짝 톤 다운, 기타는 갈색 대신 피치 (2026-11-27), 칩 글자 ↔ 바탕 대비 4.5:1 이상 (4.5~5.3) */
+  --color-category-study: #3a63b8;
+  --color-category-study-bg: #eef3fd;
 
-  --color-category-exercise: #0b7752;
-  --color-category-exercise-bg: #e3f6ee;
+  --color-category-exercise: #1f7660;
+  --color-category-exercise-bg: #e8f6f1;
 
-  --color-category-reading: #c2336f;
-  --color-category-reading-bg: #fdebf2;
+  --color-category-reading: #ad4a72;
+  --color-category-reading-bg: #fbeef3;
 
-  --color-category-project: #6f45d9;
-  --color-category-project-bg: #f1ebfd;
+  --color-category-project: #6750c0;
+  --color-category-project-bg: #f2effc;
 
-  --color-category-etc: #ac4d08;
-  --color-category-etc-bg: #fef0e3;
+  --color-category-etc: #b5502e;
+  --color-category-etc-bg: #fdf0ea;
 
   /* 사용자가 추가한 카테고리: 회색 (기본 5개 색과 겹치지 않게) */
   --color-category-custom: var(--color-text-secondary);
   --color-category-custom-bg: var(--color-disabled-background);
+
+  /* 차트 막대·캘린더 점·범례용: 함께하기 단상처럼 부드러운 파스텔 (2026-11-27) */
+  --color-category-study-chart: #92afed;
+  --color-category-exercise-chart: #86ccb7;
+  --color-category-reading-chart: #edaac2;
+  --color-category-project-chart: #b4a6ed;
+  --color-category-etc-chart: #f3b89b;
+  --color-category-custom-chart: #c8cdd6;
 
   /* Spacing */
   --spacing-xs: 4px;
@@ -119,6 +129,7 @@
   --color-medal-bronze-bg: #f8e6da;
   --podium-place-width: 96px; /* 단상 한 칸 최대 폭 */
   --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px); /* 화면 높이에 맞춤 (2026-11-27) */
+  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px); /* 소셜 함께하는 목표 카드 최대 높이, 넘치면 카드 안 스크롤 (2026-11-27) */
   --color-priority-high: #e11d48; /* 높음 = 빨강 굵게 */
   --color-priority-high-bg: #fee2e2;
   --color-priority-medium: #475569; /* 보통 = 중간 회색 */
