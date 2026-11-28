@@ -1,4 +1,4 @@
-export const mockUsers = [
+export const testUsers = [
   {
     id: 101,
     username: "user101",
@@ -21,6 +21,15 @@ export const mockUsers = [
     bio: "새로운 목표에 도전하고 있어요.",
   },
 ];
+
+const exampleNames = ["민서", "지훈", "서연", "도윤", "하은", "지우", "현우", "수빈", "예린", "정우"];
+
+export const exampleUsers = exampleNames.map((displayName, index) => {
+  const id = 104 + index;
+  return { id, username: `user${id}`, displayName, profileImageUrl: null };
+});
+
+export const mockUsers = [...testUsers, ...exampleUsers];
 
 export const mockFriendships = [
   {

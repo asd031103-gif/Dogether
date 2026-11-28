@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { SocialContext } from "./socialContext";
-import { mockUsers, mockFriendships } from "../data/socialMockData";
+import { testUsers, mockFriendships } from "../data/socialMockData";
 
 const FRIENDSHIPS_KEY = "dogether-friendships";
 const USER_KEY = "dogether-demo-user";
@@ -17,7 +17,7 @@ function loadFriendships() {
 
 function loadUserId() {
   const saved = Number(sessionStorage.getItem(USER_KEY));
-  return mockUsers.some((user) => user.id === saved) ? saved : mockUsers[0].id;
+  return testUsers.some((user) => user.id === saved) ? saved : testUsers[0].id;
 }
 
 export default function SocialProvider({ children }) {
