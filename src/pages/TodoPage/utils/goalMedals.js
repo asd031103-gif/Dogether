@@ -186,3 +186,12 @@ export const goalMedals = [
     isEarned: ({ completedTogetherCount }) => completedTogetherCount >= 5,
   },
 ];
+
+export const goalMedalSeries = [
+  { name: "발자국", ids: [301, 304, 303] },
+  { name: "주간 정원", ids: [305, 306, 307] },
+  { name: "계획 지도", ids: [308, 309, 310] },
+  { name: "시간 모래시계", ids: [311, 312, 313] },
+  { name: "함께 걷기", ids: [314, 315, 316] },
+  { name: "추가 목표 달성", ids: [302] },
+];
