@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { TodoContext } from "./todoContext";
 import { useSocial } from "./socialContext";
 import { initialTodos, initialCategories } from "../data/todoData";
@@ -14,10 +14,15 @@ const CATEGORIES_KEY = "dogether-categories";
 function loadTodos() {
   try {
     const saved = localStorage.getItem(TODOS_KEY);
-    return saved ? JSON.parse(saved) : initialTodos;
+    return withDemoUser(saved ? JSON.parse(saved) : initialTodos);
   } catch {
-    return initialTodos;
+    return withDemoUser(initialTodos);
   }
+}
+
+// 사용자 구분 전 할 일(userId 1)은 테스트 사용자 A(101) 것 (goalProgress.js와 같은 규칙)
+function withDemoUser(todos) {
+  return todos.map((todo) => (todo.userId === 1 ? { ...todo, userId: 101 } : todo));
 }
 
 // 카테고리: 기본 5개 + 사용자가 추가한 것 (팀 합의 2026-11-21)
@@ -44,6 +49,8 @@ function loadNextId(todos) {
 export default function TodoProvider({ children }) {
   const { currentUserId } = useSocial();
   const [todos, setTodos] = useState(loadTodos);
+  // 바뀔 때만 새 배열 (타이머 훅이 todos가 바뀌면 다시 계산해서)
+  const myTodos = useMemo(() => todos.filter((todo) => todo.userId === currentUserId), [todos, currentUserId]);
   const [nextId, setNextId] = useState(() => loadNextId(todos));
   const [categories, setCategories] = useState(loadCategories);
   // 앱을 열 때 한 번 "오늘 접속"을 기록한다. Provider가 앱 전체를 감싸서 어느 페이지로 들어와도 기록된다.
@@ -119,8 +126,9 @@ export default function TodoProvider({ children }) {
 
   return (
     <TodoContext.Provider
-      value={{ todos , 
-             allTodos : todos, 
+      // todos = 지금 사용자 할 일만 (홈·캘린더·타이머가 같은 목록), allTodos = 전부 (함께하는 목표 진행률용)
+      value={{ todos: myTodos,
+             allTodos : todos,
              addTodo,
              updateTodo,
              deleteTodo,
