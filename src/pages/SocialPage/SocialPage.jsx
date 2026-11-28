@@ -136,7 +136,7 @@ const SocialPage = () => {
                       <span>{sender?.displayName ?? "알 수 없는 사용자"}</span>
                       <div className={styles.actions}>
                         <Button onClick={() => handleRespondRequest(request.id, "accepted")}>수락</Button>
-                        <Button variant="secondary" onClick={() => handleRespondRequest(request.id, "declined")}>거절</Button>
+                        <Button variant="secondary" className={styles.danger} onClick={() => handleRespondRequest(request.id, "declined")}>거절</Button>
                       </div>
                     </li>
                   );

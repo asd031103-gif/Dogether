@@ -30,7 +30,7 @@ export default function TogetherGroups() {
           </ul>
           {goal.userId !== currentUserId && (
             <div className={styles.actions}>
-              <Button variant="secondary" onClick={() => leaveGroup(id)}>그룹 나가기</Button>
+              <Button variant="secondary" className={styles.danger} onClick={() => leaveGroup(id)}>그룹 나가기</Button>
             </div>
           )}
         </article>

@@ -37,7 +37,7 @@ export default function GoalCard({ goal, progress, onDelete, onEdit, pinType, on
             </Button>
           )}
           {onEdit && <Button variant="secondary" onClick={() => onEdit(goal.id)}>수정</Button>}
-          {onDelete && <Button variant="text" className={styles.danger} onClick={() => onDelete(goal.id)}>삭제</Button>}
+          {onDelete && <Button variant="secondary" className={styles.danger} onClick={() => onDelete(goal.id)}>삭제</Button>}
         </div>
       )}
     </article>
