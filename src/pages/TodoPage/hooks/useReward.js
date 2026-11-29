@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { useGoals } from "../../../contexts/goalContext";
 import { useTodos } from "../../../contexts/todoContext";
 import { formatDateTime } from "../../../utils/date";
-import { loadTimerRecords } from "../../../utils/timerRecords";
+import { useSocial } from "../../../contexts/socialContext";
+import { getUserTimerRecords, loadTimerRecords } from "../../../utils/timerRecords";
 import { getGrade } from "../utils/grade";
 import { loadEarnedMedals, saveEarnedMedals } from "../utils/medalStore";
 import { todoMedals } from "../utils/todoMedals";
@@ -20,9 +21,9 @@ const GROUPS = [
   { key: "goal", title: "목표" },
 ];
 
-function readTimerRecords() {
+function readTimerRecords(userId) {
   try {
-    return loadTimerRecords();
+    return getUserTimerRecords(loadTimerRecords(), userId);
   } catch {
     return [];
   }
@@ -34,11 +35,15 @@ function getEarnedAt(earnedMedals, medalId) {
 }
 
 export default function useReward() {
+  const { currentUserId } = useSocial();
   const { todos } = useTodos();
-  const { myGoals, getProgress } = useGoals();
-  const data = { todos, timerRecords: readTimerRecords(), goals: myGoals, getProgress };
+  const { myGoals, getProgress, getCompletedTogetherCount } = useGoals();
+  const data = {
+    todos, timerRecords: readTimerRecords(currentUserId), goals: myGoals, getProgress,
+    completedTogetherCount: getCompletedTogetherCount(),
+  };
 
-  const savedMedals = loadEarnedMedals();
+  const savedMedals = loadEarnedMedals(currentUserId);
   const now = formatDateTime(); // 일시는 utils/date.js로 (팀 규칙)
   const newMedals = ALL_MEDALS.filter(
     (medal) => getEarnedAt(savedMedals, medal.id) === null && medal.isEarned(data),
@@ -46,7 +51,7 @@ export default function useReward() {
   const earnedMedals = [...savedMedals, ...newMedals];
 
   useEffect(() => {
-    if (newMedals.length > 0) saveEarnedMedals(earnedMedals);
+    if (newMedals.length > 0) saveEarnedMedals(currentUserId, earnedMedals);
   });
 
   const medals = ALL_MEDALS.map((medal) => ({ ...medal, earnedAt: getEarnedAt(earnedMedals, medal.id) }));

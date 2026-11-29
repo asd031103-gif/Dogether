@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useSocial } from "../../../contexts/socialContext";
 import { useLocation } from "react-router-dom";
 import Button from "../../../components/common/ui/Button";
 import styles from "../../GoalSocial.module.css";
 
 const GoalForm = ({ onSubmit, initialData = null }) => {
+  const { preferences } = useSocial();
   const { state } = useLocation();
   const requestedPeriod = ["day", "week", "month", "year"].includes(state?.periodType)
     ? state.periodType : "year";
@@ -16,7 +18,7 @@ const GoalForm = ({ onSubmit, initialData = null }) => {
   periodType: initialData?.periodType ?? requestedPeriod,
   startDate: initialData?.startDate ?? "",
   endDate: initialData?.endDate ?? "",
-  visibility: initialData?.visibility ?? "private",
+  visibility: initialData?.visibility ?? preferences.goalVisibility ?? "private",
 }));
 
   const handleChange = (e) => {

@@ -292,3 +292,52 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Follow the system theme unless the user explicitly selects a theme. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #14171d;
+  --color-surface: #20252e;
+  --color-text: #eef2f8;
+  --color-text-secondary: #b4bdcc;
+  --color-text-disabled: #929daf;
+  --color-border: #424c5c;
+  --color-surface-hover: #292f3b;
+  --color-disabled-background: #303846;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-primary-light: #263c65;
+  --color-link: #a0c5ff;
+  --color-saturday: #a0c5ff;
+  --color-sunday: #ff9d9d;
+  --gradient-streak: linear-gradient(90deg, #263c65, #303e5b);
+  --gradient-streak-vertical: linear-gradient(180deg, #263c65, #303e5b);
+  --color-streak-border: #40577d;
+  --fc-page-bg-color: var(--color-surface);
+  --fc-border-color: var(--color-border);
+  --fc-neutral-bg-color: var(--color-surface-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-background: #14171d;
+    --color-surface: #20252e;
+    --color-text: #eef2f8;
+    --color-text-secondary: #b4bdcc;
+    --color-text-disabled: #929daf;
+    --color-border: #424c5c;
+    --color-surface-hover: #292f3b;
+    --color-disabled-background: #303846;
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --color-primary-light: #263c65;
+    --color-link: #a0c5ff;
+    --color-saturday: #a0c5ff;
+    --color-sunday: #ff9d9d;
+    --gradient-streak: linear-gradient(90deg, #263c65, #303e5b);
+    --gradient-streak-vertical: linear-gradient(180deg, #263c65, #303e5b);
+    --color-streak-border: #40577d;
+    --fc-page-bg-color: var(--color-surface);
+    --fc-border-color: var(--color-border);
+    --fc-neutral-bg-color: var(--color-surface-hover);
+  }
+}

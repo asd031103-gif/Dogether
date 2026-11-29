@@ -9,7 +9,19 @@
 .side {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .greeting {
+    flex-wrap: wrap;
+  }
+
+  .side {
+    margin-inline-start: auto;
+  }
 }
 
 .title {

@@ -1,7 +1,8 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import modalStyles from "../../../components/common/ui/Modal.module.css";
 import { formatMonthDay } from "../../../utils/date";
 import { STAGES } from "../utils/grade";
+import { goalMedalSeries } from "../utils/goalMedals";
 import Medal from "./Medal";
 import styles from "./MedalCollectionModal.module.css";
 
@@ -131,6 +132,7 @@ function GradeSection({ grade }) {
 
 export default function MedalCollectionModal({ reward, onClose }) {
   const { grade, groups } = reward;
+  const [seriesName, setSeriesName] = useState(goalMedalSeries[0].name);
 
   return (
     <div className={modalStyles.overlay} onClick={onClose}>
@@ -152,7 +154,12 @@ export default function MedalCollectionModal({ reward, onClose }) {
           {groups.map((group) => {
             const basicMedals = group.medals.filter((medal) => !medal.isHidden);
             const hiddenMedal = group.medals.filter((medal) => medal.isHidden)[0];
-            const shown = basicMedals.slice(0, 3);
+            const sorted = basicMedals.toSorted((a, b) => Number(Boolean(b.earnedAt)) - Number(Boolean(a.earnedAt)));
+            const isGoalGroup = group.key === "goal";
+            const series = goalMedalSeries.find(({ name }) => name === seriesName);
+            const shown = isGoalGroup
+              ? series.ids.map((id) => basicMedals.find((medal) => medal.id === id)).filter(Boolean)
+              : sorted.slice(0, 3);
 
             return (
               <section key={group.key} className={styles.group} aria-labelledby={`medal-group-${group.key}`}>
@@ -164,6 +171,15 @@ export default function MedalCollectionModal({ reward, onClose }) {
                   </span>
                   {group.title}
                 </h3>
+
+                {isGoalGroup && (
+                  <label className={styles.seriesPicker}>
+                    목표 메달 계열
+                    <select value={seriesName} onChange={(event) => setSeriesName(event.target.value)}>
+                      {goalMedalSeries.map(({ name }) => <option key={name}>{name}</option>)}
+                    </select>
+                  </label>
+                )}
 
                 <div className={styles.grid}>
                   <p className={styles.basicLabel}>기본 메달 <span>{countText(basicMedals)}</span></p>

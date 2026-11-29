@@ -3,14 +3,16 @@ import { GoalContext } from "./goalContext";
 import { useTodos } from "./todoContext";
 import { useSocial } from "./socialContext";
 import { formatDate, formatDateTime } from "../utils/date";
-import { canDiscoverGoal, canJoinGoal, getTogetherGroups } from "../utils/togetherProgress";
-import { mockGoals } from "../data/goalMockData";
+import { canDiscoverGoal, canJoinGoal, countCompletedTogetherGroups, getTogetherGroups } from "../utils/togetherProgress";
+import { addExploreExamples, mockGoals } from "../data/goalMockData";
 import { calculateGoalProgress } from "../utils/goalProgress";
 import { getTimerRecordSnapshot, subscribeToTimerRecords } from "../utils/timerRecords";
 
 import { GOALS_KEY, nextGoalId } from "../utils/goalStorage";
 import { clearChangedHomePins, getHomePinType, updateGoalForOwner } from "../utils/homeGoal";
 import { GOAL_RECORDS_KEY, loadGoalRecords } from "../utils/goalRecords";
+
+const EXPLORE_EXAMPLES_KEY = "dogether-explore-examples-v1";
 
 function loadGoals() {
   try {
@@ -27,13 +29,18 @@ function loadGoals() {
 export default function GoalProvider({ children }) {
   const { allTodos } = useTodos();
   const { currentUserId, friendships } = useSocial();
-  const [goals, setGoals] = useState(loadGoals);
   const [goalRecords, setGoalRecords] = useState(() => loadGoalRecords(localStorage));
+  const [goals, setGoals] = useState(() => {
+    const storedGoals = loadGoals();
+    return localStorage.getItem(EXPLORE_EXAMPLES_KEY) ? storedGoals
+      : addExploreExamples(storedGoals, nextGoalId(storedGoals, allTodos, goalRecords));
+  });
   const records = useSyncExternalStore(subscribeToTimerRecords, getTimerRecordSnapshot);
   const myGoals = goals.filter((goal) => goal.userId === currentUserId);
 
   useEffect(() => {
     localStorage.setItem(GOALS_KEY, JSON.stringify(goals));
+    localStorage.setItem(EXPLORE_EXAMPLES_KEY, "1");
   }, [goals]);
 
   function addGoal(input) {
@@ -80,6 +87,7 @@ export default function GoalProvider({ children }) {
   const getPinType = (goal) => getHomePinType(goal, goals);
   const discoverableGoals = goals.filter((goal) => canDiscoverGoal(goal, currentUserId, friendships));
   const togetherGroups = getTogetherGroups(goals, friendships, currentUserId, getProgress);
+  const getCompletedTogetherCount = () => countCompletedTogetherGroups(togetherGroups, goals, formatDate(), getProgress);
   const canJoin = (goal) => canJoinGoal(goal, currentUserId, goals, friendships, formatDate());
 
   function joinGoal(sourceId) {
@@ -106,7 +114,7 @@ export default function GoalProvider({ children }) {
   return (
     <GoalContext.Provider value={{
       myGoals, addGoal, updateGoal, deleteGoal, getProgress, addGoalRecord, getPinType,
-      discoverableGoals, togetherGroups, canJoin, joinGoal, leaveGroup,
+      discoverableGoals, togetherGroups, getCompletedTogetherCount, canJoin, joinGoal, leaveGroup,
     }}>
       {children}
     </GoalContext.Provider>

@@ -36,3 +36,16 @@ export function getTogetherGroups(goals, friendships, viewerId, getProgress) {
     }];
   });
 }
+
+export function countCompletedTogetherGroups(groups, goals, today, getProgress) {
+  const goalsById = new Map(goals.map((goal) => [goal.id, goal]));
+  return groups.filter(({ goal, participants }) =>
+    goal.endDate < today && participants.length >= 2 && participants.every(({ goalId }) => {
+      const member = goalsById.get(goalId);
+      return member && getProgress(member, {
+        startDate: member.startDate,
+        endDate: goal.endDate,
+      }).progressRate >= 100;
+    })
+  ).length;
+}

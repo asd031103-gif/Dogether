@@ -12,9 +12,9 @@ export default function GreetingHeader({ displayName }) {
         <p className={styles.description}>할 일을, 함께.</p>
       </div>
 
-      {/* 2026-11-26 오른쪽: 등급·메달 (알림 종은 태규님이 이 칸 안에 추가 예정) */}
       <div className={styles.side}>
         <RewardSummary />
+        <HomeNotifications />
       </div>
     </section>
   );
