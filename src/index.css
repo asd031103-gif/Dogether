@@ -1,3 +1,4 @@
+/* Font */
 :root {
   font-family:
     Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -7,6 +8,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* Color */
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
   --color-primary-light: #eef4ff;
@@ -20,8 +22,8 @@
   --color-text-disabled: #a3a9b3;
   --color-border: #e5e8ec;
   --color-surface-hover: #f8f9fa;
-  --color-inset-bg: #f6f7f9;
-  --color-inset-text: #4b5563;
+  --color-inset-bg: #f6f7f9; /* 카드 안 회색 박스 바탕 */
+  --color-inset-text: #4b5563; /* 회색 박스 안 보조 글자 */
   --color-disabled-background: #eef0f3;
   --color-overlay: rgba(20, 30, 48, 0.4);
   --modal-width: 480px;
@@ -30,9 +32,11 @@
   --color-danger: #ef4444;
   --color-success: #22a873;
 
+  /* 요일 글자색 (토 파랑, 일 빨강) */
   --color-saturday: #2563eb;
   --color-sunday: #dc2626;
 
+  /* Category: 글자색 / -bg 칩 바탕 */
   --color-category-study: #3a63b8;
   --color-category-study-bg: #eef3fd;
 
@@ -48,9 +52,11 @@
   --color-category-etc: #b5502e;
   --color-category-etc-bg: #fdf0ea;
 
+  /* 사용자가 추가한 카테고리 (회색) */
   --color-category-custom: var(--color-text-secondary);
   --color-category-custom-bg: var(--color-disabled-background);
 
+  /* 차트 막대·캘린더 점·범례용 연한 색 */
   --color-category-study-chart: #92afed;
   --color-category-exercise-chart: #86ccb7;
   --color-category-reading-chart: #edaac2;
@@ -58,6 +64,7 @@
   --color-category-etc-chart: #f3b89b;
   --color-category-custom-chart: #c8cdd6;
 
+  /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
@@ -65,6 +72,7 @@
   --spacing-xl: 32px;
   --spacing-2xl: 40px;
 
+  /* Size */
   --sidebar-width: 200px;
   --button-height: 40px;
   --input-height: 40px;
@@ -78,11 +86,13 @@
   --icon-size-check: 20px;
   --priority-column-width: 36px;
 
+  /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-full: 999px;
 
+  /* Typography */
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
@@ -95,17 +105,21 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  /* Shadow */
   --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06);
   --shadow-modal: 0 4px 12px rgba(17, 24, 39, 0.08), 0 16px 40px rgba(17, 24, 39, 0.14);
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  /* 진행 막대 그라데이션 */
   --color-primary-soft: #60a5fa;
   --gradient-progress: linear-gradient(90deg, var(--color-primary), var(--color-primary-soft));
 
+  /* Home (TodoPage) */
   --gradient-streak: linear-gradient(90deg, #d2e2fd, #e0efff);
   --gradient-streak-vertical: linear-gradient(180deg, #d2e2fd, #e0efff);
   --color-streak-border: #e9f2ff;
   --font-size-display: 48px;
-  --color-participant-other: #cfd4db;
+  --color-participant-other: #cfd4db; /* 함께하는 목표: 다른 사람 막대 */
+  /* 함께하는 목표 단상 메달색 (-bg = 받침) */
   --color-medal-gold: #b7791f;
   --color-medal-gold-bg: #fdf1d3;
   --color-medal-silver: #6b7280;
@@ -113,6 +127,7 @@
   --color-medal-bronze: #a0582c;
   --color-medal-bronze-bg: #f8e6da;
   --podium-place-width: 96px;
+  /* 보상 메달: plate 바깥 판, inner 안쪽 원, icon 아이콘, text 꼬리표 글자 */
   --color-reward-todo-plate: #cfe0fd;
   --color-reward-todo-inner: #e6effe;
   --color-reward-todo-icon: #4b7fe0;
@@ -150,7 +165,8 @@
   --reward-modal-width: 720px;
   --reward-group-icon-size: 26px;
   --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px);
-  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px);
+  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px); /* 소셜 함께하는 목표 카드 높이 */
+  /* 중요도: 높음·보통·낮음 */
   --color-priority-high: #e11d48;
   --color-priority-high-bg: #fee2e2;
   --color-priority-medium: #475569;
@@ -163,10 +179,12 @@
   --color-section-bg: #f7f8fa;
   --section-accent-width: 3px;
 
+  /* Transition */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
 }
 
+/* Reset */
 *,
 *::before,
 *::after {
@@ -193,6 +211,7 @@ body {
   outline-offset: 3px;
 }
 
+/* 안쪽 스크롤바: 평소엔 투명, 마우스를 올리면 얇게 */
 body * {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -250,6 +269,7 @@ p {
   margin: 0;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 72px;
