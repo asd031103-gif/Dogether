@@ -1,5 +1,5 @@
 import Button from "../../../components/common/ui/Button";
-import styles from "../../GoalSocial.module.css";
+import styles from "../../shared/GoalSocial.module.css";
 
 const FriendList = ({
   users,

@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useGoals } from "../../contexts/goalContext";
 import GoalCard from "./components/GoalCard";
 import GoalForm from "./components/GoalForm";
-import styles from "../GoalSocial.module.css";
+import styles from "../shared/GoalSocial.module.css";
 
 export default function GoalPage() {
   const { myGoals, addGoal, updateGoal, deleteGoal, getProgress, getPinType } = useGoals();
