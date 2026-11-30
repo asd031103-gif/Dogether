@@ -17,6 +17,7 @@ export default function useTimerRecording(userId = null) {
       return { records: [], loadError: true };
     }
   });
+  // 이 함수는 AI를 활용하여 생성한 코드입니다.
   const records = useMemo(() => getUserTimerRecords(allRecords, userId), [allRecords, userId]);
 
   // 이 함수는 AI를 활용하여 생성한 코드입니다.
@@ -68,6 +69,7 @@ export default function useTimerRecording(userId = null) {
     }
   }, [records, todos, updateTodo , userId]);
 
+  // 이 함수는 AI를 활용하여 생성한 코드입니다.
   const getPendingSeconds = useCallback((measuredSeconds) => {
     const current = segment.current;
     if (current === null) return 0;

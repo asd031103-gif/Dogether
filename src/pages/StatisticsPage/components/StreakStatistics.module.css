@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  grid-template-rows: auto auto auto 1fr; /* 마지막 기록 칸이 남는 높이를 차지 */
+  grid-template-rows: auto auto auto 1fr; 
   gap: var(--spacing-lg);
   width: 100%;
   min-width: 0;
@@ -18,10 +18,6 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* 카드 안 정렬 (2026-11-27) — 박스 밖 글자는 카드 제목과 같은 선에서 시작, 박스 안 글자만 박스 안쪽 여백만큼 들어감
-   위: 전체 카테고리 중 최고 기록 / 구분선 아래: 카테고리 선택 + 고른 카테고리 기록 */
-
-/* 최고 연속 실천: 연한 바탕 한 줄 (이름 왼쪽, 값 오른쪽) */
 .section > h2 + div {
   display: flex;
   justify-content: space-between;
@@ -43,7 +39,7 @@
   color: var(--color-primary);
 }
 
-/* 카테고리 선택: 구분선 아래 첫 줄 (아래 기록만 바뀐다는 걸 보이게) */
+
 .section > label {
   display: flex;
   justify-content: space-between;
@@ -56,14 +52,14 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* 고른 카테고리 기록: 이름 왼쪽·값 오른쪽 목록 (최고 연속 줄과 같은 모양) */
+
 .section > label + div {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-/* 안내 문장은 카드 맨 아래에 붙임, 첫 줄(오늘 실천 여부)은 조금 진하게 */
+
 .section > label + div > dl + p {
   margin-top: auto;
   padding-top: var(--spacing-sm);
@@ -75,7 +71,7 @@
   margin-top: var(--spacing-sm);
 }
 
-/* "건강 실천 기록": 목록 위 작은 소제목 */
+
 .section > label + div h3 {
   margin: 0;
   color: var(--color-text);
@@ -107,7 +103,7 @@
   align-items: center;
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
-  background: var(--color-inset-bg); /* 줄마다 따로 연한 박스 (최고 연속 줄과 같은 모양) */
+  background: var(--color-inset-bg);
 }
 
 .section dt {

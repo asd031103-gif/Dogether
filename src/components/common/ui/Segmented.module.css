@@ -1,6 +1,4 @@
-/* 세그먼트: 이어 붙은 버튼 묶음에서 하나만 고른다
-   (예: 홈 기간 오늘·이번 주·이번 달, 할 일 폼 중요도 높음·보통·낮음)
-   segmented: 바깥 회색 틀(칸은 같은 너비로 나뉨) / segment: 칸 버튼 / active: 선택된 칸(흰 바탕 + 파란 글자) */
+
 .segmented {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
@@ -17,7 +15,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-xs);
-  min-height: calc(var(--button-height) - var(--spacing-sm)); /* 바깥 틀 포함 버튼 높이와 맞춤 */
+  min-height: calc(var(--button-height) - var(--spacing-sm)); 
   padding: 0 var(--spacing-sm);
   border: none;
   border-radius: var(--radius-sm);
