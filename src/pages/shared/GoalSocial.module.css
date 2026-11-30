@@ -370,13 +370,6 @@ form.panel > .actions {
   margin-right: auto;
 }
 
-/* 목표 카드 안 배치: 보조 정보(기간·설명)는 제목 아래 회색 작은 글씨 (홈 할 일 줄 시간·예상 시간처럼)
-   제목 ············ [공개 범위]
-   2026-01-01 ~ 2026-12-31
-   설명
-   0.0%  0 / 30권
-   ▬▬▬▬▬▬ 진행 막대
-   ──── [📌][수정] ········ [삭제] */
 :is(.goalColumns article.panel, .page > article.panel) > .meta {
   order: 0;
   margin-top: calc(var(--spacing-sm) * -1); /* 제목·기간·설명은 한 덩어리로 가깝게 */

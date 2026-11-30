@@ -289,7 +289,6 @@ p {
   }
 }
 
-/* Follow the system theme unless the user explicitly selects a theme. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-background: #14171d;
