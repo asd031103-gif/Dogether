@@ -1,4 +1,3 @@
-// 2026-11-26 보상 시스템: 등급 (완료한 할 일 개수, notes/보상 시스템 등급 정리.md)
 import { formatDate } from "../../../utils/date";
 
 export const STAGES = [
@@ -10,12 +9,13 @@ export const STAGES = [
 ];
 
 const LAST_LEVEL = 24;
-const DAILY_LIMIT = 10;
+const DAILY_LIMIT = 10; // 하루 최대 개수
 
 function getStepSize(level) {
   return 5 + level;
 }
 
+// 등급 점수 계산
 export function countGradePoints(todos) {
   const countByDay = {};
   for (let i = 0; i < todos.length; i++) {
@@ -33,6 +33,7 @@ export function countGradePoints(todos) {
   return total;
 }
 
+// 현재 등급
 export function getGrade(todos) {
   let points = countGradePoints(todos);
   let level = 0;
@@ -47,7 +48,6 @@ export function getGrade(todos) {
   const isMax = level === LAST_LEVEL;
   const need = getStepSize(level);
 
-  // 오늘 완료가 하루 한도(10개)를 채우면 더 체크해도 점수가 안 오르니 안내 (2026-11-27)
   const today = formatDate();
   const todayCount = todos.filter((todo) => todo.isCompleted && todo.completedAt && todo.completedAt.startsWith(today)).length;
   const isDailyFull = !isMax && todayCount >= DAILY_LIMIT;

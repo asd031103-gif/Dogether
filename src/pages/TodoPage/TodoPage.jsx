@@ -10,15 +10,17 @@ import WeeklyGoalCard from "./components/WeeklyGoalCard";
 import TodoList from "./components/TodoList";
 import TogetherGoalCard from "./components/TogetherGoalCard";
 
-const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"]; // getWeekDates 순서(일요일 시작)와 같게
+const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
 
-// 오늘(오늘 기록이 없으면 어제)부터 거꾸로 하루씩, 접속한 날이 몇 일 이어지나
+// 연속 접속일 계산
+// 듀오링고 연속 학습(스트릭) 기획 참고
+// 참고: MDN Date.setDate() - https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate
 function countStreak(practicedDates) {
   const day = new Date();
-  if (!practicedDates.has(formatDate(day))) day.setDate(day.getDate() - 1);
+  if (!practicedDates.includes(formatDate(day))) day.setDate(day.getDate() - 1);
 
   let streak = 0;
-  while (practicedDates.has(formatDate(day))) {
+  while (practicedDates.includes(formatDate(day))) {
     streak += 1;
     day.setDate(day.getDate() - 1);
   }
@@ -32,13 +34,12 @@ function TodoPage() {
   const navigate = useNavigate();
   const today = formatDate();
 
-  // 실천일 = 접속한 날 (팀 합의 2026-11-21). 이름은 명세 practiceSummary.practicedDates를 따른다
-  const practicedDates = new Set(visitDates);
+  const practicedDates = visitDates;
 
   const weekDays = getWeekDates().map((date, i) => ({
     dayName: DAY_NAMES[i],
     date: Number(date.slice(8)),
-    isPracticed: practicedDates.has(date),
+    isPracticed: practicedDates.includes(date),
     isToday: date === today,
   }));
 
@@ -53,14 +54,14 @@ function TodoPage() {
           weekDays={weekDays}
         />
 
-        {/* 왼쪽: 요약 카드 2개 + 오늘의 할 일 / 오른쪽: 함께하는 목표 */}
         <div className={styles.columns}>
           <div className={styles.mainColumn}>
             <div className={styles.summaryCards}>
               <TodayTodoSummaryCard />
               <WeeklyGoalCard />
             </div>
-            {/* 홈의 ▶: 타이머 화면이 이 할 일을 골라 둔 채로 열리게 id를 같이 넘긴다 */}
+            {/* 타이머로 이동 (할 일 id 같이 넘김) */}
+            {/* 참고: React Router useNavigate state - https://reactrouter.com/api/hooks/useNavigate */}
             <TodoList onTimerClick={(todo) => navigate("/timer", { state: { todoId: todo.id } })} />
           </div>
 

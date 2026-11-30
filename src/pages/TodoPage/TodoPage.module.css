@@ -33,7 +33,6 @@
   gap: var(--spacing-lg);
 }
 
-/* 좁은 화면: 세로로 쌓기 */
 @media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);

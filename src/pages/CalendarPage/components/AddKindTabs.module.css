@@ -1,4 +1,3 @@
-/* 탭 위치만 (모양은 공통 Segmented): 창 맨 위, 아래 입력칸과 간격 */
 .place {
   margin-bottom: var(--spacing-md);
 }

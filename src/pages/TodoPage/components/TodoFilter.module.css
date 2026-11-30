@@ -2,18 +2,15 @@
   margin-bottom: var(--spacing-sm);
 }
 
-/* 탭 버튼들 (공통 tabs 줄 안에서 왼쪽) */
 .statusTabs {
   display: flex;
   gap: var(--spacing-md);
 }
 
-/* 높음만 칩 위치만 (모양은 공통 Chip.module.css): 탭 줄 오른쪽 끝 */
 .chipPlace {
   margin-left: auto;
 }
 
-/* 높음만 앞 빨간 점: 할 일 줄 "높음" 글자색과 같은 토큰 */
 .highDot {
   flex-shrink: 0;
   width: var(--spacing-sm);

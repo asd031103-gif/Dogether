@@ -1,7 +1,5 @@
 import styles from "./Medal.module.css";
 
-// 2026-11-26 보상 시스템: 메달 그림 (색은 index.css 토큰만 — 팀 규칙)
-
 function makeScallop() {
   const points = [];
   for (let i = 0; i < 360; i++) {
@@ -49,7 +47,7 @@ export default function Medal({ group, earnedAt, isHidden, badgeText, size = "lg
   else if (isSecret) colorClass = styles.secret;
 
   const icon = isSpecial ? ICONS.calendar : ICONS[group];
-  const mark = "27"; // 히든 달력 숫자는 27로 고정 (설명 예시 "12월 27일"과 맞춤, 2026-11-27)
+  const mark = "27";
   const tag = isEarned ? badgeText : "???";
   const tagWidth = 12 + tag.length * 7;
 

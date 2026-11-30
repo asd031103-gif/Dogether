@@ -18,7 +18,6 @@ export default function TogetherGoalCard() {
       : [];
   }).toSorted((a, b) => compareHomeGoals(a.goal, b.goal))[0];
 
-  // 참여 중인 그룹이 없거나, 그룹에 내가 없으면
   if (!selection) {
     return (
       <section className={`${cardStyles.card} ${styles.together}`}>
@@ -29,13 +28,11 @@ export default function TogetherGoalCard() {
     );
   }
 
-  // 진행률 높은 순 (동점 기준은 협의 예정), 원본은 그대로 두고 복사본을 정렬
   const { goal: myGoal, me, participants } = selection;
   const ranked = participants.toSorted((a, b) => b.progressRate - a.progressRate);
   const remainingDays = getRemainingDays(myGoal.endDate);
   const remainingAmount = Number(Math.max(0, me.targetAmount - me.currentAmount).toFixed(2));
   const myRank = ranked.indexOf(me) + 1;
-  // 단상 순서: 2등 · 1등 · 3등 (가운데가 가장 높음). 3명이 안 되면 있는 사람만
   const podium = [ranked[1], ranked[0], ranked[2]]
     .map((person, i) => person && { person, rank: [2, 1, 3][i] })
     .filter(Boolean);
@@ -60,7 +57,6 @@ export default function TogetherGoalCard() {
         {myGoal.unit} 남음
       </p>
 
-      {/* 단상: 상위 3명만 (그룹 인원이 늘어도 모양 그대로) — 위에 이름·퍼센트, 아래 순위 받침 */}
       <ol className={styles.podium} aria-label="순위">
         {podium.map(({ person, rank }) => {
           const isMe = person.userId === currentUserId;
@@ -79,7 +75,6 @@ export default function TogetherGoalCard() {
         })}
       </ol>
 
-      {/* 내가 3등 밖이면 내 순위를 따로 한 줄 */}
       {myRank > 3 && (
         <p className={styles.myRank}>
           내 순위 <strong>{myRank}위</strong> · {Math.round(Math.min(me.progressRate, 100))}%

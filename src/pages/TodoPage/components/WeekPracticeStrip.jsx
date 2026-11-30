@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./WeekPracticeStrip.module.css";
 
-// 오늘 날짜 뒤에 까는 불꽃 (한 겹, 그라데이션 파랑 → 하늘)
-// viewBox를 4만큼 내려 잡아 그림이 위로 올라간다 (불꽃 몸통 = 숫자 위치)
-export function FlameIcon({ className = styles.flame }) { // 캘린더 주간 열도 같이 씀
+export function FlameIcon({ className = styles.flame }) {
   return (
     <svg className={className} viewBox="0 4 36 36" aria-hidden="true">
       <defs>
@@ -20,6 +18,8 @@ export function FlameIcon({ className = styles.flame }) { // 캘린더 주간 �
   );
 }
 
+// 주간 실천 띠
+// 듀오링고 연속 학습(스트릭) 기획 참고
 export default function WeekPracticeStrip({
   monthLabel,
   weekDays,
@@ -29,14 +29,12 @@ export default function WeekPracticeStrip({
 
   return (
     <section className={styles.strip}>
-      {/* ▾는 누를 수 있는 것처럼 보이는데 아무 동작이 없어서 뺌 — 이번 달 글자만 */}
       <strong className={styles.monthLabel}>{monthLabel}월</strong>
 
       <ol className={styles.weekDays}>
         {weekDays.map((day, i) => {
-          // 앞뒤 날도 접속했으면 띠를 칸 끝까지 이어 붙인다
-          const joinLeft = weekDays[i - 1]?.isPracticed;
-          const joinRight = weekDays[i + 1]?.isPracticed;
+          const joinLeft = i > 0 && weekDays[i - 1].isPracticed;
+          const joinRight = i < weekDays.length - 1 && weekDays[i + 1].isPracticed;
 
           return (
             <li className={styles.dayCell} key={day.date}>
@@ -48,7 +46,6 @@ export default function WeekPracticeStrip({
                     className={`${styles.band} ${joinLeft ? styles.joinLeft : ""} ${
                       joinRight ? styles.joinRight : ""
                     }`}
-                    // 한 주 전체에 걸친 그라데이션 중 이 칸 위치만 보이게
                     style={{ backgroundPosition: `${(i / 6) * 100}% 0` }}
                   />
                 )}

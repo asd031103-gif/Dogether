@@ -5,7 +5,6 @@
   gap: var(--spacing-sm);
 }
 
-/* 1줄: 대학생 · B ▓▓░░ B+까지 할 일 3개 */
 .gradeRow {
   display: flex;
   align-items: center;
@@ -40,7 +39,6 @@
   white-space: nowrap;
 }
 
-/* 2줄: 메달 3개 + 메달 모음 */
 .medalRow {
   display: flex;
   align-items: center;
