@@ -1,11 +1,10 @@
-/* 가로로 나열, 넘치면 다음 줄 */
 .legend {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm) var(--spacing-md);
   margin: var(--spacing-md) 0 0;
   padding: 0;
-  list-style: none; /* ul 기본 점(•) 없애기 */
+  list-style: none;
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
@@ -16,17 +15,15 @@
   gap: var(--spacing-xs);
 }
 
-/* 색 점 */
 .dot {
   width: var(--spacing-sm);
   height: var(--spacing-sm);
   border-radius: var(--radius-full);
 }
 
-/* 카테고리 색 (홈 칩과 같은 토큰) */
 .study { background: var(--color-category-study-chart); }
 .exercise { background: var(--color-category-exercise-chart); }
 .reading { background: var(--color-category-reading-chart); }
 .project { background: var(--color-category-project-chart); }
 .etc { background: var(--color-category-etc-chart); }
-.custom { background: var(--color-category-custom-chart); } /* 사용자가 추가한 카테고리 */
+.custom { background: var(--color-category-custom-chart); }

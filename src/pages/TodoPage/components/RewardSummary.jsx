@@ -5,7 +5,6 @@ import Medal from "./Medal";
 import MedalCollectionModal from "./MedalCollectionModal";
 import styles from "./RewardSummary.module.css";
 
-// 2026-11-26 보상 시스템: 홈 인사말 오른쪽 등급 + 최근 메달 (시안 A안)
 export default function RewardSummary() {
   const reward = useReward();
   const { grade, recentMedals } = reward;

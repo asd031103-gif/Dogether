@@ -3,7 +3,6 @@
   flex-direction: column;
 }
 
-/* 입력 줄 묶음: 줄 사이 16px, 아래에 버튼과 나누는 구분선 */
 .fields {
   display: flex;
   flex-direction: column;
@@ -12,7 +11,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* 상세 팝업과 같은 줄: 아이콘+라벨(88px 고정) + 입력칸 */
 .row {
   display: grid;
   grid-template-columns: calc(var(--spacing-2xl) * 2 + var(--spacing-sm)) minmax(0, 1fr);
@@ -41,7 +39,6 @@
   height: var(--spacing-md);
 }
 
-/* 새 카테고리 입력칸 + 추가·취소 */
 .newCategory {
   display: flex;
   align-items: center;
@@ -52,7 +49,6 @@
   flex: 1;
 }
 
-/* 중요도 칸 안의 색 점 (목록 뱃지와 같은 색) */
 .priorityDot {
   width: var(--spacing-sm);
   height: var(--spacing-sm);
@@ -63,7 +59,6 @@
 .medium { background: var(--color-priority-medium); }
 .low { background: var(--color-priority-low); }
 
-/* 예상 시간: [ 1 ] 시간 [ 30 ] 분 */
 .duration {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
@@ -98,7 +93,6 @@
   resize: vertical;
 }
 
-/* 하단 버튼: 같은 너비 두 개 (상세 팝업과 같은 크기) */
 .actions {
   display: flex;
   gap: var(--spacing-md);
@@ -148,7 +142,6 @@
   cursor: not-allowed;
 }
 
-/* 좁은 화면: 라벨을 입력칸 위로 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
 @media (max-width: 480px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
@@ -156,7 +149,6 @@
   }
 }
 
-/* 기간: [시작일] ~ [마감일] */
 .dateRange {
   display: flex;
   align-items: center;
@@ -169,7 +161,6 @@
   flex: 1;
 }
 
-/* "여러 날에 걸쳐 하기" 체크: 날짜 칸 바로 아래, 입력칸 시작선에 맞춤 */
 .rangeToggle {
   margin-top: calc(var(--spacing-sm) * -1);
 }

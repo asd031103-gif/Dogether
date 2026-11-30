@@ -1,8 +1,5 @@
 import { formatDate } from "../../../utils/date";
 
-// 2026-11-26 보상 시스템: 히든 메달 3개 (유빈) — 주제 "날짜와 딱 맞추기" (할 일 = 개수, 타이머 = 길이, 목표 = 마감일), 그림은 금빛 달력 하나
-// id: 191 할 일, 291 타이머, 391 목표
-
 export const hiddenMedals = [
   {
     id: 191,
@@ -12,7 +9,6 @@ export const hiddenMedals = [
     description: "12월엔 하루 딱 12개 완료",
     badgeText: "개수",
     isEarned: (data) => {
-      // 날짜별 완료 개수를 세서, 그날 개수가 그 달 숫자와 같은 날이 있는지
       const counts = {};
       for (let i = 0; i < data.todos.length; i++) {
         const todo = data.todos[i];

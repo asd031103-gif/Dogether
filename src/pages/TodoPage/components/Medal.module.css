@@ -1,4 +1,3 @@
-/* 메달 그림. 색은 아래 묶음·상태 클래스가 --plate 같은 변수에 토큰을 넣어 정한다 */
 .medal {
   display: inline-block;
   flex-shrink: 0;
@@ -22,7 +21,6 @@
 .tail { fill: var(--tail); }
 .tailLight { fill: var(--tail-light); }
 
-/* 받은 히든 메달: 안쪽 점선 테 */
 .ring {
   fill: none;
   stroke: var(--icon);
@@ -40,7 +38,6 @@
 .question,
 .mark { fill: var(--icon); }
 
-/* 받은 메달: 묶음 색 */
 .todo {
   --plate: var(--color-reward-todo-plate);
   --inner: var(--color-reward-todo-inner);
@@ -62,7 +59,6 @@
   --text: var(--color-reward-goal-text);
 }
 
-/* 받은 히든 메달: 연한 금빛 */
 .hidden {
   --plate: var(--color-reward-hidden-plate);
   --inner: var(--color-reward-hidden-inner);
@@ -72,7 +68,6 @@
   --tail-light: var(--color-reward-hidden-tail-light);
 }
 
-/* 못 받은 메달: 회색 */
 .locked {
   --plate: var(--color-reward-locked-plate);
   --inner: var(--color-reward-locked-inner);
@@ -80,7 +75,6 @@
   --text: var(--color-text-secondary);
 }
 
-/* 못 받은 히든 메달: 더 연한 회색 + ? */
 .secret {
   --plate: var(--color-reward-secret-plate);
   --inner: var(--color-reward-secret-inner);

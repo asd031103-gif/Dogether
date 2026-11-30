@@ -6,7 +6,7 @@
 
 .label {
   margin: 0;
-  overflow: hidden; /* 2026-11-26 목표 제목이 길면 한 줄에서 … */
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--font-size-sm);
@@ -14,7 +14,6 @@
   color: var(--color-text-secondary);
 }
 
-/* 머리 줄: [주간 목표 · 제목] ······ [D-3] */
 .header {
   display: flex;
   align-items: center;
@@ -23,7 +22,6 @@
   min-width: 0;
 }
 
-/* D-day 알약 (TogetherGoalCard와 같은 모양) */
 .dday {
   display: inline-flex;
   align-items: center;
@@ -37,7 +35,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* 머리 줄 안 목표 제목: 조금 진하게 (카드 높이는 그대로) */
 .goalTitle {
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
@@ -62,7 +59,7 @@
   height: var(--spacing-sm);
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--color-disabled-background); /* 트랙: 채운 부분과 대비 크게 */
+  background: var(--color-disabled-background);
 }
 
 .fill {
@@ -73,7 +70,7 @@
 }
 
 .link {
-  align-self: flex-end; /* 2026-11-26 홈 카드 링크는 모두 오른쪽 + → */
+  align-self: flex-end;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-primary);

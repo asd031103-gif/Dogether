@@ -1,6 +1,6 @@
 .greeting {
   display: flex;
-  align-items: center; /* 인사말·보상 칸 세로 가운데 (시안 A안) */
+  align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);

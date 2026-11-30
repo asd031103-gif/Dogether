@@ -26,12 +26,10 @@ export default function WeeklyGoalCard() {
   const progress = getProgress(goal, period);
   const remainingDays = getRemainingDays(goal.endDate);
   const percent = Math.round(progress.progressRate);
-  // 시간형은 시간 단위 소수가 나올 수 있어 소수 첫째 자리까지
   const currentAmount = Math.round(progress.currentAmount * 10) / 10;
 
   return (
     <section className={`${cardStyles.card} ${styles.weekly}`}>
-      {/* 2026-11-26 남은 날은 함께하는 목표 카드처럼 D-day 알약 */}
       <div className={styles.header}>
         <h2 className={styles.label}>
           주간 목표 · <span className={styles.goalTitle}>{goal.title}</span>

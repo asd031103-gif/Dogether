@@ -1,10 +1,8 @@
-/* 할 일 추가 폼(TodoFormModal)과 같은 모양 */
 .form {
   display: flex;
   flex-direction: column;
 }
 
-/* 입력 줄 묶음: 줄 사이 16px, 아래에 버튼과 나누는 구분선 */
 .fields {
   display: flex;
   flex-direction: column;
@@ -13,7 +11,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* 라벨(고정 폭) + 입력칸 */
 .row {
   display: grid;
   grid-template-columns: calc(var(--spacing-2xl) * 2 + var(--spacing-sm)) minmax(0, 1fr);
@@ -37,7 +34,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* 메모칸: 라벨은 위에 맞추고, 여러 줄 입력 (할 일 폼 메모칸과 같게) */
 .topAligned {
   align-items: start;
 }
@@ -56,7 +52,6 @@
   outline-offset: 1px;
 }
 
-/* [날짜][시각] 나란히 */
 .dateTime {
   display: flex;
   gap: var(--spacing-sm);
@@ -67,7 +62,6 @@
   flex: 1;
 }
 
-/* "하루 종일" 체크: 입력칸 시작선에 맞춤 */
 .check {
   display: inline-flex;
   align-items: center;
@@ -77,14 +71,12 @@
   cursor: pointer;
 }
 
-/* 종료가 시작보다 빠를 때 */
 .error {
   margin: 0;
   font-size: var(--font-size-sm);
   color: var(--color-danger);
 }
 
-/* 하단 버튼: 같은 너비 */
 .actions {
   display: flex;
   gap: var(--spacing-md);
@@ -134,7 +126,6 @@
   cursor: not-allowed;
 }
 
-/* 좁은 화면: 라벨을 입력칸 위로 (미디어쿼리에는 CSS 변수를 못 써서 숫자 사용) */
 @media (max-width: 480px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
@@ -142,13 +133,11 @@
   }
 }
 
-/* [시작] ~ [종료] 사이 물결 */
 .tilde {
   align-self: center;
   color: var(--color-text-secondary);
 }
 
-/* 새 카테고리 입력줄: [입력칸 ······][추가][취소] (할 일 추가 창과 같게) */
 .newCategory {
   display: flex;
   align-items: center;

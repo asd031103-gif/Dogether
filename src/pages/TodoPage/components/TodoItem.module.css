@@ -1,6 +1,3 @@
-/* 할 일 줄 = 격자 1줄, 열 위치 고정
-   [체크 44] [제목 + 카테고리 칩 ······] [시간] [중요도 36] [▶ 44]
-   중요도·▶ 열은 고정 폭이라 완료해서 비어도 다른 줄의 시간 열과 세로로 맞는다 */
 .item {
   display: grid;
   grid-template-columns:
@@ -22,7 +19,6 @@
 .priority { grid-column: 4; }
 .timerButton { grid-column: 5; }
 
-/* 줄 전체를 누르면 상세 창 (TodoItem onClick) */
 .item {
   cursor: pointer;
 }
@@ -31,7 +27,6 @@
   border-bottom: none;
 }
 
-/* 체크: 보이는 원 20px, 누르는 영역은 투명한 44px 칸 */
 .checkArea {
   display: flex;
   align-items: center;
@@ -41,7 +36,6 @@
   cursor: pointer;
 }
 
-/* 브라우저 기본 네모 대신 동그라미 (D3), 중요도와 무관하게 모두 같은 연회색 테두리 */
 .checkbox {
   appearance: none;
   display: grid;
@@ -77,7 +71,6 @@
   outline-offset: 2px;
 }
 
-/* 왼쪽: 제목 + 칩. 제목이 길면 제목만 … 으로 줄고 칩은 그대로 */
 .main {
   display: flex;
   align-items: center;
@@ -111,7 +104,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* 카테고리 알약 칩 (상세 팝업 칩과 같은 24px 모양) */
 .category {
   display: inline-flex;
   align-items: center;
@@ -124,15 +116,13 @@
   white-space: nowrap;
 }
 
-/* 칩 색: 팀 카테고리 토큰 */
 .study { background: var(--color-category-study-bg); color: var(--color-category-study); }
 .exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
 .reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
-.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); } /* 사용자가 추가한 카테고리 */
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); }
 
-/* 시간: 시계 아이콘 + "10:00 · 1시간 30분" */
 .time {
   display: inline-flex;
   align-items: center;
@@ -148,21 +138,18 @@
   height: var(--font-size-sm);
 }
 
-/* 메모 있음 표시: 시계 아이콘과 같은 크기·회색 */
 .memoIcon {
   display: inline-flex;
   flex-shrink: 0;
   color: var(--color-text-secondary);
 }
 
-/* 시간 조각 하나: [· 🕑 19:00] — 조각 사이 점과 아이콘이 같은 간격 */
 .timePart {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
 }
 
-/* 화면엔 안 보이고 화면 낭독기만 읽는 글자 ("시작 시각 19:00") */
 .srOnly {
   position: absolute;
   width: 1px;
@@ -172,7 +159,6 @@
   white-space: nowrap;
 }
 
-/* 중요도: 뱃지 대신 고정 폭 글자, 색 + 굵기로 3단계 (색만으로 구분하지 않게 굵기·글자 함께) */
 .priority {
   font-size: var(--font-size-sm);
   text-align: center;
@@ -182,7 +168,6 @@
 .medium { color: var(--color-priority-medium); font-weight: var(--font-weight-medium); }
 .low { color: var(--color-priority-low); font-weight: var(--font-weight-regular); }
 
-/* 완료한 줄: 회색 제목 + 취소선, 칩도 회색으로 톤 다운 */
 .completed .titleButton {
   color: var(--color-text-disabled);
   text-decoration: line-through;
@@ -197,7 +182,6 @@
   color: var(--color-text-disabled);
 }
 
-/* 타이머 ▶ 버튼: 누르는 영역 44px, 보이는 건 작은 회색 동그라미 (평소엔 조용하게) */
 .timerButton {
   display: flex;
   align-items: center;
@@ -214,7 +198,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--spacing-xl) - var(--spacing-xs)); /* 28px */
+  width: calc(var(--spacing-xl) - var(--spacing-xs));
   height: calc(var(--spacing-xl) - var(--spacing-xs));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -231,7 +215,7 @@
 }
 
 .timerButton:focus-visible {
-  outline: none; /* 대신 동그라미에 표시 */
+  outline: none;
 }
 
 .timerButton:focus-visible .playCircle {
@@ -244,7 +228,6 @@
   height: var(--font-size-sm);
 }
 
-/* ▶를 안 넘긴 곳(캘린더 패널 등): 빈 ▶ 열을 빼서 제목 자리를 넓힌다 */
 .noTimer {
   grid-template-columns:
     calc(var(--button-height) + var(--spacing-xs))
@@ -253,10 +236,6 @@
     var(--priority-column-width);
 }
 
-/* 좁은 자리(캘린더 오른쪽 패널): 2줄
-   [체크] [제목 + 칩 ······] [중요도]
-   [    ] [시간            ]
-   한 줄이면 시간("14:00 시작 · 예상 40분")이 자리를 다 먹어 제목이 0이 되고 겹침 → 시간을 아래 줄로 */
 .compact {
   grid-template-columns:
     calc(var(--button-height) + var(--spacing-xs))
@@ -265,7 +244,6 @@
   row-gap: 0;
 }
 
-/* 패널에서는 줄 사이 선 없이, 올리면 연한 배경 (패널 일정 줄 .eventRow와 같은 모양) */
 .compact {
   border-bottom: none;
   border-radius: var(--radius-sm);
@@ -281,7 +259,6 @@
 .compact .priority { grid-column: 3; grid-row: 1; }
 .compact .time { grid-column: 2; grid-row: 2; justify-self: start; }
 
-/* 연결 목표 칩: 카테고리 칩 옆 회색 (🚩 목표 이름, 길면 …) */
 .goal {
   display: inline-flex;
   align-items: center;

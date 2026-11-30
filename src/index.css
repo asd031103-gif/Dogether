@@ -15,15 +15,15 @@
   --color-primary-active: #1747c9;
   --color-secondary: #22c7b8;
 
-  --color-background: #f5f6f8; /* 무채색 연회색 (파랑 기 뺌 — 포인트 파랑이 또렷하게, 2026-11-25) */
+  --color-background: #f5f6f8;
   --color-surface: #ffffff;
-  --color-text: #262b33; /* 본문: 새까만 남색 → 부드러운 먹색 (흰 바탕 대비 14:1, 2026-11-25) */
-  --color-text-secondary: #6b7280; /* 무채색 회색 (흰 바탕 4.8:1) */
+  --color-text: #262b33;
+  --color-text-secondary: #6b7280;
   --color-text-disabled: #a3a9b3;
-  --color-border: #e5e8ec; /* 무채색 테두리 */
+  --color-border: #e5e8ec;
   --color-surface-hover: #f8f9fa;
-  --color-inset-bg: #f6f7f9; /* 카드 안 회색 박스(빈 상태·기록 줄·그룹·메시지): hover보다 한 단계 진하게 (2026-11-27) */
-  --color-inset-text: #4b5563; /* 회색 박스 안 보조 글자 (박스 바탕 대비 7:1) */
+  --color-inset-bg: #f6f7f9; /* 카드 안 회색 박스 바탕 */
+  --color-inset-text: #4b5563; /* 회색 박스 안 보조 글자 */
   --color-disabled-background: #eef0f3;
   --color-overlay: rgba(20, 30, 48, 0.4);
   --modal-width: 480px;
@@ -32,12 +32,11 @@
   --color-danger: #ef4444;
   --color-success: #22a873;
 
-  /* 요일 글자색 (한국 달력 관습: 토 파랑 · 일 빨강). 작은 글자 대비 4.5:1 이상 */
-  --color-saturday: #2563eb; /* 흰 배경 대비 약 5.2:1 */
-  --color-sunday: #dc2626; /* 약 4.8:1 (--color-danger #ef4444는 3.8:1이라 날짜 숫자엔 부족) */
+  /* 요일 글자색 (토 파랑, 일 빨강) */
+  --color-saturday: #2563eb;
+  --color-sunday: #dc2626;
 
-  /* Category */
-  /* 카테고리: 맑지만 살짝 톤 다운, 기타는 갈색 대신 피치 (2026-11-27), 칩 글자 ↔ 바탕 대비 4.5:1 이상 (4.5~5.3) */
+  /* Category: 글자색 / -bg 칩 바탕 */
   --color-category-study: #3a63b8;
   --color-category-study-bg: #eef3fd;
 
@@ -53,11 +52,11 @@
   --color-category-etc: #b5502e;
   --color-category-etc-bg: #fdf0ea;
 
-  /* 사용자가 추가한 카테고리: 회색 (기본 5개 색과 겹치지 않게) */
+  /* 사용자가 추가한 카테고리 (회색) */
   --color-category-custom: var(--color-text-secondary);
   --color-category-custom-bg: var(--color-disabled-background);
 
-  /* 차트 막대·캘린더 점·범례용: 함께하기 단상처럼 부드러운 파스텔 (2026-11-27) */
+  /* 차트 막대·캘린더 점·범례용 연한 색 */
   --color-category-study-chart: #92afed;
   --color-category-exercise-chart: #86ccb7;
   --color-category-reading-chart: #edaac2;
@@ -80,17 +79,17 @@
   --control-height-sm: 32px;
   --control-height-lg: 48px;
   --content-max-width: 1440px;
-  --calendar-time-grid-height: clamp(400px, calc(100dvh - 240px), 800px); /* 캘린더 일·주 보기 24시간 격자, 화면 높이에 맞춤 (2026-11-27) */
-  --page-padding: clamp(20px, 3vw, 48px); /* 화면 폭에 따라 20~48px (2026-11-27) */
+  --calendar-time-grid-height: clamp(400px, calc(100dvh - 240px), 800px);
+  --page-padding: clamp(20px, 3vw, 48px);
   --icon-size-sm: 18px;
   --icon-size-md: 24px;
-  --icon-size-check: 20px; /* 할 일 체크 원 (누르는 영역은 44px) */
-  --priority-column-width: 36px; /* 할 일 줄 중요도 글자 열 (높음·보통·낮음 세로 정렬) */
+  --icon-size-check: 20px;
+  --priority-column-width: 36px;
 
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px; /* 카드·모달 (16 → 20, 2026-11-25 부드러운 카드) */
+  --radius-lg: 20px;
   --radius-full: 999px;
 
   /* Typography */
@@ -107,28 +106,28 @@
   --font-weight-bold: 700;
 
   /* Shadow */
-  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06); /* 무채색 두 겹: 가까운 또렷한 그림자 + 먼 흐린 그림자 (테두리 대신 카드 구분) */
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06);
   --shadow-modal: 0 4px 12px rgba(17, 24, 39, 0.08), 0 16px 40px rgba(17, 24, 39, 0.14);
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
-  /* 그라데이션 끝색: 청록(--color-secondary)은 파랑과 따로 놀아서 같은 파랑 계열 하늘색으로 (secondary는 통계 차트가 써서 그대로) */
+  /* 진행 막대 그라데이션 */
   --color-primary-soft: #60a5fa;
   --gradient-progress: linear-gradient(90deg, var(--color-primary), var(--color-primary-soft));
 
-  /* Home (TodoPage) — 홈 디자인 시안 값 */
-  --gradient-streak: linear-gradient(90deg, #d2e2fd, #e0efff); /* 연한 파랑 → 연한 하늘 (민트 빼고 파랑 계열로) */
-  --gradient-streak-vertical: linear-gradient(180deg, #d2e2fd, #e0efff); /* 캘린더 주간 열 띠 (홈 띠와 같은 색, 위→아래) */
-  --color-streak-border: #e9f2ff; /* 실천 띠 바깥 테두리: 띠보다 연한 하늘 (듀오링고처럼 밝은 테두리) */
+  /* Home (TodoPage) */
+  --gradient-streak: linear-gradient(90deg, #d2e2fd, #e0efff);
+  --gradient-streak-vertical: linear-gradient(180deg, #d2e2fd, #e0efff);
+  --color-streak-border: #e9f2ff;
   --font-size-display: 48px;
-  --color-participant-other: #cfd4db; /* 함께하는 목표: 다른 사람 막대 (무채색 — 내 막대만 색) */
-  /* 함께하는 목표 단상 메달색 (진한 = 숫자, -bg = 받침). 숫자는 받침 바탕 대비 3:1 이상 (큰 굵은 글자) */
+  --color-participant-other: #cfd4db; /* 함께하는 목표: 다른 사람 막대 */
+  /* 함께하는 목표 단상 메달색 (-bg = 받침) */
   --color-medal-gold: #b7791f;
   --color-medal-gold-bg: #fdf1d3;
   --color-medal-silver: #6b7280;
   --color-medal-silver-bg: #eceef1;
   --color-medal-bronze: #a0582c;
   --color-medal-bronze-bg: #f8e6da;
-  --podium-place-width: 96px; /* 단상 한 칸 최대 폭 */
-  /* 보상 메달 (홈 인사말 옆·메달 모음 창). plate = 핑킹 판, inner = 안쪽 원, icon = 아이콘, text = 꼬리표 글자 */
+  --podium-place-width: 96px;
+  /* 보상 메달: plate 바깥 판, inner 안쪽 원, icon 아이콘, text 꼬리표 글자 */
   --color-reward-todo-plate: #cfe0fd;
   --color-reward-todo-inner: #e6effe;
   --color-reward-todo-icon: #4b7fe0;
@@ -141,46 +140,44 @@
   --color-reward-goal-inner: #efe9fd;
   --color-reward-goal-icon: #7c5bd6;
   --color-reward-goal-text: #6f45d9;
-  /* 받은 히든 메달: 연한 금빛 + 리본 꼬리 */
   --color-reward-hidden-plate: #f3e3b8;
   --color-reward-hidden-inner: #fbf3dd;
   --color-reward-hidden-icon: #b7791f;
   --color-reward-hidden-text: #8a5a12;
   --color-reward-hidden-tail: #e8cf91;
   --color-reward-hidden-tail-light: #efdaa8;
-  --color-reward-hidden-card: #fdf8ec; /* 모음 창 히든 칸 바탕 */
-  --color-reward-hidden-line: #e0c27a; /* 모음 창 히든 칸 점선 · "히든 메달" 글자는 --color-reward-hidden-text */
-  /* 못 받은 메달 (회색) */
+  --color-reward-hidden-card: #fdf8ec;
+  --color-reward-hidden-line: #e0c27a;
   --color-reward-locked-plate: #e3e6ea;
   --color-reward-locked-inner: #f1f2f4;
   --color-reward-locked-icon: #b4bac3;
-  /* 못 받은 히든 메달 (?만 보이는 더 연한 회색 + 리본 꼬리) */
   --color-reward-secret-plate: #eceef1;
   --color-reward-secret-inner: #f5f6f8;
-  --color-reward-secret-icon: #c3c8cf; /* ? 글자 · 모음 창 세로선 · 점점점 */
+  --color-reward-secret-icon: #c3c8cf;
   --color-reward-secret-tail: #e1e4e8;
   --color-reward-secret-tail-light: #e7e9ec;
-  --color-reward-secret-card: #fbf9f4; /* 모음 창 못 받은 히든 칸 바탕 */
-  --color-reward-secret-line: #e8d6a8; /* 〃 점선 */
-  --color-reward-stage-dot: #d5d9df; /* 등급 줄 남은 시기 점 */
-  --shadow-reward-medal: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.08)); /* 받은 메달 그림자 (filter 값) */
-  --reward-medal-size-sm: 36px; /* 홈 인사말 옆 */
-  --reward-medal-size-lg: 72px; /* 메달 모음 창 */
-  --reward-modal-width: 720px; /* 메달 모음 창 폭 (공통 모달 480px보다 넓게) */
-  --reward-group-icon-size: 26px; /* 모음 창 묶음 제목 동그라미 */
-  --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px); /* 화면 높이에 맞춤 (2026-11-27) */
-  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px); /* 소셜 함께하는 목표 카드 최대 높이, 넘치면 카드 안 스크롤 (2026-11-27) */
-  --color-priority-high: #e11d48; /* 높음 = 빨강 굵게 */
+  --color-reward-secret-card: #fbf9f4;
+  --color-reward-secret-line: #e8d6a8;
+  --color-reward-stage-dot: #d5d9df;
+  --shadow-reward-medal: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.08));
+  --reward-medal-size-sm: 36px;
+  --reward-medal-size-lg: 72px;
+  --reward-modal-width: 720px;
+  --reward-group-icon-size: 26px;
+  --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px);
+  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px); /* 소셜 함께하는 목표 카드 높이 */
+  /* 중요도: 높음·보통·낮음 */
+  --color-priority-high: #e11d48;
   --color-priority-high-bg: #fee2e2;
-  --color-priority-medium: #475569; /* 보통 = 중간 회색 */
+  --color-priority-medium: #475569;
   --color-priority-medium-bg: #dbeafe;
-  --color-priority-low: #64748b; /* 낮음 = 연한 회색 (흰 바탕 대비 4.5:1 이상 유지) */
+  --color-priority-low: #64748b;
   --color-priority-low-bg: #f1f5f9;
   --badge-height: 24px;
   --badge-padding-x: 10px;
   --font-size-day: 15px;
-  --color-section-bg: #f7f8fa; /* 할 일 날짜 머리글·줄 hover 배경 (무채색) */
-  --section-accent-width: 3px; /* 오늘 날짜 머리글 왼쪽 파란 막대 */
+  --color-section-bg: #f7f8fa;
+  --section-accent-width: 3px;
 
   /* Transition */
   --transition-fast: 0.15s ease;
@@ -214,8 +211,7 @@ body {
   outline-offset: 3px;
 }
 
-/* 안쪽 스크롤바(홈 할 일 목록·캘린더 패널·격자 등): 평소엔 투명, 그 영역에 마우스를 올리면 얇고 연하게
-   (페이지 전체 스크롤바는 html이라 여기 안 걸림 — 지금 위치를 알려 주는 표시라 그대로 둠) */
+/* 안쪽 스크롤바: 평소엔 투명, 마우스를 올리면 얇게 */
 body * {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;

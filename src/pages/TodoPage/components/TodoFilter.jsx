@@ -8,8 +8,6 @@ const statusOptions = [
   { value: "completed", label: "완료" },
 ];
 
-// 상태 탭 = 공통 밑줄 탭(Tabs.module.css, 추가된 버튼 디자인), 높음만 = 공통 알약 버튼(Chip.module.css, 원래 모양)
-// "높음만": 할 일 줄의 중요도 글자 "높음"과 같은 말·같은 빨간색 (예전 "☆ 중요만"은 별표 기능처럼 보여서 바꿈, D20)
 export default function TodoFilter({
   status,
   onStatusChange,
@@ -19,7 +17,6 @@ export default function TodoFilter({
 }) {
   return (
     <div className={styles.filter}>
-      {/* 상태 밑줄 탭(개수 포함) + 오른쪽 "높음만" 칩 */}
       <div className={tabStyles.tabs}>
         <div className={styles.statusTabs}>
           {statusOptions.map((option) => (

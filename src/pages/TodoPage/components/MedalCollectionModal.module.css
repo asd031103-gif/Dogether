@@ -1,4 +1,3 @@
-/* ── 등급 ── */
 .grade {
   display: flex;
   flex-direction: column;
@@ -48,7 +47,6 @@
   background: var(--gradient-progress);
 }
 
-/* 시기 줄: 학생 ✓ ─ [대학생 C B B+ A A+] ─ 🔒??? ─ • ─ • (선은 남는 폭을 나눠 가진다) */
 .ladder {
   display: flex;
   align-items: center;
@@ -74,7 +72,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* 지금 시기 알약: 시기 이름 + 세부 5단계 */
 .stageNow {
   display: inline-flex;
   align-items: center;
@@ -106,7 +103,6 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* 다음 시기: 점선 알약 🔒??? */
 .stageLocked {
   display: inline-flex;
   align-items: center;
@@ -130,7 +126,6 @@
   background: var(--color-reward-stage-dot);
 }
 
-/* ── 메달 묶음 ── */
 .group {
   display: flex;
   flex-direction: column;
@@ -167,7 +162,6 @@
 .timer { --group-bg: var(--color-reward-timer-inner); --group-fg: var(--color-reward-timer-text); }
 .goal { --group-bg: var(--color-reward-goal-inner); --group-fg: var(--color-reward-goal-text); }
 
-/* 1줄: 칸 이름, 2줄: 메달. 기본 3칸 | 세로선 | 히든 1칸 */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) 1px minmax(0, 1fr);
@@ -198,7 +192,6 @@
   text-align: center;
 }
 
-/* 칸 이름부터 메달 아래까지 끊기지 않는 세로선 */
 .divider {
   grid-column: 4;
   grid-row: 1 / span 2;
@@ -265,7 +258,6 @@
   background: var(--color-reward-secret-card);
 }
 
-/* 받은 히든 칸 오른쪽 위 "히든" */
 .hiddenPill {
   position: absolute;
   top: var(--spacing-xs);
@@ -305,7 +297,6 @@
   white-space: nowrap;
 }
 
-/* 창: 공통 모달 패널과 같은 모양, 폭만 넓게 (메달 칸이 세로로 길쭉해지지 않게) */
 .panel {
   width: min(var(--reward-modal-width), 100%);
   max-height: calc(100dvh - 2 * var(--spacing-lg));
@@ -317,10 +308,9 @@
   box-shadow: var(--shadow-modal);
 }
 
-/* 제목 줄 대신 오른쪽 위 닫기 버튼만 */
 .closeRow {
   display: flex;
   justify-content: flex-end;
   padding: var(--spacing-md) var(--spacing-md) 0;
-  margin-bottom: calc(-1 * var(--spacing-md)); /* 아래 내용과 사이가 벌어지지 않게 */
+  margin-bottom: calc(-1 * var(--spacing-md));
 }

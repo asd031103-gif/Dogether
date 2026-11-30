@@ -1,4 +1,3 @@
-/* 제목 아래 태그 줄 */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -11,7 +10,6 @@
   opacity: 0.5;
 }
 
-/* 정보 행: 아이콘 + 고정 폭 라벨(88px) + 값 → 값이 모두 같은 x에서 시작 */
 .info {
   display: flex;
   flex-direction: column;
@@ -47,7 +45,6 @@
   height: var(--spacing-md);
 }
 
-/* 진행 상태: 막대 + 상태 글자 */
 .status {
   display: flex;
   align-items: center;
@@ -76,14 +73,13 @@
 }
 
 .memo {
-  white-space: pre-wrap; /* 메모의 줄바꿈을 그대로 보여준다 */
+  white-space: pre-wrap;
 }
 
 .noMemo {
   color: var(--color-text-disabled);
 }
 
-/* 하단 버튼: 같은 너비 두 개 */
 .actions {
   display: flex;
   gap: var(--spacing-md);
@@ -107,7 +103,6 @@
   outline-offset: 2px;
 }
 
-/* 수정 = 파란 채움 (추가·저장 버튼과 같은 모양) */
 .edit {
   border-color: var(--color-primary);
   background: var(--color-primary);
@@ -124,5 +119,5 @@
 }
 
 .delete:hover {
-  background: var(--color-surface-hover); /* 일정 창 삭제 버튼과 같은 hover */
+  background: var(--color-surface-hover);
 }
