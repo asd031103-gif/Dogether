@@ -1,5 +1,7 @@
-import { addDays, formatDate } from "../utils/date.js";
+import { addDays, formatDate, getWeekDates } from "../utils/date.js";
 import { exampleUsers } from "./socialMockData.js";
+
+const thisWeek = getWeekDates();
 
 export const mockGoals = [
   {
@@ -60,6 +62,36 @@ export const mockGoals = [
     endDate: "2026-12-31",
     visibility: "public",
     togetherGroupId: null,
+    isShownOnHome: false,
+  },
+  {
+    id: 5,
+    userId: 101,
+    title: "이번 주 운동 3번",
+    description: "헬스장이나 산책으로 몸 움직이기",
+    type: "quantity",
+    targetAmount: 3,
+    unit: "회",
+    periodType: "week",
+    startDate: thisWeek[0],
+    endDate: thisWeek[6],
+    visibility: "private",
+    togetherGroupId: null,
+    isShownOnHome: false,
+  },
+  {
+    id: 6,
+    userId: 101,
+    title: "함께 독서 5권",
+    description: "읽고 싶은 책을 한 권씩 끝내요.",
+    type: "quantity",
+    targetAmount: 5,
+    unit: "권",
+    periodType: "year",
+    startDate: "2026-01-01",
+    endDate: "2026-12-31",
+    visibility: "private",
+    togetherGroupId: 3,
     isShownOnHome: false,
   },
 ];
