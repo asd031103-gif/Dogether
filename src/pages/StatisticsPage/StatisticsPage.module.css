@@ -22,7 +22,7 @@
 
 .mainColumn {
   display: grid;
-  grid-template-rows: auto 1fr; /* 오른쪽 카드가 더 길면 남는 높이는 아래 차트 쪽으로 */
+  grid-template-rows: auto 1fr; 
   min-width: 0;
   gap: var(--spacing-lg);
   margin: 0;

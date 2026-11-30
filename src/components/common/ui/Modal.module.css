@@ -1,4 +1,4 @@
-/* dialog 요소에 .dialog, 내부 영역에 아래 클래스를 연결합니다. */
+
 .dialog {
   width: min(var(--modal-width), calc(100% - 2 * var(--spacing-md)));
   max-height: calc(100dvh - 2 * var(--spacing-lg));
@@ -16,7 +16,7 @@
   background: var(--color-overlay);
 }
 
-/* 포털을 사용하는 커스텀 모달용 배경과 패널 */
+
 .overlay {
   position: fixed;
   inset: 0;

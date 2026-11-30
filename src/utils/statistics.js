@@ -83,7 +83,7 @@ export function calculateStatistics(todos, timeRecords, range, categories) {
 
     // 카테고리 별 통계 조회
     const getCategoryStat = (todo) =>
-        categoryMap.get(todo?.categoryId) ?? categoryMap.get(5);
+        categoryMap.get(todo?.categoryId) ?? categoryMap.get(5); //  categoryMap.get(5) => 기타 카테고리 
 
     // 카테고리 별 & 날짜 별 todo 및 완료된 todo 집계
     for (const todo of periodTodos) {
