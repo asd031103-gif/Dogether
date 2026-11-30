@@ -6,7 +6,9 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  Cell,
 } from "recharts";
+import { getCategoryStyleKey } from "../../../data/todoData";
 
 function TimeChart({ categoryStats }) {
   const hasTime = categoryStats.some((stat) => stat.durationSeconds > 0);
@@ -63,7 +65,16 @@ function TimeChart({ categoryStats }) {
           fill="var(--color-primary)"
           radius={[0, 4, 4, 0]}
           maxBarSize={28}
-        />
+        >
+          {categoryStats.map((stat) => (
+            <Cell
+              key={stat.categoryName}
+              fill={stat.categoryId === null
+                ? "var(--color-category-custom-chart)"
+                : `var(--color-category-${getCategoryStyleKey(stat.categoryId)}-chart)`}
+            />
+          ))}
+        </Bar>
       </BarChart>
     </ResponsiveContainer>
   );

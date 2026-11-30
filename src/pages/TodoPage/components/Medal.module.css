@@ -1,0 +1,84 @@
+.medal {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.medal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sm { width: var(--reward-medal-size-sm); }
+.lg { width: var(--reward-medal-size-lg); }
+
+.earned { filter: var(--shadow-reward-medal); }
+
+.plate { fill: var(--plate); }
+.inner { fill: var(--inner); }
+.icon { fill: var(--icon); }
+.tail { fill: var(--tail); }
+.tailLight { fill: var(--tail-light); }
+
+.ring {
+  fill: none;
+  stroke: var(--icon);
+}
+
+.tagBox { fill: var(--color-surface); }
+
+.tagText,
+.question,
+.mark {
+  font-weight: var(--font-weight-bold);
+}
+
+.tagText { fill: var(--text); }
+.question,
+.mark { fill: var(--icon); }
+
+.todo {
+  --plate: var(--color-reward-todo-plate);
+  --inner: var(--color-reward-todo-inner);
+  --icon: var(--color-reward-todo-icon);
+  --text: var(--color-reward-todo-text);
+}
+
+.timer {
+  --plate: var(--color-reward-timer-plate);
+  --inner: var(--color-reward-timer-inner);
+  --icon: var(--color-reward-timer-icon);
+  --text: var(--color-reward-timer-text);
+}
+
+.goal {
+  --plate: var(--color-reward-goal-plate);
+  --inner: var(--color-reward-goal-inner);
+  --icon: var(--color-reward-goal-icon);
+  --text: var(--color-reward-goal-text);
+}
+
+.hidden {
+  --plate: var(--color-reward-hidden-plate);
+  --inner: var(--color-reward-hidden-inner);
+  --icon: var(--color-reward-hidden-icon);
+  --text: var(--color-reward-hidden-text);
+  --tail: var(--color-reward-hidden-tail);
+  --tail-light: var(--color-reward-hidden-tail-light);
+}
+
+.locked {
+  --plate: var(--color-reward-locked-plate);
+  --inner: var(--color-reward-locked-inner);
+  --icon: var(--color-reward-locked-icon);
+  --text: var(--color-text-secondary);
+}
+
+.secret {
+  --plate: var(--color-reward-secret-plate);
+  --inner: var(--color-reward-secret-inner);
+  --icon: var(--color-reward-secret-icon);
+  --tail: var(--color-reward-secret-tail);
+  --tail-light: var(--color-reward-secret-tail-light);
+}

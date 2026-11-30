@@ -6,9 +6,38 @@
 
 .label {
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.dday {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.goalTitle {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
 }
 
 .value {
@@ -30,7 +59,7 @@
   height: var(--spacing-sm);
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--color-border);
+  background: var(--color-disabled-background);
 }
 
 .fill {
@@ -41,7 +70,7 @@
 }
 
 .link {
-  align-self: flex-start;
+  align-self: flex-end;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-primary);

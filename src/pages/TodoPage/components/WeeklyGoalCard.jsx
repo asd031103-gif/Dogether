@@ -1,57 +1,41 @@
 import { Link } from "react-router-dom";
-import { mockGoals } from "../../../data/goalMockData";
-import {
-  mockTodos,
-  mockGoalContributions,
-  mockTimeRecords,
-} from "../../../data/goalTestData";
-import { calculateGoalProgress } from "../../../utils/goalProgress";
-import { getRemainingDays } from "../../../utils/date";
+import { useGoals } from "../../../contexts/goalContext";
+import { getRemainingDays, getWeekDates } from "../../../utils/date";
+import { canShowOnHome, compareHomeGoals } from "../../../utils/homeGoal";
 import cardStyles from "../../../components/common/ui/Card.module.css";
 import styles from "./WeeklyGoalCard.module.css";
 
-// shortcut: GoalPage와 같은 방식으로 localStorage에서 직접 읽음, 태규님이 목표 Context를 만들면 그걸로 교체
-function loadGoals() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("dogether-goals"));
-    if (Array.isArray(saved)) return saved;
-  } catch {
-    // 저장값이 깨졌으면 목업으로
-  }
-  return mockGoals;
-}
-
 export default function WeeklyGoalCard() {
-  // 주간 목표 중 첫 번째 하나 (여러 개일 때 기준은 협의 예정)
-  const goal = loadGoals().find((item) => item.periodType === "week");
+  const { myGoals, getProgress, getPinType } = useGoals();
+  const week = getWeekDates();
+  const period = { startDate: week[0], endDate: week[6] };
+  const goal = myGoals.filter((item) => canShowOnHome(item) && getPinType(item) === "weekly" &&
+    item.startDate <= period.endDate && item.endDate >= period.startDate)
+    .toSorted(compareHomeGoals)[0];
 
   if (!goal) {
     return (
       <section className={`${cardStyles.card} ${styles.weekly}`}>
         <h2 className={styles.label}>주간 목표</h2>
         <p className={styles.empty}>이번 주 목표가 아직 없어요.</p>
-        <Link to="/goals" className={styles.link}>목표 만들기</Link>
+        <Link to="/goals" state={{ periodType: "week" }} className={styles.link}>목표 만들기 →</Link>
       </section>
     );
   }
 
-  // shortcut: 진행도는 태규님 목업 기록으로 계산, 6단계에서 실제 Todo 연결
-  const progress = calculateGoalProgress(
-    goal,
-    mockTodos,
-    mockGoalContributions,
-    mockTimeRecords,
-  );
+  const progress = getProgress(goal, period);
   const remainingDays = getRemainingDays(goal.endDate);
   const percent = Math.round(progress.progressRate);
-  // 시간형은 시간 단위 소수가 나올 수 있어 소수 첫째 자리까지
   const currentAmount = Math.round(progress.currentAmount * 10) / 10;
 
   return (
     <section className={`${cardStyles.card} ${styles.weekly}`}>
-      <h2 className={styles.label}>
-        주간 목표 · {remainingDays >= 0 ? `${remainingDays}일 남음` : "종료"}
-      </h2>
+      <div className={styles.header}>
+        <h2 className={styles.label}>
+          주간 목표 · <span className={styles.goalTitle}>{goal.title}</span>
+        </h2>
+        <span className={styles.dday}>{remainingDays >= 0 ? `D-${remainingDays}` : "종료"}</span>
+      </div>
       <p className={styles.value}>
         {percent}%{" "}
         <span className={styles.unit}>
@@ -62,6 +46,7 @@ export default function WeeklyGoalCard() {
       <div className={styles.bar}>
         <div className={styles.fill} style={{ width: `${percent}%` }} />
       </div>
+      <Link to={`/goals/${goal.id}`} className={styles.link}>상세 보기 →</Link>
     </section>
   );
 }

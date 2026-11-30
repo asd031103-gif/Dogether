@@ -1,0 +1,173 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: var(--spacing-lg);
+  max-height: calc(100vh - var(--spacing-lg) * 2);
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.date {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.nav {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.arrow:hover {
+  background: var(--color-section-bg);
+  color: var(--color-primary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.panel > section + section {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.empty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.more {
+  align-self: flex-start;
+  padding: 0 var(--spacing-sm);
+  border: none;
+  background: none;
+  color: var(--color-text-disabled);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.more:hover,
+.more:focus-visible {
+  color: var(--color-primary);
+}
+
+.eventRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  min-height: var(--button-height);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.eventRow:hover {
+  background: var(--color-section-bg);
+}
+
+.eventTitle {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: var(--font-weight-medium);
+}
+
+.memoIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.memoSvg {
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+}
+
+.eventTime {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study-chart); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise-chart); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading-chart); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project-chart); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc-chart); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom-chart); }
+
+.eventRow .dot {
+  flex-shrink: 0;
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--category-color);
+}

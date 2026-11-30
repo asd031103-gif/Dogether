@@ -1,39 +1,41 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { TodoContext } from "./todoContext";
+import { useSocial } from "./socialContext";
 import { initialTodos, initialCategories } from "../data/todoData";
 import { formatDateTime } from "../utils/date";
 import { recordVisit } from "../utils/visitDays";
+import { TODOS_KEY } from "../utils/goalStorage";
 
-// 팀원들(goal, social)과 같은 "dogether-..." 이름 규칙
-const TODOS_KEY = "dogether-todos";
 const NEXT_ID_KEY = "dogether-todo-next-id";
 const CATEGORIES_KEY = "dogether-categories";
 
-// 브라우저에 저장된 Todo가 있으면 불러오고, 없으면 예시 데이터로 시작
+// 저장된 할 일 불러오기
 function loadTodos() {
   try {
     const saved = localStorage.getItem(TODOS_KEY);
-    return saved ? JSON.parse(saved) : initialTodos;
+    return withDemoUser(saved ? JSON.parse(saved) : initialTodos);
   } catch {
-    return initialTodos;
+    return withDemoUser(initialTodos);
   }
 }
 
-// 카테고리: 기본 5개 + 사용자가 추가한 것 (팀 합의 2026-11-21)
-// 기본 5개는 항상 코드의 최신 이름을 쓰고, 저장된 것 중 사용자가 추가한 것만 뒤에 붙인다
-// (기본 이름을 바꿔도 브라우저에 옛 이름이 남지 않게)
+function withDemoUser(todos) {
+  return todos.map((todo) => (todo.userId === 1 ? { ...todo, userId: 101 } : todo));
+}
+
+// 카테고리 불러오기
 function loadCategories() {
   try {
     const saved = JSON.parse(localStorage.getItem(CATEGORIES_KEY));
     if (!Array.isArray(saved)) return initialCategories;
-    const baseIds = new Set(initialCategories.map((category) => category.id));
-    return [...initialCategories, ...saved.filter((category) => !baseIds.has(category.id))];
+    const baseIds = initialCategories.map((category) => category.id);
+    return [...initialCategories, ...saved.filter((category) => !baseIds.includes(category.id))];
   } catch {
     return initialCategories;
   }
 }
 
-// 다음에 쓸 id. 삭제한 id를 다시 쓰지 않도록 따로 저장한다 (시간 기록이 엉뚱한 Todo에 붙는 것 방지).
+// 다음 할 일 id
 function loadNextId(todos) {
   const saved = Number(localStorage.getItem(NEXT_ID_KEY)) || 0;
   const maxId = Math.max(0, ...todos.map((todo) => todo.id));
@@ -41,13 +43,14 @@ function loadNextId(todos) {
 }
 
 export default function TodoProvider({ children }) {
-  const [todos, setTodos] = useState(loadTodos);
-  const [nextId, setNextId] = useState(() => loadNextId(todos));
-  const [categories, setCategories] = useState(loadCategories);
-  // 앱을 열 때 한 번 "오늘 접속"을 기록한다. Provider가 앱 전체를 감싸서 어느 페이지로 들어와도 기록된다.
-  const [visitDates] = useState(() => recordVisit());
+  const { currentUserId } = useSocial();
+  const [todos, setTodos] = useState(loadTodos());
+  // 현재 사용자 할 일
+  const myTodos = useMemo(() => todos.filter((todo) => todo.userId === currentUserId), [todos, currentUserId]);
+  const [nextId, setNextId] = useState(loadNextId(todos));
+  const [categories, setCategories] = useState(loadCategories());
+  const [visitDates] = useState(recordVisit());
 
-  // todos나 nextId가 바뀔 때마다 브라우저에 저장
   useEffect(() => {
     localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
     localStorage.setItem(NEXT_ID_KEY, String(nextId));
@@ -57,8 +60,7 @@ export default function TodoProvider({ children }) {
     localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
   }, [categories]);
 
-  // 새 카테고리를 추가하고 그 id를 돌려준다. 같은 이름이 이미 있으면 그 id를 돌려준다.
-  // 이름 수정·삭제는 두지 않는다 (쓰던 할 일·통계가 꼬이지 않게)
+  // 카테고리 추가
   function addCategory(name) {
     const trimmed = name.trim();
     if (!trimmed) return null;
@@ -70,12 +72,12 @@ export default function TodoProvider({ children }) {
     return id;
   }
 
+  // 할 일 추가
   function addTodo(todoInput) {
-    if (!todoInput.title?.trim()) return; // 제목 없으면 추가하지 않음
+    if (!todoInput.title || !todoInput.title.trim()) return;
 
     const newTodo = {
-      // shortcut: userId 1 고정, 태규님 useCurrentUser() 나오면 교체
-      userId: 1,
+      userId: currentUserId,
       priority: "medium",
       categoryId: null,
       goalId: null,
@@ -91,17 +93,20 @@ export default function TodoProvider({ children }) {
     setNextId(nextId + 1);
   }
 
+  // 할 일 수정
   function updateTodo(id, changes) {
     setTodos((prev) =>
       prev.map((todo) => (todo.id === id ? { ...todo, ...changes, id } : todo))
     );
   }
 
+  // 할 일 삭제
   function deleteTodo(id) {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   }
 
-  // 완료 체크/해제. 완료 시각(completedAt)도 같이 바꾼다.
+  // 완료 체크
+  // 참고: React useState 이전 값으로 업데이트 - https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state
   function toggleTodo(id) {
     setTodos((prev) =>
       prev.map((todo) =>
@@ -118,7 +123,15 @@ export default function TodoProvider({ children }) {
 
   return (
     <TodoContext.Provider
-      value={{ todos, addTodo, updateTodo, deleteTodo, toggleTodo, categories, addCategory, visitDates }}
+      value={{ todos: myTodos,
+             allTodos : todos,
+             addTodo,
+             updateTodo,
+             deleteTodo,
+             toggleTodo,
+             categories,
+             addCategory,
+             visitDates }}
     >
       {children}
     </TodoContext.Provider>

@@ -15,14 +15,16 @@
   --color-primary-active: #1747c9;
   --color-secondary: #22c7b8;
 
-  --color-background: #f3f6fb;
+  --color-background: #f5f6f8;
   --color-surface: #ffffff;
-  --color-text: #141e30;
-  --color-text-secondary: #708096;
-  --color-text-disabled: #aab6c6;
-  --color-border: #dfe7f2;
-  --color-surface-hover: #f8faff;
-  --color-disabled-background: #edf1f6;
+  --color-text: #262b33;
+  --color-text-secondary: #6b7280;
+  --color-text-disabled: #a3a9b3;
+  --color-border: #e5e8ec;
+  --color-surface-hover: #f8f9fa;
+  --color-inset-bg: #f6f7f9; /* 카드 안 회색 박스 바탕 */
+  --color-inset-text: #4b5563; /* 회색 박스 안 보조 글자 */
+  --color-disabled-background: #eef0f3;
   --color-overlay: rgba(20, 30, 48, 0.4);
   --modal-width: 480px;
   --z-index-modal: 1000;
@@ -30,21 +32,37 @@
   --color-danger: #ef4444;
   --color-success: #22a873;
 
-  /* Category */
-  --color-category-study: #2563eb;
-  --color-category-study-bg: #eaf1ff;
+  /* 요일 글자색 (토 파랑, 일 빨강) */
+  --color-saturday: #2563eb;
+  --color-sunday: #dc2626;
 
-  --color-category-exercise: #22a873;
-  --color-category-exercise-bg: #e4f7ed;
+  /* Category: 글자색 / -bg 칩 바탕 */
+  --color-category-study: #3a63b8;
+  --color-category-study-bg: #eef3fd;
 
-  --color-category-reading: #e85d9a;
-  --color-category-reading-bg: #fdeaf2;
+  --color-category-exercise: #1f7660;
+  --color-category-exercise-bg: #e8f6f1;
 
-  --color-category-project: #8b5cf6;
-  --color-category-project-bg: #f0eaff;
+  --color-category-reading: #ad4a72;
+  --color-category-reading-bg: #fbeef3;
 
-  --color-category-etc: #f58a22;
-  --color-category-etc-bg: #fff0e2;
+  --color-category-project: #6750c0;
+  --color-category-project-bg: #f2effc;
+
+  --color-category-etc: #b5502e;
+  --color-category-etc-bg: #fdf0ea;
+
+  /* 사용자가 추가한 카테고리 (회색) */
+  --color-category-custom: var(--color-text-secondary);
+  --color-category-custom-bg: var(--color-disabled-background);
+
+  /* 차트 막대·캘린더 점·범례용 연한 색 */
+  --color-category-study-chart: #92afed;
+  --color-category-exercise-chart: #86ccb7;
+  --color-category-reading-chart: #edaac2;
+  --color-category-project-chart: #b4a6ed;
+  --color-category-etc-chart: #f3b89b;
+  --color-category-custom-chart: #c8cdd6;
 
   /* Spacing */
   --spacing-xs: 4px;
@@ -56,22 +74,22 @@
 
   /* Size */
   --sidebar-width: 200px;
-  --header-height: 88px;
   --button-height: 40px;
   --input-height: 40px;
   --control-height-sm: 32px;
   --control-height-lg: 48px;
   --content-max-width: 1440px;
-  --page-padding: 48px;
+  --calendar-time-grid-height: clamp(400px, calc(100dvh - 240px), 800px);
+  --page-padding: clamp(20px, 3vw, 48px);
   --icon-size-sm: 18px;
   --icon-size-md: 24px;
-  --icon-size-check: 20px; /* 할 일 체크 원 (누르는 영역은 44px) */
-  --priority-column-width: 36px; /* 할 일 줄 중요도 글자 열 (높음·보통·낮음 세로 정렬) */
+  --icon-size-check: 20px;
+  --priority-column-width: 36px;
 
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 20px;
   --radius-full: 999px;
 
   /* Typography */
@@ -88,27 +106,78 @@
   --font-weight-bold: 700;
 
   /* Shadow */
-  --shadow-card: 0 6px 20px rgba(32, 66, 120, 0.06), 0 1px 2px rgba(32, 66, 120, 0.05);
-  --shadow-modal: 0 16px 40px rgba(32, 66, 120, 0.16);
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06);
+  --shadow-modal: 0 4px 12px rgba(17, 24, 39, 0.08), 0 16px 40px rgba(17, 24, 39, 0.14);
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
-  --gradient-progress: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  /* 진행 막대 그라데이션 */
+  --color-primary-soft: #60a5fa;
+  --gradient-progress: linear-gradient(90deg, var(--color-primary), var(--color-primary-soft));
 
-  /* Home (TodoPage) — 홈 디자인 시안 값 */
-  --gradient-streak: linear-gradient(90deg, #d2e2fd, #c4f0e9);
+  /* Home (TodoPage) */
+  --gradient-streak: linear-gradient(90deg, #d2e2fd, #e0efff);
+  --gradient-streak-vertical: linear-gradient(180deg, #d2e2fd, #e0efff);
+  --color-streak-border: #e9f2ff;
   --font-size-display: 48px;
-  --color-participant-other: #94a3b8;
-  --home-todo-card-height: 490px;
-  --color-priority-high: #e11d48; /* 높음 = 빨강 굵게 */
+  --color-participant-other: #cfd4db; /* 함께하는 목표: 다른 사람 막대 */
+  /* 함께하는 목표 단상 메달색 (-bg = 받침) */
+  --color-medal-gold: #b7791f;
+  --color-medal-gold-bg: #fdf1d3;
+  --color-medal-silver: #6b7280;
+  --color-medal-silver-bg: #eceef1;
+  --color-medal-bronze: #a0582c;
+  --color-medal-bronze-bg: #f8e6da;
+  --podium-place-width: 96px;
+  /* 보상 메달: plate 바깥 판, inner 안쪽 원, icon 아이콘, text 꼬리표 글자 */
+  --color-reward-todo-plate: #cfe0fd;
+  --color-reward-todo-inner: #e6effe;
+  --color-reward-todo-icon: #4b7fe0;
+  --color-reward-todo-text: #2f63d6;
+  --color-reward-timer-plate: #c9ecdc;
+  --color-reward-timer-inner: #e4f6ee;
+  --color-reward-timer-icon: #2e8f68;
+  --color-reward-timer-text: #0b7752;
+  --color-reward-goal-plate: #ddd2fb;
+  --color-reward-goal-inner: #efe9fd;
+  --color-reward-goal-icon: #7c5bd6;
+  --color-reward-goal-text: #6f45d9;
+  --color-reward-hidden-plate: #f3e3b8;
+  --color-reward-hidden-inner: #fbf3dd;
+  --color-reward-hidden-icon: #b7791f;
+  --color-reward-hidden-text: #8a5a12;
+  --color-reward-hidden-tail: #e8cf91;
+  --color-reward-hidden-tail-light: #efdaa8;
+  --color-reward-hidden-card: #fdf8ec;
+  --color-reward-hidden-line: #e0c27a;
+  --color-reward-locked-plate: #e3e6ea;
+  --color-reward-locked-inner: #f1f2f4;
+  --color-reward-locked-icon: #b4bac3;
+  --color-reward-secret-plate: #eceef1;
+  --color-reward-secret-inner: #f5f6f8;
+  --color-reward-secret-icon: #c3c8cf;
+  --color-reward-secret-tail: #e1e4e8;
+  --color-reward-secret-tail-light: #e7e9ec;
+  --color-reward-secret-card: #fbf9f4;
+  --color-reward-secret-line: #e8d6a8;
+  --color-reward-stage-dot: #d5d9df;
+  --shadow-reward-medal: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.08));
+  --reward-medal-size-sm: 36px;
+  --reward-medal-size-lg: 72px;
+  --reward-modal-width: 720px;
+  --reward-group-icon-size: 26px;
+  --home-todo-card-height: clamp(360px, calc(100dvh - 420px), 640px);
+  --social-group-card-height: clamp(360px, calc(100dvh - 320px), 560px); /* 소셜 함께하는 목표 카드 높이 */
+  /* 중요도: 높음·보통·낮음 */
+  --color-priority-high: #e11d48;
   --color-priority-high-bg: #fee2e2;
-  --color-priority-medium: #475569; /* 보통 = 중간 회색 */
+  --color-priority-medium: #475569;
   --color-priority-medium-bg: #dbeafe;
-  --color-priority-low: #64748b; /* 낮음 = 연한 회색 (흰 바탕 대비 4.5:1 이상 유지) */
+  --color-priority-low: #64748b;
   --color-priority-low-bg: #f1f5f9;
   --badge-height: 24px;
   --badge-padding-x: 10px;
   --font-size-day: 15px;
-  --color-section-bg: #f8fafc; /* 할 일 날짜 머리글 배경 */
-  --section-accent-width: 3px; /* 오늘 날짜 머리글 왼쪽 파란 막대 */
+  --color-section-bg: #f7f8fa;
+  --section-accent-width: 3px;
 
   /* Transition */
   --transition-fast: 0.15s ease;
@@ -140,6 +209,16 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* 안쪽 스크롤바: 평소엔 투명, 마우스를 올리면 얇게 */
+body * {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+body *:hover {
+  scrollbar-color: var(--color-border) transparent;
 }
 
 ::selection {
@@ -194,7 +273,6 @@ p {
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 72px;
-    --header-height: 72px;
     --page-padding: 20px;
     --font-size-xl: 24px;
     --font-size-2xl: 30px;
@@ -208,5 +286,54 @@ p {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Follow the system theme unless the user explicitly selects a theme. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #14171d;
+  --color-surface: #20252e;
+  --color-text: #eef2f8;
+  --color-text-secondary: #b4bdcc;
+  --color-text-disabled: #929daf;
+  --color-border: #424c5c;
+  --color-surface-hover: #292f3b;
+  --color-disabled-background: #303846;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-primary-light: #263c65;
+  --color-link: #a0c5ff;
+  --color-saturday: #a0c5ff;
+  --color-sunday: #ff9d9d;
+  --gradient-streak: linear-gradient(90deg, #263c65, #303e5b);
+  --gradient-streak-vertical: linear-gradient(180deg, #263c65, #303e5b);
+  --color-streak-border: #40577d;
+  --fc-page-bg-color: var(--color-surface);
+  --fc-border-color: var(--color-border);
+  --fc-neutral-bg-color: var(--color-surface-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-background: #14171d;
+    --color-surface: #20252e;
+    --color-text: #eef2f8;
+    --color-text-secondary: #b4bdcc;
+    --color-text-disabled: #929daf;
+    --color-border: #424c5c;
+    --color-surface-hover: #292f3b;
+    --color-disabled-background: #303846;
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --color-primary-light: #263c65;
+    --color-link: #a0c5ff;
+    --color-saturday: #a0c5ff;
+    --color-sunday: #ff9d9d;
+    --gradient-streak: linear-gradient(90deg, #263c65, #303e5b);
+    --gradient-streak-vertical: linear-gradient(180deg, #263c65, #303e5b);
+    --color-streak-border: #40577d;
+    --fc-page-bg-color: var(--color-surface);
+    --fc-border-color: var(--color-border);
+    --fc-neutral-bg-color: var(--color-surface-hover);
   }
 }

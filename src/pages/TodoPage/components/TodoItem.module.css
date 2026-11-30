@@ -1,6 +1,3 @@
-/* 할 일 줄 = 격자 1줄, 열 위치 고정
-   [체크 44] [제목 + 카테고리 칩 ······] [시간] [중요도 36] [▶ 44]
-   중요도·▶ 열은 고정 폭이라 완료해서 비어도 다른 줄의 시간 열과 세로로 맞는다 */
 .item {
   display: grid;
   grid-template-columns:
@@ -22,11 +19,14 @@
 .priority { grid-column: 4; }
 .timerButton { grid-column: 5; }
 
+.item {
+  cursor: pointer;
+}
+
 .item:last-child {
   border-bottom: none;
 }
 
-/* 체크: 보이는 원 20px, 누르는 영역은 투명한 44px 칸 */
 .checkArea {
   display: flex;
   align-items: center;
@@ -36,7 +36,6 @@
   cursor: pointer;
 }
 
-/* 브라우저 기본 네모 대신 동그라미 (D3), 중요도와 무관하게 모두 같은 연회색 테두리 */
 .checkbox {
   appearance: none;
   display: grid;
@@ -72,7 +71,6 @@
   outline-offset: 2px;
 }
 
-/* 왼쪽: 제목 + 칩. 제목이 길면 제목만 … 으로 줄고 칩은 그대로 */
 .main {
   display: flex;
   align-items: center;
@@ -106,7 +104,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* 카테고리 알약 칩 (상세 팝업 칩과 같은 24px 모양) */
 .category {
   display: inline-flex;
   align-items: center;
@@ -119,14 +116,13 @@
   white-space: nowrap;
 }
 
-/* 칩 색: 팀 카테고리 토큰 */
 .study { background: var(--color-category-study-bg); color: var(--color-category-study); }
 .exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); }
 .reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); }
 .project { background: var(--color-category-project-bg); color: var(--color-category-project); }
 .etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); }
 
-/* 시간: 시계 아이콘 + "10:00 · 1시간 30분" */
 .time {
   display: inline-flex;
   align-items: center;
@@ -142,7 +138,27 @@
   height: var(--font-size-sm);
 }
 
-/* 중요도: 뱃지 대신 고정 폭 글자, 색 + 굵기로 3단계 (색만으로 구분하지 않게 굵기·글자 함께) */
+.memoIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.timePart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .priority {
   font-size: var(--font-size-sm);
   text-align: center;
@@ -152,7 +168,6 @@
 .medium { color: var(--color-priority-medium); font-weight: var(--font-weight-medium); }
 .low { color: var(--color-priority-low); font-weight: var(--font-weight-regular); }
 
-/* 완료한 줄: 회색 제목 + 취소선, 칩도 회색으로 톤 다운 */
 .completed .titleButton {
   color: var(--color-text-disabled);
   text-decoration: line-through;
@@ -167,7 +182,6 @@
   color: var(--color-text-disabled);
 }
 
-/* 타이머 ▶ 버튼: 누르는 영역 44px, 보이는 건 작은 회색 동그라미 (평소엔 조용하게) */
 .timerButton {
   display: flex;
   align-items: center;
@@ -184,7 +198,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--spacing-xl) - var(--spacing-xs)); /* 28px */
+  width: calc(var(--spacing-xl) - var(--spacing-xs));
   height: calc(var(--spacing-xl) - var(--spacing-xs));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -201,7 +215,7 @@
 }
 
 .timerButton:focus-visible {
-  outline: none; /* 대신 동그라미에 표시 */
+  outline: none;
 }
 
 .timerButton:focus-visible .playCircle {
@@ -212,4 +226,62 @@
 .playIcon {
   width: var(--font-size-sm);
   height: var(--font-size-sm);
+}
+
+.noTimer {
+  grid-template-columns:
+    calc(var(--button-height) + var(--spacing-xs))
+    minmax(0, 1fr)
+    auto
+    var(--priority-column-width);
+}
+
+.compact {
+  grid-template-columns:
+    calc(var(--button-height) + var(--spacing-xs))
+    minmax(0, 1fr)
+    var(--priority-column-width);
+  row-gap: 0;
+}
+
+.compact {
+  border-bottom: none;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.compact:hover {
+  background: var(--color-section-bg);
+}
+
+.compact .checkArea { grid-column: 1; grid-row: 1 / span 2; }
+.compact .main { grid-column: 2; grid-row: 1; }
+.compact .priority { grid-column: 3; grid-row: 1; }
+.compact .time { grid-column: 2; grid-row: 2; justify-self: start; }
+
+.goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  max-width: 50%;
+  height: var(--badge-height);
+  padding: 0 var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-disabled-background);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.goalIcon {
+  flex-shrink: 0;
+  width: var(--font-size-xs);
+  height: var(--font-size-xs);
+}
+
+.goalTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

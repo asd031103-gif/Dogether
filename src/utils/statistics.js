@@ -79,18 +79,11 @@ export function calculateStatistics(todos, timeRecords, range, categories) {
             },
         ])
     );
-    //  미분류 카테고리 통계 데이터 추가
-    categoryMap.set(null, {
-        categoryId: null,
-        categoryName: "미분류",
-        todoCount: 0,
-        completedTodoCount: 0,
-        durationSeconds: 0,
-    });
+
 
     // 카테고리 별 통계 조회
     const getCategoryStat = (todo) =>
-        categoryMap.get(todo?.categoryId) ?? categoryMap.get(null);
+        categoryMap.get(todo?.categoryId) ?? categoryMap.get(5); //  categoryMap.get(5) => 기타 카테고리 
 
     // 카테고리 별 & 날짜 별 todo 및 완료된 todo 집계
     for (const todo of periodTodos) {

@@ -1,11 +1,11 @@
 import Modal from "../../../components/common/ui/Modal";
-import { priorityLabels, categoryStyleKeys } from "../../../data/todoData";
+import { useGoals } from "../../../contexts/goalContext";
+import { priorityLabels, getCategoryStyleKey } from "../../../data/todoData";
 import { formatDateWithWeekday, formatDuration } from "../../../utils/date";
 import InfoIcon from "./InfoIcon";
 import itemStyles from "./TodoItem.module.css";
 import styles from "./TodoDetailModal.module.css";
 
-// 보여주기만 한다. 수정·삭제는 부모(TodoList)가 넘겨준 함수가 처리한다.
 export default function TodoDetailModal({
   todo,
   categoryName,
@@ -13,13 +13,14 @@ export default function TodoDetailModal({
   onEdit,
   onDelete,
 }) {
-  // 카테고리가 없으면 "기타"로 보여 준다 (저장값 categoryId는 null 그대로)
-  const shownCategory = categoryName ?? "기타";
-  const fadedClass = todo.isCompleted ? styles.faded : ""; // 완료면 칩·뱃지 흐리게
+  const shownCategory = categoryName || "기타";
+  const { myGoals } = useGoals();
+  const linkedGoal = myGoals.find((goal) => goal.id === todo.goalId);
+  const fadedClass = todo.isCompleted ? styles.faded : "";
 
   const categoryChip = (
     <span
-      className={`${itemStyles.category} ${itemStyles[categoryStyleKeys[todo.categoryId] ?? "etc"]} ${fadedClass}`}
+      className={`${itemStyles.category} ${itemStyles[getCategoryStyleKey(todo.categoryId)]} ${fadedClass}`}
     >
       {shownCategory}
     </span>
@@ -27,10 +28,9 @@ export default function TodoDetailModal({
 
   return (
     <Modal isOpen onClose={onClose} title={todo.title}>
-      {/* 제목 아래 태그 줄: 높음일 때만 "중요" (카테고리는 아래 정보 줄에서만) */}
       {todo.priority === "high" && (
         <div className={styles.tags}>
-          <span className={`${itemStyles.priority} ${itemStyles.high} ${fadedClass}`}>중요</span>
+          <span className={`${itemStyles.priority} ${itemStyles.high} ${fadedClass}`}>높음</span>
         </div>
       )}
 
@@ -40,10 +40,15 @@ export default function TodoDetailModal({
           <dd>
             {todo.startDate && `${formatDateWithWeekday(todo.startDate)} ~ `}
             {formatDateWithWeekday(todo.dueDate)}
-            {todo.scheduledTime && ` ${todo.scheduledTime} 시작`}
-            {todo.allocatedTimeSeconds > 0 && ` · 예상 ${formatDuration(todo.allocatedTimeSeconds)}`}
+            {todo.scheduledTime && ` · ${todo.scheduledTime}`}
           </dd>
         </div>
+        {todo.allocatedTimeSeconds > 0 && (
+          <div className={styles.row}>
+            <dt><InfoIcon name="timer" className={styles.icon} />예상 시간</dt>
+            <dd>{formatDuration(todo.allocatedTimeSeconds)}</dd>
+          </div>
+        )}
         <div className={styles.row}>
           <dt><InfoIcon name="priority" className={styles.icon} />중요도</dt>
           <dd>
@@ -56,6 +61,15 @@ export default function TodoDetailModal({
           <dt><InfoIcon name="category" className={styles.icon} />카테고리</dt>
           <dd>{categoryChip}</dd>
         </div>
+        {linkedGoal && (
+          <div className={styles.row}>
+            <dt><InfoIcon name="goal" className={styles.icon} />연결 목표</dt>
+            <dd>
+              {linkedGoal.title}
+              {linkedGoal.type === "quantity" && ` · ${todo.goalAmount !== undefined ? todo.goalAmount : 1}${linkedGoal.unit} 기여`}
+            </dd>
+          </div>
+        )}
         <div className={styles.row}>
           <dt><InfoIcon name="status" className={styles.icon} />진행 상태</dt>
           <dd className={styles.status}>
@@ -67,16 +81,16 @@ export default function TodoDetailModal({
         </div>
         <div className={styles.row}>
           <dt><InfoIcon name="memo" className={styles.icon} />메모</dt>
-          <dd className={todo.memo ? styles.memo : styles.noMemo}>{todo.memo ?? "메모 없음"}</dd>
+          <dd className={todo.memo ? styles.memo : styles.noMemo}>{todo.memo || "메모 없음"}</dd>
         </div>
       </dl>
 
       <div className={styles.actions}>
-        <button type="button" className={`${styles.actionButton} ${styles.edit}`} onClick={onEdit}>
-          수정하기
-        </button>
         <button type="button" className={`${styles.actionButton} ${styles.delete}`} onClick={onDelete}>
-          삭제하기
+          삭제
+        </button>
+        <button type="button" className={`${styles.actionButton} ${styles.edit}`} onClick={onEdit}>
+          수정
         </button>
       </div>
     </Modal>

@@ -1,18 +1,28 @@
 .display {
   display: grid;
-  gap: var(--spacing-md);
+  grid-template-rows: auto 1fr;
+  gap: var(--spacing-lg);
   min-width: 0;
 }
 
-.display h2 {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+.display > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chart h2 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }
 
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
   margin: 0;
   width: 100%;
 }
@@ -21,7 +31,7 @@
 .chart {
   min-width: 0;
   padding: var(--spacing-lg);
-  border: 1px solid var(--color-border);
+  border: none;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
@@ -30,14 +40,15 @@
 .charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--spacing-md);
+  align-items: stretch;
+  gap: var(--spacing-lg);
   min-width: 0;
 }
 
 .summary dt {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .summary dd {

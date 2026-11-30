@@ -1,11 +1,9 @@
-/* 페이지 전체: 회색 바탕 + 여백 */
 .page {
   min-height: 100%;
   padding: var(--page-padding);
   background: var(--color-background);
 }
 
-/* 왼쪽 2 : 오른쪽 1로 칸 나누기 */
 .columns {
   max-width: var(--content-max-width);
   margin: 0 auto;
@@ -15,54 +13,274 @@
   gap: var(--spacing-lg);
 }
 
-/* 화면 폭 1100px 이하: 1칸으로 (위아래로 쌓기) */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* FullCalendar 색을 디자인 토큰으로 (라이브러리 CSS 변수) */
 .calendar :global(.fc) {
   --fc-border-color: var(--color-border);
-  --fc-today-bg-color: transparent; /* 오늘은 배경 대신 숫자 동그라미로 */
+  --fc-today-bg-color: var(--color-primary-light);
+  --fc-neutral-bg-color: var(--color-section-bg);
   font-size: var(--font-size-sm);
 }
 
-/* 요일 머리글: 회색 */
-.calendar :global(.fc-col-header-cell-cushion) {
-  padding: var(--spacing-sm) 0;
-  color: var(--color-text-secondary);
+.calendar :global(.fc-view-harness) {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
-/* 날짜 숫자: 동그라미 모양 자리 */
-.calendar :global(.fc-daygrid-day-number) {
+.calendar :global(.fc-view) {
+  border-radius: calc(var(--radius-md) - 1px);
+  overflow: hidden;
+}
+
+.calendar :global(.fc-theme-standard .fc-scrollgrid) {
+  border: none;
+}
+
+.calendar :global(.fc-theme-standard .fc-scrollgrid td:last-child),
+.calendar :global(.fc-theme-standard .fc-scrollgrid th:last-child) {
+  border-right: none;
+}
+
+.calendar :global(.fc-theme-standard .fc-scrollgrid-section-liquid > td),
+.calendar :global(.fc-theme-standard .fc-scrollgrid-section-body > td) {
+  border-bottom: none;
+}
+
+.calendar :global(.fc-col-header-cell) {
+  text-align: right;
+}
+
+.calendar :global(.fc-col-header-cell-cushion) {
+  padding: var(--spacing-sm) var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
+  min-height: clamp(calc(var(--spacing-2xl) + var(--spacing-xl)), calc((100dvh - 260px) / 6), calc(var(--spacing-2xl) * 2 + var(--spacing-lg)));
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-day-number) {
   margin: var(--spacing-xs);
-  min-width: 28px;
-  height: 28px;
+  min-width: var(--icon-size-md);
+  height: var(--icon-size-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0 var(--spacing-xs);
   border-radius: var(--radius-full);
   color: var(--color-text);
 }
 
-/* 주말(토·일): 빨간 글자 — 요일 머리글과 날짜 숫자 둘 다 */
 .calendar :global(.fc-day-sat .fc-col-header-cell-cushion),
-.calendar :global(.fc-day-sun .fc-col-header-cell-cushion),
-.calendar :global(.fc-day-sat .fc-daygrid-day-number),
-.calendar :global(.fc-day-sun .fc-daygrid-day-number) {
-  color: var(--color-danger);
+.calendar :global(.fc-dayGridMonth-view .fc-day-sat .fc-daygrid-day-number) {
+  color: var(--color-saturday);
 }
 
-/* 다른 달 날짜: 연하게 (주말보다 아래에 둬서 주말이어도 연하게) */
-.calendar :global(.fc-day-other .fc-daygrid-day-number) {
+.calendar :global(.fc-day-sun .fc-col-header-cell-cushion),
+.calendar :global(.fc-dayGridMonth-view .fc-day-sun .fc-daygrid-day-number) {
+  color: var(--color-sunday);
+}
+
+.calendar :global(.fc-daygrid-day.fc-day-other) {
+  background: var(--color-section-bg);
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-day-other .fc-daygrid-day-number) {
   color: var(--color-text-disabled);
 }
 
-/* 오늘: 파란 동그라미 */
-.calendar :global(.fc-day-today .fc-daygrid-day-number) {
+.calendar :global(.fc-dayGridMonth-view .fc-day-today .fc-daygrid-day-number) {
   background: var(--color-primary);
   color: var(--color-surface);
   font-weight: var(--font-weight-bold);
+}
+
+.calendar :global(.fc-daygrid-day-events) {
+  margin: 0 var(--spacing-xs);
+}
+
+.calendar :global(.fc-dayGridMonth-view .fc-daygrid-event-harness) {
+  margin-bottom: var(--spacing-xs);
+}
+
+.calendar :global(.fc-daygrid-more-link) {
+  color: var(--color-text-disabled);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.calendar :global(.fc-daygrid-more-link:hover) {
+  background: none;
+  color: var(--color-primary);
+}
+
+.calendar :global(.fc-scroller) {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.calendar :global(.fc-scroller:hover) {
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.chip {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+}
+
+.chip :global(.fc-event-main) {
+  color: inherit;
+}
+
+.study { background: var(--color-category-study-bg); color: var(--color-category-study); --category-color: var(--color-category-study-chart); }
+.exercise { background: var(--color-category-exercise-bg); color: var(--color-category-exercise); --category-color: var(--color-category-exercise-chart); }
+.reading { background: var(--color-category-reading-bg); color: var(--color-category-reading); --category-color: var(--color-category-reading-chart); }
+.project { background: var(--color-category-project-bg); color: var(--color-category-project); --category-color: var(--color-category-project-chart); }
+.etc { background: var(--color-category-etc-bg); color: var(--color-category-etc); --category-color: var(--color-category-etc-chart); }
+.custom { background: var(--color-category-custom-bg); color: var(--color-category-custom); --category-color: var(--color-category-custom-chart); }
+
+.chipText {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.chipTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: var(--font-weight-medium);
+}
+
+.gridRow {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.grid {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeGrid {
+  height: var(--calendar-time-grid-height);
+}
+
+.calendar :global(.fc-timegrid-slot) {
+  height: var(--spacing-xl);
+}
+
+.calendar :global(.fc-timegrid-slot-label-cushion),
+.calendar :global(.fc-timegrid-axis-cushion) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.calendar :global(.fc-timegrid-event) .chipText {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.calendar :global(.fc-timegrid-event) .chipTitle {
+  flex: none;
+}
+
+.calendar :global(.fc-timegrid-event .fc-event-main) {
+  overflow: hidden;
+}
+
+.calendar :global(.fc-timegrid-event-short) .chipText {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+.calendar :global(.fc-timegrid-event-short) .chipTitle {
+  flex: 1;
+}
+
+.calendar :global(.fc-more-popover) {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.calendar :global(.fc-more-popover .fc-popover-header) {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.calendar :global(.fc-more-popover .fc-popover-body) {
+  padding: 0 var(--spacing-sm) var(--spacing-sm);
+}
+
+.todoChip {
+  border: 1px solid color-mix(in srgb, var(--category-color) 65%, transparent);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.todoChip:hover {
+  background: var(--color-section-bg);
+}
+
+.todoCheck {
+  flex-shrink: 0;
+  align-self: center;
+  width: var(--font-size-sm);
+  height: var(--font-size-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--category-color) 85%, var(--color-text));
+  color: inherit;
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+.todoCheck:hover {
+  background: var(--color-primary-light);
+}
+
+.done {
+  border-color: var(--color-border);
+  color: var(--color-text-disabled);
+}
+
+.done .todoCheck {
+  border-color: var(--color-text-disabled);
+  background: var(--color-text-disabled);
+  color: var(--color-surface);
+}
+
+.done .chipTitle {
+  text-decoration: line-through;
+}
+
+.calendar :global(.fc-timegrid-event).todoChip .chipText {
+  flex-direction: row;
+}
+
+.selectedDay {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 40%, transparent);
 }

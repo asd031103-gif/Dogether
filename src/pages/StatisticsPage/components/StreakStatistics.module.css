@@ -1,47 +1,120 @@
 .section {
   display: grid;
-  gap: var(--spacing-md);
+  grid-template-rows: auto auto auto 1fr; 
+  gap: var(--spacing-lg);
   width: 100%;
   min-width: 0;
-  height: fit-content;
+  align-content: start;
   padding: var(--spacing-lg);
-  border: 1px solid var(--color-border);
+  border: none;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  margin-top: 180px;
+  margin-top: 0;
 }
 
 .section h2 {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.section > h2 + div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inset-bg);
+}
+
+.section > h2 + div h3 {
+  color: var(--color-inset-text);
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.section > h2 + div strong {
+  color: var(--color-primary);
+}
+
+
+.section > label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+
+.section > label + div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+
+.section > label + div > dl + p {
+  margin-top: auto;
+  padding-top: var(--spacing-sm);
+  color: var(--color-text);
+}
+
+.section > label + div > dl {
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+
+.section > label + div h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }
 
 .section h3 {
   margin-bottom: var(--spacing-sm);
-  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
-.description,
 .section p {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .section dl {
+  display: grid;
+  margin: 0;
+}
+
+.section dl > div {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-lg);
-  margin: var(--spacing-md) 0;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inset-bg);
 }
 
 .section dt {
-  color: var(--color-text-secondary);
+  color: var(--color-inset-text);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .section dd {
-  margin: var(--spacing-xs) 0 0;
+  margin: 0;
   color: var(--color-primary);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
 }

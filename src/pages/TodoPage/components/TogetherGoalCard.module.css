@@ -1,8 +1,7 @@
-/* 카드 배경·테두리·그림자는 공통 Card를 그대로 쓴다 */
 .together {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }
 
 .header {
@@ -18,7 +17,6 @@
   color: var(--color-text-secondary);
 }
 
-/* D-day: 눈에 덜 띄게 연한 회색. 모양은 다른 뱃지(중요도·카테고리)와 같은 24px 알약 */
 .dday {
   display: inline-flex;
   align-items: center;
@@ -45,7 +43,7 @@
   font-weight: var(--font-weight-bold);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .myAmount,
@@ -55,75 +53,96 @@
   color: var(--color-text-secondary);
 }
 
-.list {
+.podium {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-  margin: var(--spacing-md) 0 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin: calc(var(--spacing-2xl) + var(--spacing-md)) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.row {
+.place {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.rowTop {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
+  max-width: var(--podium-place-width);
+  min-width: 0;
 }
 
 .name {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
+  max-width: 100%;
+  overflow: hidden;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .meName {
   font-weight: var(--font-weight-bold);
-}
-
-.crown {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  color: var(--color-category-etc);
+  color: var(--color-primary);
 }
 
 .percent {
-  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-/* 막대: 8px 회색 트랙 + 끝이 둥근 채움 */
-.bar {
-  height: var(--spacing-sm);
+.block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.rank1 .block {
+  height: calc(var(--control-height-lg) * 1.75);
+  background: var(--color-medal-gold-bg);
+  color: var(--color-medal-gold);
+}
+
+.rank2 .block {
+  height: calc(var(--control-height-lg) * 1.25);
+  background: var(--color-medal-silver-bg);
+  color: var(--color-medal-silver);
+}
+
+.rank3 .block {
+  height: calc(var(--spacing-xl) * 1.25);
+  background: var(--color-medal-bronze-bg);
+  color: var(--color-medal-bronze);
+}
+
+.myRank {
+  margin: var(--spacing-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  border-radius: var(--radius-full);
-  background: var(--color-border);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--color-participant-other);
-}
-
-.meFill {
-  background: var(--color-primary);
-}
-
-/* 링크는 구분선 아래 단독, 오른쪽 정렬 */
 .footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--spacing-md);
+  gap: var(--spacing-md);
+  margin-top: 0;
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-border);
 }
@@ -133,4 +152,16 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-primary);
   text-decoration: none;
+}
+
+.emptyLink {
+  align-self: flex-end;
+}
+
+.percentSign {
+  margin-left: 2px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
 }

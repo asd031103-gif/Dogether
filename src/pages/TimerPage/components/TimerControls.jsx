@@ -17,6 +17,7 @@ function TimerControls({
                 onClick={isRunning ? onPause : onStart}
                 disabled={!isRunning && !canStart}
             >
+                {/* 디자인은 AI 활용 */}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                     {isRunning ? <path d="M4 3h2v10H4zm6 0h2v10h-2z" /> : <path d="M5 3l8 5-8 5z" />}
                 </svg>

@@ -1,4 +1,37 @@
 const STORAGE_KEY = "dogether-timer-records";
+const RECORDS_CHANGED = "dogether-timer-records-changed";
+let lastRaw;
+let lastSnapshot = [];
+
+export function getTimerRecordSnapshot() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw !== lastRaw) {
+    lastRaw = raw;
+    try {
+      lastSnapshot = loadTimerRecords();
+    } catch {
+      lastSnapshot = [];
+    }
+  }
+  return lastSnapshot;
+}
+
+export function subscribeToTimerRecords(listener) {
+  function onStorage(event) {
+    if (event.key === STORAGE_KEY || event.key === null) listener();
+  }
+  window.addEventListener(RECORDS_CHANGED, listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(RECORDS_CHANGED, listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function persistTimerRecords(records) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  window.dispatchEvent(new Event(RECORDS_CHANGED));
+}
 
 // 시간 기록 불러오기 
 export function loadTimerRecords() {
@@ -14,7 +47,7 @@ export function loadTimerRecords() {
 }
 
 // 새로운 시간 기록 추가 및 저장 하기 return 기록 배열
-export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds }) {
+export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds, userId }) {
 
   const records = loadTimerRecords();
   const lastId = records.reduce((maxId, record) => Math.max(maxId, record.id), 0);
@@ -22,13 +55,14 @@ export function saveTimerRecord({ todoId, startedAt, endedAt, durationSeconds })
   const timeRecord = {
     id: lastId + 1,
     todoId,
+    userId,
     startedAt,
     endedAt,
     durationSeconds,
   };
   const newRecordsList = [timeRecord, ...records];
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(newRecordsList));
+  persistTimerRecords(newRecordsList);
   return newRecordsList;
 }
 
@@ -38,8 +72,13 @@ export function deleteTimerRecord(recordId) {
     (record) => record.id !== recordId
   );
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextRecords));
+  persistTimerRecords(nextRecords);
   return nextRecords;
+}
+
+export function getUserTimerRecords(records, userId) {
+  // 사용자 구분을 도입하기 전의 기록은 기존 테스트 사용자 A 소유다.
+  return records.filter((record) => (record.userId ?? 101) === userId);
 }
 
 // todo 누적 기록 계산 및 남은 시간 계산 return {누적 시간, 남은 시간}

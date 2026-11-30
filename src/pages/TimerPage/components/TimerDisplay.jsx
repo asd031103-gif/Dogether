@@ -35,7 +35,7 @@ function TimerDisplay({
 
     return (
         <div className={styles.clock}>
-            {/*아래 타이머 디스플레이 화면은 AI를 활용하여 제작하였음 */}
+            {/*아래 타이머 디스플레이 화면 및 관련 코드들은 AI를 활용하여 제작하였음 */}
             <svg className={styles.ring} viewBox="0 0 256 256" aria-hidden="true">
                 <defs>
                     <linearGradient id={gradientId} x1="0%" y1="0%" x2="75%" y2="100%">

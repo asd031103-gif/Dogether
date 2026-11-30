@@ -1,3 +1,6 @@
+import Button from "../../../components/common/ui/Button";
+import styles from "../../GoalSocial.module.css";
+
 const FriendList = ({
   users,
   friendships,
@@ -22,23 +25,24 @@ const FriendList = ({
     .filter(Boolean);
 
   return (
-    <section>
-      <h2>친구 목록</h2>
+    <section className={styles.panel}>
+      <h2 className={styles.heading}>친구 목록</h2>
 
       {friends.length === 0 ? (
-        <p>아직 등록된 친구가 없습니다.</p>
+        <p className={styles.empty}>아직 등록된 친구가 없습니다.</p>
       ) : (
         <ul>
           {friends.map((friend) => (
-            <li key={friend.id}>
+            <li key={friend.id} className={styles.row}>
               {friend.displayName} (@{friend.username})
 
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                className={styles.danger}
                 onClick={() => onRemove(friend.id)}
               >
                 친구 삭제
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

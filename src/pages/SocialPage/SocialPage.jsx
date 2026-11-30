@@ -1,54 +1,38 @@
 
-import { useEffect, useState } from "react";
-
-import { mockUsers, mockFriendships } from "../../data/socialMockData";
+import { useState } from "react";
+import Button from "../../components/common/ui/Button";
+import styles from "../GoalSocial.module.css";
+import { useSocial } from "../../contexts/socialContext";
+import TogetherGroups from "./components/TogetherGroups";
 
 import ProfileCard from "./components/ProfileCard";
 import FriendList from "./components/FriendList";
 
 const SocialPage = () => {
-  const [currentUserId, setCurrentUserId] = useState(101);
+  const { users, selectableUsers, currentUserId, setCurrentUserId, friendships, setFriendships } = useSocial();
+  const [query, setQuery] = useState("");
 
-  // 저장된 친구 관계 데이터 불러오기
-  const [friendships, setFriendships] = useState(() => {
-    const saved = localStorage.getItem("dogether-friendships");
-
-    if (saved !== null) {
-      try {
-        const parsed = JSON.parse(saved);
-
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      } catch (error) {
-        console.error("친구 관계 불러오기 실패:", error);
-      }
-    }
-
-    return mockFriendships;
-  });
-
-  // 친구 관계 데이터 변경 시 저장
-  useEffect(() => {
-    localStorage.setItem(
-      "dogether-friendships",
-      JSON.stringify(friendships)
-    );
-  }, [friendships]);
-
-  const currentUser = mockUsers.find(
+  const currentUser = users.find(
     (user) => user.id === currentUserId
   );
 
+  const search = query.trim().replace(/^@/, "").toLowerCase();
+  const matchingUsers = search ? users.filter(({ id, displayName, username }) =>
+    id !== currentUserId && [displayName, username, String(id)].some((value) =>
+      value.toLowerCase().includes(search)
+    )
+  ) : [];
+
+  function findRelationship(userId) {
+    return friendships.find(({ requesterId, addresseeId }) =>
+      (requesterId === currentUserId && addresseeId === userId) ||
+      (requesterId === userId && addresseeId === currentUserId)
+    );
+  }
+
   // 친구 요청 보내기
   const handleSendRequest = (userId) => {
-    const existing = friendships.find(
-      (friendship) =>
-        (friendship.requesterId === currentUser.id &&
-          friendship.addresseeId === userId) ||
-        (friendship.requesterId === userId &&
-          friendship.addresseeId === currentUser.id)
-    );
+    const existing = findRelationship(userId);
 
     if (existing) {
       // 거절된 요청은 다시 보낼 수 있도록 처리
@@ -122,95 +106,87 @@ const SocialPage = () => {
   );
 
   return (
-    <section>
-      <h1>소셜</h1>
+    <section className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>소셜</h1>
+        <div className={styles.field}>
+            <label htmlFor="test-user">테스트 사용자: </label>
 
-      <div>
-        <label htmlFor="test-user">테스트 사용자: </label>
-
-        <select
-          id="test-user"
-          value={currentUserId}
-          onChange={(e) =>
-            setCurrentUserId(Number(e.target.value))
-          }
-        >
-          {mockUsers.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.displayName}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <p>친구들과 목표를 공유하고 함께 달성해 보세요.</p>
-
-      <h2>내 프로필</h2>
-      <ProfileCard user={currentUser} />
-
-      <FriendList
-        users={mockUsers}
-        friendships={friendships}
-        currentUserId={currentUser.id}
-        onRemove={handleRemoveFriend}
-      />
-
-      <h2>사용자 검색</h2>
-
-      {mockUsers
-        .filter((user) => user.id !== currentUser.id)
-        .map((user) => (
-          <div key={user.id}>
-            <span>
-              {user.displayName} (@{user.username})
-            </span>
-
-            <button
-              type="button"
-              onClick={() => handleSendRequest(user.id)}
+            <select
+              id="test-user"
+              value={currentUserId}
+              onChange={(e) =>
+                setCurrentUserId(Number(e.target.value))
+              }
             >
-              친구 요청
-            </button>
+              {selectableUsers.map((user) => (
+                <option key={user.id} value={user.id}>
+                  {user.displayName}
+                </option>
+              ))}
+            </select>
           </div>
-        ))}
 
-      <h2>받은 친구 요청</h2>
+      </header>
 
-      {receivedRequests.length === 0 ? (
-        <p>받은 친구 요청이 없습니다.</p>
-      ) : (
-        receivedRequests.map((request) => {
-          const sender = mockUsers.find(
-            (user) => user.id === request.requesterId
-          );
+      <div className={styles.columns}>
+        <div className={styles.stack}>
+          <TogetherGroups />
+          <section className={styles.panel}>
+            <h2 className={styles.heading}>받은 친구 요청</h2>
+            {receivedRequests.length === 0 ? (
+              <p className={styles.empty}>받은 친구 요청이 없습니다.</p>
+            ) : (
+              <ul>
+                {receivedRequests.map((request) => {
+                  const sender = users.find((user) => user.id === request.requesterId);
+                  return (
+                    <li key={request.id} className={styles.row}>
+                      <span>{sender?.displayName ?? "알 수 없는 사용자"}</span>
+                      <div className={styles.actions}>
+                        <Button onClick={() => handleRespondRequest(request.id, "accepted")}>수락</Button>
+                        <Button variant="secondary" className={styles.danger} onClick={() => handleRespondRequest(request.id, "declined")}>거절</Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
+        <div className={styles.stack}>
+          <ProfileCard user={currentUser} />
+          <FriendList users={users} friendships={friendships} currentUserId={currentUser.id}
+            onRemove={handleRemoveFriend} />
+          <section className={styles.panel}>
+            <h2 className={styles.heading}>친구 추가</h2>
 
-          return (
-            <div key={request.id}>
-              <span>
-                {sender?.displayName ?? "알 수 없는 사용자"}
-              </span>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleRespondRequest(request.id, "accepted")
-                }
-              >
-                수락
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleRespondRequest(request.id, "declined")
-                }
-              >
-                거절
-              </button>
-            </div>
-          );
-        })
-      )}
+            <label className={styles.field}>
+              이름 또는 아이디 검색
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+                placeholder="예: 민서 또는 @user104" />
+            </label>
+            {search && (matchingUsers.length > 0 ? (
+              <ul>
+                {matchingUsers.map((user) => {
+                  const relationship = findRelationship(user.id);
+                  const unavailable = relationship?.status === "accepted" || relationship?.status === "pending";
+                  const label = relationship?.status === "accepted" ? "친구"
+                    : relationship?.status !== "pending" ? "친구 요청"
+                    : relationship.requesterId === currentUserId ? "요청 보냄" : "받은 요청";
+                  return (
+                    <li key={user.id} className={styles.row}>
+                      <span>{user.displayName} (@{user.username})</span>
+                      <Button variant="secondary" disabled={unavailable}
+                        onClick={() => handleSendRequest(user.id)}>{label}</Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className={styles.empty} role="status">검색 결과가 없어요</p>)}
+          </section>
+        </div>
+      </div>
     </section>
   );
 };

@@ -21,31 +21,13 @@
 }
 
 
-.track {
-  display: flex;
-  align-items: center;
-  width: 28px;
-  height: 16px;
-  padding: 2px;
-  border-radius: var(--radius-full);
-  background: var(--color-border);
-}
-
-.thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  transition: transform var(--transition-fast);
-}
-
 .content {
   min-width: 0;
 }
 
 @media (min-width: 1001px) {
   .panel {
-    /* 오른쪽 내용의 길이와 관계없이 왼쪽 카드가 행 높이를 결정한다. */
+
     contain: size;
   }
 
@@ -61,7 +43,6 @@
   }
 }
 
-/* 상위 카드 내부에서 사용하는 목록 카드의 중복 장식을 정리합니다. */
 .content > section {
   width: 100%;
   max-width: none;

@@ -1,0 +1,540 @@
+.page {
+  max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+.page,
+.stack,
+.panel {
+  display: grid;
+  gap: var(--spacing-lg);
+  min-width: 0;
+}
+
+.title,
+.goalColumns > .stack > .heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.heading {
+  font-size: var(--font-size-md); /* 카드 제목: 홈·통계 카드 제목과 같은 크기 */
+  font-weight: var(--font-weight-bold);
+}
+
+.panel {
+  padding: var(--spacing-lg);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+  align-content: start;
+  gap: var(--spacing-md);
+}
+
+.columns,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+.columns {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.cards {
+  align-items: stretch;
+  grid-auto-rows: 1fr; /* 둘러보기 카드: 모든 줄 높이 같게 */
+}
+
+/* 둘러보기 카드: 같은 줄 카드 높이 같게, 버튼·링크는 카드 맨 아래 */
+.cards > .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 둘러보기 카드 안: 목표 카드처럼 제목 아래 회색 정보(만든 사람·기간) 촘촘히 → 설명 → 버튼 */
+.cards > .panel > .meta {
+  margin-top: calc(var(--spacing-sm) * -1);
+  font-variant-numeric: tabular-nums;
+}
+
+.cards > .panel > p:not(.meta) {
+  order: 1;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.cards > .panel > :last-child {
+  order: 2;
+  display: flex;
+  align-items: center;
+  min-height: var(--button-height); /* [같이하기] 버튼 카드와 링크 카드의 맨 아래 줄 높이 같게 */
+}
+
+/* 카드 안 이동 링크: 홈 "상세 보기 →"와 같은 크기 */
+.cards .link {
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}
+
+.cards .link::after {
+  content: "→";
+}
+
+.cards > .panel > :last-child {
+  margin-top: auto;
+  align-self: flex-end;
+}
+
+.goalColumns {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.goalColumns > :first-child {
+  order: 2;
+  position: sticky; /* 목표 입력·수정 칸: 아래 카드에서 [수정]을 눌러도 화면에 보이게 따라옴 */
+  top: var(--page-padding);
+}
+
+.header,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.header,
+.row {
+  justify-content: space-between;
+}
+
+/* 버튼 줄은 어디서나 오른쪽 정렬 (홈 "상세 보기 →", 상세 창 버튼처럼) */
+.actions {
+  justify-content: flex-end;
+}
+
+/* 소셜 맨 위 테스트 사용자: 통계 필터처럼 카드 한 장, 이름과 선택 칸은 한 줄 */
+.page > .header {
+  justify-content: flex-start;
+  justify-self: end; /* 테스트용: 내용 폭만큼 작게, 오른쪽 프로필 위에 */
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.page > .header > .field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.page > .header > .field select {
+  width: auto;
+}
+
+.row {
+  min-height: calc(var(--button-height) + var(--spacing-sm) * 2); /* 글자 버튼 줄·테두리 버튼 줄 높이 같게 */
+  padding-block: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+/* 함께하는 목표 참여자 줄: 이름·% 아래 막대 */
+.row > .progress {
+  flex-basis: 100%;
+}
+
+/* 함께하는 목표 그룹: 카드 제목 아래 연한 박스로 한 단계 안쪽 (통계 연속 실천 줄처럼) */
+.panel > article.stack {
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inset-bg);
+}
+
+.panel > article.stack > h3 {
+  font-size: var(--font-size-md); /* 그룹 이름: 통계 "건강 실천 기록"처럼 박스 안 소제목 */
+  font-weight: var(--font-weight-bold);
+}
+
+/* 그룹 박스 안: 목표 카드처럼 "이름·%" 바로 아래 막대, 참여자끼리는 촘촘히, 버튼 줄 위 구분선 */
+.panel > article.stack > ul {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.panel > article.stack .row {
+  min-height: 0;
+  padding-block: 0;
+  border-bottom: 0;
+  gap: var(--spacing-xs);
+  color: var(--color-inset-text); /* 참여자 줄은 그룹 이름보다 한 단계 아래 */
+}
+
+/* 회색 박스 위에서도 막대 바탕이 보이게 흰색 */
+.panel > article.stack .progress,
+.panel > article.stack .progress::-webkit-progress-bar {
+  background: var(--color-surface);
+}
+
+/* 그룹 나가기: 박스 제목 줄 오른쪽 (자주 안 누르는 버튼이라 작게 자리만) */
+.panel > article.stack {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: start;
+}
+
+.panel > article.stack > h3 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.panel > article.stack > .actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.panel > article.stack > ul {
+  grid-column: 1 / -1;
+}
+
+/* 함께하는 목표 카드: 그룹 박스는 한 줄씩 (앱 안 카드 속 목록과 같게), 정해진 높이 넘으면 카드 안에서 스크롤 (홈 할 일 카드처럼) */
+.panel:has(> article.stack) {
+  max-height: var(--social-group-card-height);
+  overflow-y: auto;
+}
+
+
+/* 받은 친구 요청은 함께하는 목표보다 위 (지금 처리할 일이 먼저) */
+.columns > .stack:first-child > section.panel:last-child {
+  order: -1;
+}
+
+/* 프로필 카드: 이름·아이디·소개를 한 덩어리로 (목표 카드 위쪽처럼) */
+article.panel > .heading + .meta {
+  margin-top: calc(var(--spacing-sm) * -1);
+}
+
+article.panel > .heading + .meta + p {
+  margin-top: calc(var(--spacing-xs) * -1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.meta,
+.empty,
+.field {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.empty {
+  color: var(--color-inset-text);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inset-bg);
+}
+
+.field {
+  display: grid;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-medium); /* 라벨: 통계 필터·할 일 입력 창 라벨과 같은 굵기 */
+}
+
+.formFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.fullField {
+  grid-column: 1 / -1;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-height);
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); /* 입력 칸: 할 일·일정 입력 창과 같은 모양 */
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.field textarea {
+  min-height: 80px;
+  padding-block: var(--spacing-sm);
+  resize: vertical;
+}
+
+/* 목표 입력 칸 아래 버튼: 할 일 입력 창처럼 구분선 아래 꽉 찬 버튼 */
+form.panel > .actions {
+  display: grid;
+  justify-content: stretch; /* 오른쪽 정렬 규칙 대신 꽉 찬 버튼 */
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* 둘러보기 검색: 통계 필터처럼 맨 위 카드 한 장, 라벨과 입력 칸 한 줄로 얇게 */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* [목표 검색 입력]은 아래 1번째 카드 폭만큼, 그 옆 개수, 오른쪽 끝 유형 탭 (통계 필터 카드처럼) */
+.search > .field {
+  display: flex;
+  flex: 0 0 calc(100% / 3 - var(--spacing-lg));
+  align-items: center;
+  gap: var(--spacing-md);
+  color: var(--color-text); /* "목표 검색"은 카드 제목처럼 진하게 */
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.search input {
+  flex: 1;
+}
+
+/* 결과 개수: 작은 연한 파랑 알약 (공개 범위 뱃지와 같은 크기, 보조 정보) */
+.search > .meta {
+  padding: var(--spacing-xs) var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.search > .segmented,
+.search > :last-child {
+  margin-left: auto;
+}
+
+.badge {
+  justify-self: start;
+  padding: var(--spacing-xs) var(--badge-padding-x);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary-active);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 삭제: 수정과 같은 테두리 버튼, 마우스 올리면 빨강 */
+.danger:hover:not(:disabled) {
+  border-color: var(--color-priority-high);
+  color: var(--color-priority-high);
+}
+
+.percent {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 진행도 숫자 바로 옆에 달성량 (홈 주간 카드처럼) */
+.percent + .meta {
+  margin-right: auto;
+}
+
+/* 목표 카드 안 배치: 보조 정보(기간·설명)는 제목 아래 회색 작은 글씨 (홈 할 일 줄 시간·예상 시간처럼)
+   제목 ············ [공개 범위]
+   2026-01-01 ~ 2026-12-31
+   설명
+   0.0%  0 / 30권
+   ▬▬▬▬▬▬ 진행 막대
+   ──── [📌][수정] ········ [삭제] */
+:is(.goalColumns article.panel, .page > article.panel) > .meta {
+  order: 0;
+  margin-top: calc(var(--spacing-sm) * -1); /* 제목·기간·설명은 한 덩어리로 가깝게 */
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.goalColumns article.panel, .page > article.panel) > p:not(.meta) {
+  order: 4; /* 메모는 진행 막대 아래 (버튼 줄 바로 위) — 진행도가 주인공 */
+  margin-top: calc(var(--spacing-sm) * -1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+:is(.goalColumns article.panel, .page > article.panel) > .meta + .header {
+  order: 2;
+}
+
+:is(.goalColumns article.panel, .page > article.panel) > .progress {
+  order: 3;
+}
+
+:is(.goalColumns article.panel, .page > article.panel) > .actions {
+  order: 4; /* 구분선 없음: 메모 박스·진행 막대가 이미 구분 (둘러보기 카드와 같게) */
+}
+
+
+.progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--spacing-sm);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--color-border);
+}
+
+.progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--gradient-progress);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--gradient-progress);
+}
+
+.link {
+  justify-self: start;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 목표 상세: 목표 카드(왼쪽 2) + 기록 칸(오른쪽 1), 목록으로 링크는 맨 위 한 줄 */
+.page:has(> article.panel) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;/* 같은 줄 카드 높이 같게 (다른 페이지와 같은 규칙) */
+}
+
+ /* 목록으로 링크는 제 높이만 */
+.page:has(> article.panel) > .link {
+  align-self: start;
+}
+
+.page:has(> article.panel) > * {
+  grid-column: 1 / -1;
+}
+
+.page > article.panel {
+  grid-column: 1;
+}
+
+.page > article.panel + .panel {
+  grid-column: 2;
+}
+
+/* 소셜 사람 표시: 프로필 이미지 자리 동그라미 (이미지 데이터가 없어 기본 사람 아이콘) */
+article.panel:has(> .heading + .meta + p) {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--spacing-md);
+}
+
+article.panel:has(> .heading + .meta + p)::before {
+  content: "👤";
+  grid-row: 1 / span 3;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  font-size: var(--font-size-lg);
+}
+
+article.panel:has(> .heading + .meta + p) > * {
+  grid-column: 2;
+}
+
+/* 친구 목록·친구 추가·받은 요청 줄: [동그라미] 이름 ········ [버튼] */
+.columns > .stack > .panel > ul > .row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--spacing-sm);
+}
+
+.columns > .stack > .panel > ul > .row::before {
+  content: "👤";
+  display: grid;
+  place-items: center;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  font-size: var(--font-size-sm);
+}
+
+/* 카드 안 메시지(사용자가 쓴 설명): 연한 박스로 정보 줄(기간·만든 사람)과 구분 */
+:is(.goalColumns article.panel, .page > article.panel) > p:not(.meta),
+.cards > .panel > p:not(.meta) {
+  margin-top: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inset-bg);
+  color: var(--color-inset-text);
+}
+
+@media (max-width: 960px) {
+
+  .page:has(> article.panel) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page > article.panel + .panel {
+    grid-column: 1;
+  }
+
+  .columns,
+  .goalColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .goalColumns > :first-child {
+    position: static; /* 한 줄 배치에선 따라오지 않음 */
+  }
+}
+
+@media (max-width: 640px) {
+  .cards,
+  .formFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: var(--spacing-md);
+  }
+}

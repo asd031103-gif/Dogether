@@ -18,6 +18,10 @@ const navClassName = ({ isActive }) =>
 function Sidebar() {
   return (
     <aside className={styles.sidebar}>
+      <h1 className={styles.logo}>
+        Do<span className={styles.logoAccent}>gether</span>
+      </h1>
+
       <nav className={styles.navigation} aria-label="주요 메뉴">
         {navItems.map((item) => (
           <NavLink
@@ -33,8 +37,8 @@ function Sidebar() {
 
       <div className={styles.bottomArea}>
         <nav>
-        <NavLink className={styles.profileButton} type="button" to="/profiles">
-          유빈
+        <NavLink className={styles.profileButton} to="/settings">
+          설정
         </NavLink>
         </nav>
       </div>

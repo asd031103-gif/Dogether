@@ -1,5 +1,9 @@
 import { formatDate } from "./date";
 
+export function getCategoryStreakKey(categoryId) {
+  return categoryId === null ? "uncategorized" : String(categoryId);
+}
+
 
 // 전 날짜 계산 함수
 function previousDate(dateText) {
@@ -25,12 +29,6 @@ export function calculateCategoryStreaks(
     ])
   );
 
-  groups.set(null, {
-    categoryId: null,
-    categoryName: "미분류",
-    dates: new Set(),
-  });
-
   for (const todo of todos) {
     if (!todo.isCompleted || !todo.completedAt) continue;
 
@@ -40,7 +38,7 @@ export function calculateCategoryStreaks(
     const date = formatDate(completedAt);
     if (date > today) continue;
 
-    const group = groups.get(todo.categoryId) ?? groups.get(null);
+    const group = groups.get(todo.categoryId) ?? groups.get(5);
     group.dates.add(date);
   }
 

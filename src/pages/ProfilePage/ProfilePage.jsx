@@ -1,7 +1,15 @@
+import { useSocial } from "../../contexts/socialContext";
+import styles from "../GoalSocial.module.css";
+import ProfileCard from "../SocialPage/components/ProfileCard";
 
-const ProfilePage = () =>
-{
-    return <h1>프로필 페이지</h1>
+export default function ProfilePage() {
+  const { users, currentUserId } = useSocial();
+  const user = users.find(({ id }) => id === currentUserId);
+
+  return (
+    <section className={styles.page}>
+      <h1 className={styles.title}>내 프로필</h1>
+      <ProfileCard user={user} />
+    </section>
+  );
 }
-
-export default ProfilePage;
