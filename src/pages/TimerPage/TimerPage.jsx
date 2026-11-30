@@ -61,6 +61,9 @@ function TimerPage() {
   // 선택된 todo 객체
   const selectedTodo = todos.find((todo) => todo.id === selectedTodoId);
   const pendingSeconds = getPendingSeconds(measuredSeconds);
+  const selectedTodoUsage = selectedTodo ? getTodoTimeUsage(selectedTodo, records) : null;
+  const totalMeasuredSeconds = (selectedTodoUsage?.usedSeconds ?? 0) + pendingSeconds;
+  const todoRemainingSeconds = Math.max((selectedTodo?.allocatedTimeSeconds ?? 0) - totalMeasuredSeconds, 0);
 
   //#region 타이머 작동 관련 (타이머 작동 & 종료)
   // 타이머 시간 감소 (타이머 작동 중 일 시)
@@ -222,7 +225,14 @@ function TimerPage() {
             </span>
           )}
         </TimerDisplay>
-        <TodoSelector todos={todos} selectedTodoId={selectedTodoId} onClick={handleTodoChange}></TodoSelector>
+        <TodoSelector
+          todos={todos}
+          selectedTodoId={selectedTodoId}
+          onClick={handleTodoChange}
+          measuredSeconds={totalMeasuredSeconds}
+          remainingSeconds={timerMode === "countdown" ? remainingTime : todoRemainingSeconds}
+          isRunning={isRunning}
+        />
         <TimerControls
           isRunning={isRunning}
           canStart={

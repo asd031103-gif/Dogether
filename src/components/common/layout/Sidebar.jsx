@@ -18,7 +18,6 @@ const navClassName = ({ isActive }) =>
 function Sidebar() {
   return (
     <aside className={styles.sidebar}>
-      {/* 2026-11-26 상단 헤더 대신 사이드바 맨 위 로고: "Do" + 파란 "gether" (D24) */}
       <h1 className={styles.logo}>
         Do<span className={styles.logoAccent}>gether</span>
       </h1>
