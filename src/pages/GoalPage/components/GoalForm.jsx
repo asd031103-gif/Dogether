@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSocial } from "../../../contexts/socialContext";
 import { useLocation } from "react-router-dom";
 import Button from "../../../components/common/ui/Button";
-import styles from "../../GoalSocial.module.css";
+import styles from "../../shared/GoalSocial.module.css";
 
 const GoalForm = ({ onSubmit, initialData = null }) => {
   const { preferences } = useSocial();

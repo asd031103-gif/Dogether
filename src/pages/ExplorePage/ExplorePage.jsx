@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import Button from "../../components/common/ui/Button";
 import { useGoals } from "../../contexts/goalContext";
 import { formatDate } from "../../utils/date";
-import styles from "../GoalSocial.module.css";
+import styles from "../shared/GoalSocial.module.css";
 import segmentedStyles from "../../components/common/ui/Segmented.module.css";
 
 // 유형 필터 버튼 (노션 명세: 목표명 검색 + 유형 필터)

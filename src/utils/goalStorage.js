@@ -7,7 +7,6 @@ export function nextGoalId(goals, todos, goalRecords = []) {
   return ids.reduce((max, id) => Number.isSafeInteger(id) ? Math.max(max, id) : max, 0) + 1;
 }
 
-// Record the plan before updating either list, so a reload can finish a partial write.
 const MIGRATION_KEY = "dogether-goal-id-migration";
 
 export function migrateStoredGoalIds(storage) {

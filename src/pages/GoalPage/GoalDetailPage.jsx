@@ -4,7 +4,7 @@ import { useGoals } from "../../contexts/goalContext";
 import { formatDate } from "../../utils/date";
 import Button from "../../components/common/ui/Button";
 import GoalCard from "./components/GoalCard";
-import styles from "../GoalSocial.module.css";
+import styles from "../shared/GoalSocial.module.css";
 
 function GoalRecordForm({ goal, today }) {
   const { addGoalRecord } = useGoals();
