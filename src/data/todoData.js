@@ -68,5 +68,5 @@ export const categoryStyleKeys = {
 
 export function getCategoryStyleKey(categoryId) {
   if (categoryId == null) return "etc";
-  return categoryStyleKeys[categoryId] ?? "custom";
+  return categoryStyleKeys[categoryId] || "custom";
 }
