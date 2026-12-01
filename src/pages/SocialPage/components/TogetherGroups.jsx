@@ -1,7 +1,7 @@
 import Button from "../../../components/common/ui/Button";
 import { useGoals } from "../../../contexts/goalContext";
 import { useSocial } from "../../../contexts/socialContext";
-import styles from "../../GoalSocial.module.css";
+import styles from "../../shared/GoalSocial.module.css";
 
 export default function TogetherGroups() {
   const { togetherGroups, leaveGroup } = useGoals();

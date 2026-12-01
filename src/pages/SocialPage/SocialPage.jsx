@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import Button from "../../components/common/ui/Button";
-import styles from "../GoalSocial.module.css";
+import styles from "../shared/GoalSocial.module.css";
 import { useSocial } from "../../contexts/socialContext";
 import TogetherGroups from "./components/TogetherGroups";
 

@@ -1,5 +1,5 @@
 import { useSocial } from "../../contexts/socialContext";
-import styles from "../GoalSocial.module.css";
+import styles from "../shared/GoalSocial.module.css";
 import ProfileCard from "../SocialPage/components/ProfileCard";
 
 export default function ProfilePage() {

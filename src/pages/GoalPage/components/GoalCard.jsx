@@ -1,6 +1,6 @@
 import Button from "../../../components/common/ui/Button";
 import { Link } from "react-router-dom";
-import styles from "../../GoalSocial.module.css";
+import styles from "../../shared/GoalSocial.module.css";
 
 const visibilityLabels = { public: "전체 공개", friends: "친구 공개", private: "비공개" };
 const pinLabels = { weekly: "주간 목표", together: "함께하는 목표" };

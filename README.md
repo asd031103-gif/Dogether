@@ -1,16 +1,10 @@
-# React + Vite
+##  실행 환경 설명
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+vite로 개발/빌드하고, 웹 브라우저에서 실행하는 React 기반 단일 페이지 애플리케이션 입니다.
 
-Currently, two official plugins are available:
+공개 목표 탐색과 같이하기를 바로 시연할 수 있도록 일부 테스트 데이터를 실행 환경에 포함해두었습니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 실행 방법
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+npm install
+npm run dev

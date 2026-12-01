@@ -1,4 +1,4 @@
-import styles from "../../GoalSocial.module.css";
+import styles from "../../shared/GoalSocial.module.css";
 
 const ProfileCard = ({ user }) => {
   return (
