@@ -15,7 +15,6 @@
   height: fit-content;
 }
 
-/* 날짜 범위: 필터 카드 오른쪽 끝 알약 (홈 카드 D-day 알약처럼 오른쪽 위) */
 .range {
   order: 3;
   display: flex;
